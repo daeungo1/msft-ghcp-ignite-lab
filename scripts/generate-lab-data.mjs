@@ -2,256 +2,113 @@
 // Copyright (c) Microsoft Corporation.
 // SPDX-License-Identifier: MIT
 //
-// Generates the fictional Contoso agent-usage CSV files used by the lab (lab/data/).
-// The output is deterministic: the same seed always produces the same bytes.
+// Writes the fictional Contoso agent-usage CSV used by the lab (lab/data/agents.csv)
+// for the Agent Control Tower scenario: one row per agent, 30 days and the 30 days before.
 //
-//   node scripts/generate-lab-data.mjs            # writes lab/data and workspace/data
+//   node scripts/generate-lab-data.mjs            # writes lab/data, workspace/data, and the reference app
 //   node scripts/generate-lab-data.mjs <dir>      # writes only <dir>
 //
-// Every number is made up. The data contains a few deliberate "stories" that a good dashboard
-// should surface; assertStories() fails the generation if a story is missing.
+// Every number is made up. The table holds four deliberate "stories" that a good control tower
+// surfaces as sentences (what, why, what to do). assertStories() fails if a story is missing or
+// if another row would compete with it.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const DATA_FILES = ['departments.csv', 'models.csv', 'agents.csv', 'usage_daily.csv', 'active_users_daily.csv'];
-export const FIRST_DAY = '2026-10-02';
-export const LAST_DAY = '2026-11-30';
-export const THRESHOLDS = { errorRate: 0.02, throttleRate: 0.05, budgetWarn: 0.9, staleReviewDays: 90 };
+export const DATA_FILES = ['agents.csv'];
+export const PERIOD = { start: '2026-11-01', end: '2026-11-30', previousStart: '2026-10-02', previousEnd: '2026-10-31' };
+export const THRESHOLDS = { errorRate: 0.02, budgetWarn: 0.9, budgetAlert: 1.0, saving: 0.3 };
 
-const SEED = 20261209;
-
-const DEPARTMENTS = [
-  { id: 'platform', name: '플랫폼 엔지니어링', headcount: 120, adoption: 0.78, budgetRatio: 0.93 },
-  { id: 'product', name: '제품 개발', headcount: 180, adoption: 0.72, budgetRatio: 0.78 },
-  { id: 'support', name: '고객 지원', headcount: 95, adoption: 0.64, budgetRatio: 0.71 },
-  { id: 'sales', name: '영업', headcount: 70, adoption: 0.52, budgetRatio: 1.16 },
-  { id: 'marketing', name: '마케팅', headcount: 45, adoption: 0.58, budgetRatio: 0.62 },
-  { id: 'finance', name: '재무', headcount: 28, adoption: 0.46, budgetRatio: 0.55 },
+const COLUMNS = [
+  'agent_id',
+  'agent_name',
+  'department',
+  'model',
+  'model_tier',
+  'requests',
+  'errors',
+  'cost_usd',
+  'prev_cost_usd',
+  'budget_usd',
+  'change_date',
+  'change_note',
 ];
 
-// Prices are illustrative values used only to compute the fictional cost column.
-const MODELS = [
-  { id: 'mai-code-2', name: 'MAI Code 2', tier: 'economy', input: 1, output: 5, inTokens: 5200, outTokens: 720, errorRate: 0.008 },
-  { id: 'copilot-fusion', name: 'Copilot Fusion', tier: 'standard', input: 1.5, output: 7.5, inTokens: 6100, outTokens: 820, errorRate: 0.009 },
-  { id: 'claude-opus-5.5', name: 'Claude Opus 5.5', tier: 'premium', input: 4, output: 20, inTokens: 9100, outTokens: 1210, errorRate: 0.005 },
-  { id: 'gpt-6.1-sol', name: 'GPT-6.1 Sol', tier: 'premium', input: 5, output: 25, inTokens: 8800, outTokens: 1120, errorRate: 0.007 },
-];
-
-// [id, name, department, owner, model, permission, scopes, approval, lastReviewed, baseRequests, revokedOn]
+// prettier-ignore
 const AGENTS = [
-  ['agt-01', 'PR 리뷰 도우미', 'platform', '한지민', 'mai-code-2', 'write', 'repo:read;pull_requests:write', 'approved', '2026-10-20', 2100],
-  ['agt-02', '장애 요약 봇', 'platform', '오세훈', 'copilot-fusion', 'read', 'logs:read;incidents:read', 'approved', '2026-09-15', 980],
-  ['agt-03', '인프라 변경 agent', 'platform', '박도윤', 'gpt-6.1-sol', 'admin', 'infra:admin;secrets:read', 'pending', '2026-11-25', 260],
-  ['agt-04', '테스트 생성기', 'platform', '한지민', 'mai-code-2', 'write', 'repo:write', 'approved', '2026-06-30', 1650],
-  ['agt-05', '스펙 작성 도우미', 'product', '이서연', 'claude-opus-5.5', 'write', 'docs:read;docs:write', 'approved', '2026-11-02', 420],
-  ['agt-06', '코드 마이그레이션 agent', 'product', '정우진', 'gpt-6.1-sol', 'write', 'repo:write;pull_requests:write', 'approved', '2026-10-05', 380],
-  ['agt-07', 'UI 카피 검수기', 'product', '이서연', 'mai-code-2', 'read', 'repo:read', 'approved', '2026-11-10', 1480],
-  ['agt-08', '릴리스 노트 작성기', 'product', '최유나', 'copilot-fusion', 'write', 'repo:read;releases:write', 'approved', '2026-07-01', 620],
-  ['agt-09', '고객 문의 분류기', 'support', '강하은', 'mai-code-2', 'read', 'tickets:read', 'approved', '2026-10-28', 2300],
-  ['agt-10', '답변 초안 작성기', 'support', '윤시우', 'copilot-fusion', 'write', 'tickets:write;kb:read', 'approved', '2026-09-30', 1250],
-  ['agt-11', '환불 처리 agent', 'support', '강하은', 'claude-opus-5.5', 'admin', 'billing:admin;tickets:write', 'approved', '2026-08-01', 150],
-  ['agt-12', 'VOC 요약 봇', 'support', '윤시우', 'mai-code-2', 'read', 'tickets:read;surveys:read', 'approved', '2026-11-15', 900],
-  ['agt-13', '제안서 작성 agent', 'sales', '김민준', 'claude-opus-5.5', 'write', 'crm:read;docs:write', 'approved', '2026-10-12', 520],
-  ['agt-14', 'CRM 정리 봇', 'sales', '조예린', 'gpt-6.1-sol', 'admin', 'crm:admin', 'pending', '2026-11-18', 90],
-  ['agt-15', '견적서 초안 작성기', 'sales', '김민준', 'claude-opus-5.5', 'write', 'crm:read;quotes:write', 'approved', '2026-10-01', 330],
-  ['agt-16', '미팅 요약 봇', 'sales', '조예린', 'mai-code-2', 'read', 'calendar:read;crm:read', 'revoked', '2026-11-20', 760],
-  ['agt-17', '캠페인 카피 생성기', 'marketing', '송지아', 'copilot-fusion', 'write', 'cms:write', 'approved', '2026-10-18', 540],
-  ['agt-18', 'SNS 모니터링 봇', 'marketing', '임태오', 'mai-code-2', 'read', 'social:read', 'approved', '2026-09-02', 820],
-  ['agt-19', '이미지 설명 생성기', 'marketing', '송지아', 'gpt-6.1-sol', 'read', 'assets:read', 'pending', '2026-11-22', 120],
-  ['agt-20', '뉴스레터 편집 agent', 'marketing', '임태오', 'mai-code-2', 'write', 'cms:write;mail:send', 'approved', '2026-05-20', 380],
-  ['agt-21', '경비 검증 agent', 'finance', '배수아', 'copilot-fusion', 'read', 'expenses:read', 'approved', '2026-10-25', 300],
-  ['agt-22', '월말 결산 도우미', 'finance', '남궁현', 'claude-opus-5.5', 'write', 'ledger:write', 'approved', '2026-11-05', 110],
-  ['agt-23', '인보이스 추출기', 'finance', '배수아', 'mai-code-2', 'read', 'invoices:read', 'approved', '2026-11-12', 520],
-  ['agt-24', '예산 시뮬레이터', 'finance', '남궁현', 'gpt-6.1-sol', 'admin', 'ledger:admin;budget:write', 'revoked', '2026-10-15', 60, '2026-10-15'],
+  ['agt-01', '코드 리뷰 도우미', '제품 개발', 'Claude Opus 5.5', 'premium', 18400, 92, 712.4, 655.1, 900],
+  ['agt-02', '스펙 작성 도우미', '제품 개발', 'GPT-6.1 Sol', 'premium', 9800, 49, 672.3, 610.8, 800],
+  ['agt-03', '코드 마이그레이션 agent', '제품 개발', 'MAI Code 2', 'economy', 21500, 172, 344.2, 601.3, 700, '2026-11-12', 'GPT-6.1 Sol에서 MAI Code 2로 전환'],
+  ['agt-04', '테스트 생성기', '제품 개발', 'MAI Code 2', 'economy', 26300, 263, 288.6, 270.4, 400],
+  ['agt-05', '견적서 초안 작성기', '영업', 'Claude Opus 5.5', 'premium', 14900, 75, 1136.2, 438.5, 800, '2026-11-09', '견적 자동화 batch 배포'],
+  ['agt-06', '미팅 요약 봇', '영업', 'Copilot Fusion', 'standard', 7200, 58, 196.4, 181.2, 300],
+  ['agt-07', 'CRM 정리 봇', '영업', 'MAI Code 2', 'economy', 5100, 31, 74.8, 70.1, 150],
+  ['agt-08', '고객 응대 봇', '고객 지원', 'Copilot Fusion', 'standard', 38600, 1312, 845.7, 802.3, 1100, '2026-11-24', 'Copilot Fusion gateway 장애'],
+  ['agt-09', '환불 처리 agent', '고객 지원', 'MAI Code 2', 'economy', 12400, 112, 152.3, 149.8, 250],
+  ['agt-10', 'FAQ 갱신 봇', '고객 지원', 'MAI Code 2', 'economy', 3900, 27, 41.2, 44.6, 100],
+  ['agt-11', '인프라 변경 agent', '플랫폼 엔지니어링', 'GPT-6.1 Sol', 'premium', 11200, 101, 465.3, 402.7, 500],
+  ['agt-12', '장애 분석 agent', '플랫폼 엔지니어링', 'Claude Opus 5.5', 'premium', 6800, 34, 538.9, 512.4, 750],
+  ['agt-13', '로그 요약 봇', '플랫폼 엔지니어링', 'MAI Code 2', 'economy', 19700, 177, 205.1, 198.9, 300],
+  ['agt-14', '릴리스 노트 작성기', '플랫폼 엔지니어링', 'Copilot Fusion', 'standard', 2600, 18, 58.4, 61.2, 120],
+  ['agt-15', '캠페인 문구 생성기', '마케팅', 'GPT-6.1 Sol', 'premium', 8300, 66, 512.7, 478.3, 700],
+  ['agt-16', '뉴스레터 편집 agent', '마케팅', 'Copilot Fusion', 'standard', 4100, 29, 118.6, 112.5, 200],
+  ['agt-17', '이미지 설명 생성기', '마케팅', 'MAI Code 2', 'economy', 9600, 86, 98.3, 95.1, 150],
+  ['agt-18', '예산 시뮬레이터', '재무', 'Claude Opus 5.5', 'premium', 3200, 13, 301.5, 288.8, 450],
+  ['agt-19', '정산 검증 agent', '재무', 'MAI Code 2', 'economy', 6700, 47, 82.4, 79.9, 150],
+  ['agt-20', '보고서 초안 작성기', '재무', 'Copilot Fusion', 'standard', 2900, 23, 96.1, 101.7, 180, '2026-11-18', '보고서 template 개편'],
 ];
 
-const SECONDARY_MODEL = {
-  'mai-code-2': 'copilot-fusion',
-  'copilot-fusion': 'mai-code-2',
-  'claude-opus-5.5': 'mai-code-2',
-  'gpt-6.1-sol': 'copilot-fusion',
-};
+const rows = () =>
+  AGENTS.map(([id, name, department, model, tier, requests, errors, cost, previous, budget, changeDate = '', changeNote = '']) => ({
+    id, name, department, model, tier, requests, errors, cost, previous, budget, changeDate, changeNote,
+  }));
 
-/** Deterministic PRNG (mulberry32). */
-function random(seed) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+/** The stories the briefing must find, and nothing else that competes with them. */
+export function assertStories(list = rows()) {
+  const expect = (condition, message) => {
+    if (!condition) throw new Error(`lab data story missing: ${message}`);
   };
+  const ids = (filter) => list.filter(filter).map((row) => row.id).join(',');
+  expect(ids((row) => row.cost / row.budget > THRESHOLDS.budgetAlert) === 'agt-05', 'only agt-05 is over its budget');
+  expect(ids((row) => row.cost / row.budget > THRESHOLDS.budgetWarn && row.cost / row.budget <= THRESHOLDS.budgetAlert) === 'agt-11', 'only agt-11 is between 90% and 100% of its budget');
+  expect(ids((row) => row.errors / row.requests > THRESHOLDS.errorRate) === 'agt-08', 'only agt-08 is over the 2% error rate');
+  expect(ids((row) => (row.previous - row.cost) / row.previous >= THRESHOLDS.saving) === 'agt-03', 'only agt-03 cut its cost by 30% or more');
+  expect(list.filter((row) => row.changeDate).every((row) => row.changeDate >= PERIOD.previousStart && row.changeDate <= PERIOD.end), 'change dates fall in the two periods');
 }
-
-function days() {
-  const result = [];
-  const cursor = new Date(`${FIRST_DAY}T00:00:00Z`);
-  const end = new Date(`${LAST_DAY}T00:00:00Z`);
-  while (cursor <= end) {
-    result.push(cursor.toISOString().slice(0, 10));
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-  }
-  return result;
-}
-
-const isWeekend = (date) => [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
-
-/** Incident windows that the reliability widgets should reveal. */
-function errorRateFor(model, date) {
-  if (model.id === 'copilot-fusion' && date === '2026-11-24') return 0.105;
-  if (model.id === 'copilot-fusion' && date === '2026-11-25') return 0.07;
-  return model.errorRate;
-}
-
-// Premium models hit the organization quota on 11-17..19 (alert) and come close on 11-10 (warn).
-function throttleRateFor(model, date) {
-  const premium = model.tier === 'premium';
-  if (['2026-11-17', '2026-11-18', '2026-11-19'].includes(date)) return premium ? 0.42 : 0.015;
-  if (date === '2026-11-10') return premium ? 0.3 : 0.008;
-  return 0.006;
-}
-
-function csv(header, rows) {
-  const escape = (value) => {
-    const text = String(value);
-    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-  };
-  return `${[header, ...rows].map((row) => row.map(escape).join(',')).join('\n')}\n`;
-}
-
-const round = (value, digits) => Number(value.toFixed(digits));
 
 export function generateLabData() {
-  const rand = random(SEED);
-  const noise = (spread) => 1 - spread + rand() * spread * 2;
-  const calendar = days();
-  const models = new Map(MODELS.map((model) => [model.id, model]));
-
-  const usage = [];
-  calendar.forEach((date, index) => {
-    const weekday = isWeekend(date) ? 0.3 : 1;
-    const growth = 1 + 0.006 * index;
-    for (const [id, , department, , primary, , , , , baseRequests, revokedOn] of AGENTS) {
-      if (revokedOn && date > revokedOn) {
-        continue;
-      }
-      const total = Math.round(baseRequests * weekday * growth * noise(0.15));
-      const split = [
-        [primary, Math.round(total * 0.86)],
-        [SECONDARY_MODEL[primary], total - Math.round(total * 0.86)],
-      ];
-      for (const [modelId, requests] of split) {
-        if (requests <= 0) {
-          continue;
-        }
-        const model = models.get(modelId);
-        const inputTokens = Math.round(requests * model.inTokens * noise(0.12));
-        const outputTokens = Math.round(requests * model.outTokens * noise(0.12));
-        const cost = (inputTokens * model.input + outputTokens * model.output) / 1_000_000;
-        const errors = Math.round(requests * errorRateFor(model, date) * noise(0.25));
-        const throttled = Math.round(requests * throttleRateFor(model, date) * noise(0.25));
-        usage.push([date, id, department, modelId, requests, inputTokens, outputTokens, round(cost, 4), errors, throttled]);
-      }
-    }
-  });
-
-  const activeUsers = [];
-  calendar.forEach((date, index) => {
-    const weekday = isWeekend(date) ? 0.18 : 1;
-    const growth = 1 + 0.004 * index;
-    for (const department of DEPARTMENTS) {
-      activeUsers.push([date, department.id, Math.max(1, Math.round(department.headcount * department.adoption * weekday * growth * noise(0.05)))]);
-    }
-  });
-
-  // Monthly budgets are set from the last 30 days so each department lands on its intended ratio.
-  const last30 = calendar.slice(-30);
-  const costLast30 = (department) =>
-    usage.filter((row) => row[2] === department && last30.includes(row[0])).reduce((sum, row) => sum + row[7], 0);
-  const departments = DEPARTMENTS.map((department) => [
-    department.id,
-    department.name,
-    department.headcount,
-    Math.round(costLast30(department.id) / department.budgetRatio / 50) * 50,
-  ]);
-
-  const files = {
-    'departments.csv': csv(['department_id', 'department_name', 'headcount', 'monthly_budget_usd'], departments),
-    'models.csv': csv(['model_id', 'model_name', 'tier'], MODELS.map((model) => [model.id, model.name, model.tier])),
-    'agents.csv': csv(
-      ['agent_id', 'agent_name', 'department_id', 'owner', 'primary_model', 'permission_level', 'scopes', 'approval_status', 'last_reviewed'],
-      AGENTS.map((agent) => agent.slice(0, 9)),
-    ),
-    'usage_daily.csv': csv(
-      ['date', 'agent_id', 'department_id', 'model_id', 'requests', 'input_tokens', 'output_tokens', 'cost_usd', 'errors', 'throttled'],
-      usage,
-    ),
-    'active_users_daily.csv': csv(['date', 'department_id', 'active_users'], activeUsers),
-  };
-  assertStories({ usage, departments, last30 });
-  return files;
-}
-
-/** Fails loudly if a dashboard story is missing from the generated data. */
-function assertStories({ usage, departments, last30 }) {
-  const byDay = new Map();
-  for (const [date, , , , requests, , , , errors, throttled] of usage) {
-    const day = byDay.get(date) ?? { requests: 0, errors: 0, throttled: 0 };
-    day.requests += requests;
-    day.errors += errors;
-    day.throttled += throttled;
-    byDay.set(date, day);
+  const list = rows();
+  assertStories(list);
+  const quote = (value) => (/[",\n]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value));
+  const lines = [COLUMNS.join(',')];
+  for (const row of list) {
+    lines.push(
+      [row.id, row.name, row.department, row.model, row.tier, row.requests, row.errors, row.cost.toFixed(2), row.previous.toFixed(2), row.budget.toFixed(2), row.changeDate, row.changeNote]
+        .map(quote)
+        .join(','),
+    );
   }
-  const errorDays = [...byDay].filter(([, day]) => day.errors / day.requests > THRESHOLDS.errorRate).map(([date]) => date);
-  const throttleDays = [...byDay].filter(([, day]) => day.throttled / day.requests > THRESHOLDS.throttleRate).map(([date]) => date);
-  const expect = (condition, message) => {
-    if (process.env.LAB_DATA_DEBUG) {
-      console.error(`${condition ? 'ok  ' : 'MISS'} ${message}`);
-    } else if (!condition) {
-      throw new Error(`lab data story missing: ${message}`);
-    }
-  };
-  expect(JSON.stringify(errorDays) === JSON.stringify(['2026-11-24', '2026-11-25']), `error-rate days ${errorDays.join(', ')}`);
-  expect(
-    JSON.stringify(throttleDays) === JSON.stringify(['2026-11-17', '2026-11-18', '2026-11-19']),
-    `throttle-rate days ${throttleDays.join(', ')}`,
-  );
-  const ratio = (id) => {
-    const cost = usage.filter((row) => row[2] === id && last30.includes(row[0])).reduce((sum, row) => sum + row[7], 0);
-    return cost / departments.find((row) => row[0] === id)[3];
-  };
-  expect(ratio('sales') > 1, `sales over budget (${ratio('sales').toFixed(2)})`);
-  expect(ratio('platform') >= THRESHOLDS.budgetWarn && ratio('platform') < 1, `platform near budget (${ratio('platform').toFixed(2)})`);
-  expect(
-    DEPARTMENTS.filter((department) => !['sales', 'platform'].includes(department.id)).every((department) => ratio(department.id) < THRESHOLDS.budgetWarn),
-    'other departments under budget',
-  );
-  const tokens = (modelId) => usage.filter((row) => row[3] === modelId && last30.includes(row[0])).reduce((sum, row) => sum + row[5] + row[6], 0);
-  const cost = (modelId) => usage.filter((row) => row[3] === modelId && last30.includes(row[0])).reduce((sum, row) => sum + row[7], 0);
-  const economyTokens = tokens('mai-code-2') / MODELS.reduce((sum, model) => sum + tokens(model.id), 0);
-  const economyCost = cost('mai-code-2') / MODELS.reduce((sum, model) => sum + cost(model.id), 0);
-  expect(economyTokens > 0.45 && economyCost < 0.35, `economy model share tokens ${economyTokens.toFixed(2)} cost ${economyCost.toFixed(2)}`);
+  return { 'agents.csv': `${lines.join('\n')}\n` };
 }
 
 const README = `# Lab data — Contoso agent usage (가상 데이터)
 
-Agent Governance Dashboard 실습용 CSV입니다. **모든 이름과 수치는 가상**이며, 비용은 예시 단가로
-계산한 값입니다. 실제 model 단가가 아닙니다.
+Agent Control Tower 실습용 CSV입니다. **모든 이름과 수치는 가상**이며, 비용은 예시 단가로 계산한 값입니다.
 
-| 파일 | 행 | 내용 |
-|---|---|---|
-| \`departments.csv\` | 부서 | \`department_id\`, \`department_name\`, \`headcount\`, \`monthly_budget_usd\` (월 AI 예산) |
-| \`models.csv\` | model | \`model_id\`, \`model_name\`, \`tier\` (\`premium\`, \`standard\`, \`economy\`) |
-| \`agents.csv\` | agent | \`agent_id\`, \`agent_name\`, \`department_id\`, \`owner\`, \`primary_model\`, \`permission_level\` (\`read\`, \`write\`, \`admin\`), \`scopes\` (\`;\` 구분), \`approval_status\` (\`approved\`, \`pending\`, \`revoked\`), \`last_reviewed\` |
-| \`usage_daily.csv\` | 날짜 × agent × model | \`date\`, \`agent_id\`, \`department_id\`, \`model_id\`, \`requests\`, \`input_tokens\`, \`output_tokens\`, \`cost_usd\`, \`errors\`, \`throttled\` |
-| \`active_users_daily.csv\` | 날짜 × 부서 | \`date\`, \`department_id\`, \`active_users\` |
+\`agents.csv\`: agent 하나가 한 행입니다 (20행).
 
-* 기간: ${FIRST_DAY} ~ ${LAST_DAY} (60일). 데이터의 마지막 날이 "오늘"입니다.
-* 오류율 = \`errors / requests\`, throttling 비율 = \`throttled / requests\`.
-* 다시 만들기: \`node scripts/generate-lab-data.mjs\` (같은 seed, 같은 결과)
+| 열 | 뜻 |
+|---|---|
+| \`agent_id\`, \`agent_name\`, \`department\` | agent와 소속 부서 |
+| \`model\`, \`model_tier\` | 지금 쓰는 model과 등급 (\`premium\`, \`standard\`, \`economy\`) |
+| \`requests\`, \`errors\` | 이번 30일 요청 수와 실패한 요청 수. 오류율 = \`errors / requests\` |
+| \`cost_usd\`, \`prev_cost_usd\` | 이번 30일 비용, 직전 30일 비용 (USD) |
+| \`budget_usd\` | 30일 예산 (USD) |
+| \`change_date\`, \`change_note\` | 두 기간 안에 있었던 변경(배포, model 전환, 장애). 없으면 빈 값 |
+
+* 이번 기간: ${PERIOD.start} ~ ${PERIOD.end} (30일). 직전 기간: ${PERIOD.previousStart} ~ ${PERIOD.previousEnd}.
+* 다시 만들기: \`node scripts/generate-lab-data.mjs\` (항상 같은 결과)
 `;
 
 function writeTo(directory, files) {
@@ -265,7 +122,7 @@ function writeTo(directory, files) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const files = generateLabData();
-  const targets = process.argv[2] ? [resolve(process.argv[2])] : [join(root, 'lab', 'data'), join(root, 'workspace', 'data'), join(root, 'reference', 'agent-governance', 'data')];
+  const targets = process.argv[2] ? [resolve(process.argv[2])] : [join(root, 'lab', 'data'), join(root, 'workspace', 'data'), join(root, 'reference', 'agent-control-tower', 'data')];
   for (const target of targets) {
     writeTo(target, files);
     console.log(`wrote ${Object.keys(files).length + 1} files to ${target}`);

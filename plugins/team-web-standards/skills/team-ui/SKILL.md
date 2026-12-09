@@ -1,6 +1,6 @@
 ---
 name: team-ui
-description: 'Contoso UI kit(layout, form, dashboard widget: TemplateBar, WidgetGroup, QueryValue, Timeseries, TopList, DataTable), design token, 숫자 형식, UI 상태, 접근성 규칙. USE FOR: frontend/src의 화면, form, 목록, dashboard, 차트, 스타일 작성이나 수정. DO NOT USE FOR: backend 코드, 기술 스택 선택(team-starter), page 골격과 pattern 결정(team-design).'
+description: 'Contoso UI kit(layout, form, dashboard widget: TemplateBar, WidgetGroup, QueryValue, Timeseries, TopList, DataTable, control tower: Briefing, InsightCard, ActionList, EventStream), design token, 숫자 형식, UI 상태, 접근성 규칙. USE FOR: frontend/src의 화면, form, 목록, dashboard, 차트, 스타일 작성이나 수정. DO NOT USE FOR: backend 코드, 기술 스택 선택(team-starter), page 골격과 pattern 결정(team-design).'
 license: MIT
 compatibility: 'Requires a project created from the team-starter golden path.'
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 모든 화면이 같은 Design System 품질을 갖도록 하는 부품 규칙입니다. 컴포넌트와 helper는
 `frontend/src/shared/ui`에서 import합니다. 화면 골격과 pattern 선택은 `team-design`
-skill(dashboard는 D1–D8)을 따릅니다. 차트 library를 설치하지 않습니다. 차트는 아래 widget이 SVG로 그립니다.
+skill(control tower는 T1–T8, dashboard는 D1–D8)을 따릅니다. 차트 library를 설치하지 않습니다. 차트는 아래 widget이 SVG로 그립니다.
 
 ## Dashboard 화면 구성
 
@@ -22,7 +22,7 @@ import {
   TemplateBar, Timeseries, TopList, Widget, WidgetGroup, formatCompact, formatUsd,
 } from '../shared/ui';
 
-<AppShell appName="Agent Governance" environment="SAMPLE DATA" width="wide">
+<AppShell appName="Agent Usage" environment="SAMPLE DATA" width="wide">
   <DashboardCursorProvider>
     <TemplateBar meta="2026-11-01 – 2026-11-30 · 비교 2026-10-02 – 2026-10-31">
       <SegmentedControl label="기간" options={PERIODS} value={days} onChange={setDays} />
@@ -42,6 +42,33 @@ import {
     </WidgetGroup>
   </DashboardCursorProvider>
 </AppShell>
+```
+
+## Control tower 화면 구성
+
+Dashboard 위에 server가 계산한 briefing과 조치 목록을 얹습니다(team-design T1–T8). 문장은 화면에서 만들지 않습니다.
+
+```tsx
+import { ActionList, Briefing, EventStream, Timeseries, Widget, WidgetGroup } from '../shared/ui';
+
+<TemplateBar meta={periodLabel}>{/* 기간, 범위 */}</TemplateBar>
+<Briefing headline={data.briefing.headline} meta="11/01–11/30 · 전체 부서 · 직전 30일과 비교"
+  insights={data.briefing.insights} state={state} />
+
+<WidgetGroup kicker="01 · ACT NOW" title="지금 조치할 일" summary="위험한 것부터, 대상과 이유와 권장 조치를 함께">
+  <Widget id="widget-actions" title="조치 목록" subtitle="위험 6 · 주의 6" span={8} state={state}>
+    <ActionList label="지금 조치할 일 (위험한 것부터)" items={data.actions} maxHeight={520} />
+  </Widget>
+  <Widget id="widget-events" title="변경 이벤트" subtitle="10건 · 최신순" span={4} state={state}>
+    <EventStream label="기간 안의 변경 이벤트" events={changeEvents} maxHeight={520} />
+  </Widget>
+</WidgetGroup>
+
+{/* 근거 widget: insight.evidence와 같은 id, 시계열에는 그 차트를 설명하는 이벤트만 */}
+<Widget id="widget-errors" title="일별 오류율" subtitle="% of requests · 기준 2%" span={6} state={state}>
+  <Timeseries label="일별 오류율" x={dates} series={[errorRate]} thresholds={limits}
+    events={[{ date: '2026-11-24', label: '장애 · Copilot Fusion gateway 장애', tone: 'alert' }]} format={pct} />
+</Widget>
 ```
 
 ## Workspace 화면 구성
@@ -84,6 +111,23 @@ import {
 | `DataTable` | `caption`, `columns`(`{key, header, render, sortValue?, align?}`), `rows`, `rowKey`, `rowSeverity`, `empty`, `maxHeight` | 기본 순서 유지, 열 머리로 정렬(`aria-sort`), sticky header |
 | `SeverityBadge` | `severity` `ok`/`warn`/`alert`/`nodata`, `children` | 모양(●◆▲○) + 단어. 색만으로 상태를 전하지 않음 |
 | `DashboardCursorProvider` | `children` | 안의 모든 `Timeseries` crosshair가 같은 날짜로 움직임 |
+
+`Widget`은 `id`도 받습니다. Briefing과 조치 목록의 `근거 보기`가 `#id`로 이동하고, 이동한 widget은 잠깐 강조됩니다.
+`Timeseries`의 `events`(`{date, label, tone?: 'alert'|'warn'|'info'}`)는 그날에 깃발을 세우고 tooltip, 범례(`변경 이벤트 N건`),
+`데이터 표 보기`에도 적습니다.
+
+## Control tower 부품
+
+| Component | Props | 규칙 |
+|---|---|---|
+| `Briefing` | `headline`, `meta`, `insights`, `state`, `message`, `emptyText`, `kicker`(`00 · BRIEFING`), `title`(`오늘의 briefing`) | TemplateBar 바로 아래. headline 한 문장 → 수준별 개수 → `InsightCard` 목록(4·5개면 2 + 2·3 배치) |
+| `InsightCard` | `insight`(`{id, severity, title, detail, cause?, action?, evidence?}`), `evidenceLabel` | 제목(숫자) · 설명 · `원인` · `조치` · `근거 보기 →`. `article` |
+| `InsightBadge`, `INSIGHT_LABELS` | `severity` `alert`/`warn`/`good`/`info` | ▲ 위험 · ◆ 주의 · ✓ 개선 · ● 참고 |
+| `ActionList` | `label`, `items`(`{id, severity: 'alert'\|'warn', title, target, reason, action, evidence?}`), `emptyText`, `maxHeight` | 받은 순서(위험한 것부터) 그대로. 없으면 `정상` + `지금 조치할 일이 없습니다.` |
+| `EventStream` | `label`, `events`(`{id, date, typeLabel, title, target?, tone?}`), `emptyText`, `maxHeight` | 최신순. 날짜는 `<time>`, 종류는 tone 색 + 단어 |
+
+* `insights`는 server 응답(`app.insights.InsightRead`)을 그대로 넘깁니다. 순서를 바꾸지 않습니다.
+* 근거 id는 feature의 `model.ts`에 상수로 두고 server와 같은 값을 씁니다(`widget-budget` 등).
 
 ## 숫자와 기준 helper
 

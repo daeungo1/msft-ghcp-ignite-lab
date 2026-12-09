@@ -24,7 +24,8 @@ metadata:
 | Runtime | Node.js 24 LTS (최소 22.12), Python 3.12 |
 | 실행 | 루트에서 `npm run dev` → Web `http://localhost:5173`, API `http://localhost:8000` (`/api` proxy) |
 | Error | `{"error": {"code": "...", "message": "..."}}` 하나의 형식 |
-| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token (light/dark). 차트는 UI kit dashboard widget. 부품은 `team-ui`, 화면 골격과 pattern(dashboard D1–D8)은 `team-design` skill |
+| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token (light/dark). 차트는 UI kit dashboard widget. 부품은 `team-ui`, 화면 골격과 pattern(control tower T1–T8, dashboard D1–D8)은 `team-design` skill |
+| Insight | 운영 화면의 briefing 문장과 조치 목록은 server가 `app.insights`로 계산(규칙, LLM 없음) |
 
 승인 패키지 밖의 framework, UI library, CSS framework, HTTP client, 차트 library, pandas를 추가하지 않습니다.
 필요하면 설치하지 말고 plan의 **Open questions**에 남깁니다. Hook이 미승인 설치를 차단합니다.
@@ -51,9 +52,10 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 | `backend/app/db.py` | `Base`, `get_session` dependency (SQLite) |
 | `backend/app/errors.py` | `AppError`, `InvalidInputError`, `NotFoundError`, `DataFileError`, 팀 error envelope handler |
 | `backend/app/ingest.py` | `read_csv(path, RowModel)`: CSV를 pydantic model로 검증. 오류는 파일 이름과 행 번호. `data_dir()` |
+| `backend/app/insights.py` | Control tower insight builder: `limit_insight`(예산), `rate_insight`(오류율 등 기준 비율), `saving_insight`(비용 절감), `headline`, `rank`, 상태 `level`·`worst`, 문장 형식(`pct`, `change_words`, `usd`, `day`, `event_text`, `josa`), 응답 model `InsightRead`, `BriefingRead`(camelCase) |
 | `backend/tests/conftest.py` | `client` fixture (테스트마다 별도 SQLite) |
 | `frontend/src/shared/api/client.ts` | `apiGet`, `apiPost`, `ApiError` (유일한 `fetch` 호출 위치) |
-| `frontend/src/shared/ui/` | Layout(`AppShell`, `PageHeader`, `SplitLayout`, `Card`), control(`Button`, `TextField`, `TextAreaField`, `SelectField`, `SegmentedControl`), 상태(`Skeleton`, `StatusMessage`, `SeverityBadge`, `Tag`, `Stat`), dashboard(`TemplateBar`, `WidgetGroup`, `Widget`, `QueryValue`, `Timeseries`, `TopList`, `DataTable`), 숫자 helper(`formatCompact`, `formatUsd`, `formatPercent`, `formatDay`, `changeBetween`, `severityOf`) |
+| `frontend/src/shared/ui/` | Layout(`AppShell`, `PageHeader`, `SplitLayout`, `Card`), control(`Button`, `TextField`, `TextAreaField`, `SelectField`, `SegmentedControl`), 상태(`Skeleton`, `StatusMessage`, `SeverityBadge`, `Tag`, `Stat`), dashboard(`TemplateBar`, `WidgetGroup`, `Widget`, `QueryValue`, `Timeseries`, `TopList`, `DataTable`), control tower(`Briefing`, `InsightCard`, `ActionList`, `EventStream`), 숫자 helper(`formatCompact`, `formatUsd`, `formatPercent`, `formatDay`, `changeBetween`, `severityOf`) |
 | `frontend/src/shared/styles/` | `tokens.css`(light/dark, motion, type scale), `components.css`(Contoso Blueprint). 팀 소유, 수정 금지 |
 | `scripts/dev.mjs` | API와 Web을 함께 기동 |
 | `.github/copilot-instructions.md`, `.github/instructions/` | 이후 모든 요청에 붙는 팀 규칙 (backend, frontend `applyTo`) |
@@ -76,6 +78,8 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
   `load_source_data(session, data_dir)`가 `read_csv`로 읽어 `repository.replace_all`로 적재합니다.
   `main.py`는 시작할 때 이를 호출하고, `DataFileError`는 저장해 두었다가 API 요청에서 envelope로 돌려줍니다.
 * Dashboard API는 조건 하나에 응답 하나(`GET /api/<domain>/dashboard?days=&<scope>=`)로 모든 widget 데이터를 묶습니다.
+* Control tower는 같은 응답에 `briefing`(headline, insights), `actions`, `events`를 넣습니다. `backend/app/<domain>/briefing.py`가
+  plan의 builder 표대로 `app.insights` 함수로 문장을 만들고, 테스트는 fixture로 문장까지 정확히 비교합니다.
 * 테스트는 `backend/tests/test_<domain>.py`에 수용 기준마다 하나 이상 작성합니다.
 
 ## 4. Frontend feature 패턴

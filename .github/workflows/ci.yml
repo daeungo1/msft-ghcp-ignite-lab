@@ -73,7 +73,7 @@ jobs:
           npm run build
 
   reference:
-    name: Reference Agent Governance app scores 12/12
+    name: Reference Agent Control Tower app scores 12/12
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -84,14 +84,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install, test, build
-        working-directory: reference/agent-governance
+        working-directory: reference/agent-control-tower
         run: |
           npm run setup
           npm run test:api
           npm run test:web
           npm run build
       - name: Team Check (strict, runs pytest and Vitest)
-        run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/agent-governance --strict
+        run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/agent-control-tower --strict
 
   devcontainer:
     name: Codespace devcontainer is ready for Lab 00
@@ -132,21 +132,22 @@ jobs:
           node scripts/hol.mjs doctor
       - name: Run A stand-in, then hol park
         run: |
-          test -f workspace/data/usage_daily.csv
+          test -f workspace/data/agents.csv
           mkdir -p workspace/web && printf '<html><body>dashboard</body></html>\n' > workspace/web/index.html
           node scripts/hol.mjs park run-a
           test -f .runs/run-a/web/index.html
-          test -f .runs/run-a/data/usage_daily.csv
+          test -f .runs/run-a/data/agents.csv
           test "$(ls -A workspace | LC_ALL=C sort | tr '\n' ' ')" = ".git REQUIREMENT.md data "
-      - name: hol init installs Spec Kit with the team preset
+      - name: hol init installs Spec Kit with the team preset and the golden path
         run: |
           node scripts/hol.mjs init
           grep -q "team-web-standards" workspace/.specify/memory/constitution.md
-          test -f workspace/.github/skills/speckit-specify/SKILL.md
-          cd workspace
-          specify preset list
-          specify preset resolve plan-template | tee "$RUNNER_TEMP/plan-resolve.txt"
-          grep -q "team-web-standards" "$RUNNER_TEMP/plan-resolve.txt"
+          for step in specify plan tasks implement; do
+            grep -q "source: preset:team-web-standards" "workspace/.github/skills/speckit-$step/SKILL.md"
+          done
+          test -f workspace/.team/standard.json
+          test -f workspace/backend/app/insights.py
+          test -d workspace/frontend/node_modules
       - name: hol checkpoint app, then compare Run A and Run B
         run: |
           node scripts/hol.mjs checkpoint app

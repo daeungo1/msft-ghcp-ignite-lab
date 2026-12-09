@@ -4,7 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
+  ActionList,
+  Briefing,
   DataTable,
+  EventStream,
   QueryValue,
   SegmentedControl,
   Timeseries,
@@ -208,5 +211,104 @@ describe('SegmentedControl', () => {
 
     await user.keyboard('{ArrowRight}');
     expect(within(group).getByRole('radio', { name: '14일' })).toHaveAttribute('aria-checked', 'true');
+  });
+});
+
+describe('control tower kit', () => {
+  it('shows the headline, severity counts, and insight cards with an evidence link', () => {
+    render(
+      <Briefing
+        headline="11/01–11/30 비용 $8.9K(직전 대비 18.3% 증가), 위험 1건"
+        meta="11/01–11/30 · 비교 10/02–10/31"
+        insights={[
+          {
+            id: 'budget',
+            severity: 'alert',
+            title: '영업 비용이 기간 예산의 116.4%',
+            detail: '직전 30일보다 52.1% 증가했습니다.',
+            cause: '11/09 견적 자동화 batch 배포',
+            action: '견적 batch를 economy model로 바꿉니다.',
+            evidence: 'widget-budget',
+          },
+          { id: 'switch', severity: 'good', title: '코드 마이그레이션 agent 비용 43% 감소', detail: 'MAI Code 2 전환 효과입니다.' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('heading', { level: 2, name: '오늘의 briefing' })).toBeInTheDocument();
+    expect(screen.getByText(/위험 1건/)).toBeInTheDocument();
+    const counts = screen.getByRole('list', { name: 'insight 수' });
+    expect(within(counts).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['위험 1', '개선 1']);
+    const card = screen.getByRole('article', { name: '영업 비용이 기간 예산의 116.4%' });
+    expect(within(card).getByText('위험')).toBeInTheDocument();
+    expect(within(card).getByText('11/09 견적 자동화 batch 배포')).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: /근거 보기/ })).toHaveAttribute('href', '#widget-budget');
+  });
+
+  it('says so when there is nothing to report or nothing to do', () => {
+    render(
+      <>
+        <Briefing insights={[]} />
+        <ActionList label="지금 조치할 일" items={[]} />
+      </>,
+    );
+    expect(screen.getByText('기준을 넘은 지표와 위험한 변화가 없습니다.')).toBeInTheDocument();
+    expect(screen.getByText(/지금 조치할 일이 없습니다/)).toBeInTheDocument();
+  });
+
+  it('lists actions with target, reason, next step, and proof', () => {
+    render(
+      <ActionList
+        label="지금 조치할 일"
+        items={[
+          {
+            id: 'a1',
+            severity: 'alert',
+            title: '영업 예산 116.4%',
+            target: '영업',
+            reason: '기간 예산을 $612 넘었습니다.',
+            action: 'agent별 월 한도를 정합니다.',
+            evidence: 'widget-budget',
+          },
+        ]}
+      />,
+    );
+    const item = within(screen.getByRole('list', { name: '지금 조치할 일' })).getByRole('listitem');
+    expect(item).toHaveTextContent('위험');
+    expect(item).toHaveTextContent('권장 조치 agent별 월 한도를 정합니다.');
+    expect(within(item).getByRole('link', { name: /근거 보기/ })).toHaveAttribute('href', '#widget-budget');
+  });
+
+  it('marks change events on time series and lists them in the event stream', () => {
+    const { container } = render(
+      <>
+        <Timeseries
+          label="일별 오류율"
+          x={['2026-11-23', '2026-11-24', '2026-11-25']}
+          series={[{ id: 'rate', label: '오류율', values: [0.01, 0.1, 0.07] }]}
+          format={(value) => formatPercent(value)}
+          events={[
+            { date: '2026-11-24', label: 'Copilot Fusion gateway 장애', tone: 'alert' },
+            { date: '2026-10-01', label: '범위 밖 이벤트' },
+          ]}
+        />
+        <EventStream
+          label="변경 이벤트"
+          events={[{ id: 'e1', date: '2026-11-24', typeLabel: '장애', title: 'Copilot Fusion gateway 장애', tone: 'alert' }]}
+        />
+      </>,
+    );
+    expect(container.querySelectorAll('[data-event]')).toHaveLength(1);
+    expect(screen.getByText('변경 이벤트', { selector: 'li' })).toHaveTextContent('1건');
+    const stream = screen.getByRole('list', { name: '변경 이벤트' });
+    expect(within(stream).getByText('11/24')).toHaveAttribute('dateTime', '2026-11-24');
+  });
+
+  it('gives a widget an anchor for evidence links', () => {
+    render(
+      <Widget id="widget-budget" title="부서별 예산">
+        본문
+      </Widget>,
+    );
+    expect(screen.getByRole('region', { name: '부서별 예산' })).toHaveAttribute('id', 'widget-budget');
   });
 });

@@ -17,9 +17,9 @@ Spec Kit이 **절차**(specify → plan → tasks → implement)를 고정한다
 | 유형 | 이름 | 역할 | 성격 |
 |---|---|---|---|
 | Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile 기본값 | 안내 (template) |
-| Skill | `team-starter` | Team Profile, golden path starter, backend/frontend 패턴 | 안내 |
-| Skill | `team-ui` | Contoso UI kit(layout, form, dashboard widget), design token, 숫자 형식, UI 상태, 접근성 | 안내 |
-| Skill | `team-design` | Dashboard 규칙 D1–D8(Datadog 원칙 기반), overview-first 화면 골격, pattern catalog 9종, Contoso Blueprint 시각 언어, design review checklist | 안내 |
+| Skill | `team-starter` | Team Profile, golden path starter(insight engine `app.insights` 포함), backend/frontend 패턴 | 안내 |
+| Skill | `team-ui` | Contoso UI kit(layout, form, dashboard widget, control tower: Briefing · ActionList · EventStream · 이벤트 깃발), design token, 숫자 형식, UI 상태, 접근성 | 안내 |
+| Skill | `team-design` | Control tower 규칙 T1–T8(briefing, insight, 조치 목록, 변경 이벤트), Dashboard 규칙 D1–D8(Datadog 원칙 기반), overview-first 화면 골격, pattern catalog 10종, Contoso Blueprint 시각 언어, design review checklist | 안내 |
 | Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) | 강제 (script 판정) |
 | Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰. 코드를 수정하지 않음 | 검토 |
 | Hook | `preToolUse` | 위험 명령, 미승인 package, 다른 generator, 팀 소유 파일 편집 차단 | 강제 |
@@ -40,7 +40,7 @@ team-web-standards/
 │   ├── team-ui/SKILL.md
 │   ├── team-design/
 │   │   ├── SKILL.md
-│   │   └── references/{dashboard-patterns.md, pattern-catalog.md, review-checklist.md}
+│   │   └── references/{control-tower-patterns.md, dashboard-patterns.md, pattern-catalog.md, review-checklist.md}
 │   └── team-check/
 │       ├── SKILL.md
 │       └── scripts/{check.mjs, rules.mjs}
@@ -84,10 +84,10 @@ Spec Kit은 preset을 먼저 설치한 뒤 constitution을 만듭니다. 그래�
 | Spec Kit 단계 | Plugin 개입 |
 |---|---|
 | constitution | preset이 팀 constitution(원칙 5개)을 배치 |
-| specify | constitution: 기술 선택은 plan에서만 |
-| plan | plan template의 Technical Context, Team Standard Check, 구조, UI Design(`team-design`) |
-| tasks | tasks template: T001 golden path → 테스트 → 구현 → `/team-check` |
-| implement | `team-starter`, `team-ui`, `team-design` skill, hook 2종, starter instructions |
+| specify | 팀 버전 `/speckit-specify`: spec.md 한 장(수용 기준 AC1..), 기술 선택은 plan에서만 |
+| plan | 팀 버전 `/speckit-plan`: Technical Context, Team Standard Check, Backend, briefing builder 표(수용 기준 · 조건 · builder · widget), Frontend, 테스트 |
+| tasks | 팀 버전 `/speckit-tasks`: 11개, T001 golden path 확인 → backend → frontend → build → README → Team Check |
+| implement | 팀 버전 `/speckit-implement`, `team-starter`, `team-ui`, `team-design` skill, hook 2종, starter instructions |
 | verify | `/team-check` 12항목, `team-reviewer` agent |
 
 ## Team Check

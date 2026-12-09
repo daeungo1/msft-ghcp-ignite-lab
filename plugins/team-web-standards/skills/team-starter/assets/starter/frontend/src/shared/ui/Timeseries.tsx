@@ -18,6 +18,14 @@ export interface TimeseriesThreshold {
   severity: 'warn' | 'alert';
 }
 
+/** A change event drawn as a vertical marker on its date (team-design T6). */
+export interface TimeseriesEvent {
+  /** ISO date (YYYY-MM-DD); events outside x are not drawn. */
+  date: string;
+  label: string;
+  tone?: 'alert' | 'warn' | 'info';
+}
+
 /**
  * line: rates and comparisons (default). area: one volume. bars: counts.
  * stacked-bars: parts that add up to a total; never stack rates or percentages.
@@ -37,6 +45,8 @@ export interface TimeseriesProps {
   height?: number;
   /** Value shown next to each legend entry. */
   legendValue?: 'sum' | 'avg' | 'last' | 'max';
+  /** Change events (deploys, incidents, quota changes) marked on their dates. */
+  events?: ReadonlyArray<TimeseriesEvent>;
 }
 
 const MARGIN = { top: 14, right: 12, bottom: 22, left: 52 };
@@ -97,6 +107,7 @@ export function Timeseries({
   thresholds = [],
   height = 220,
   legendValue = 'sum',
+  events = [],
 }: TimeseriesProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>(640);
   const cursor = useSyncedCursor();
@@ -168,6 +179,11 @@ export function Timeseries({
       moveTo(next());
     }
   };
+
+  const markers = events
+    .map((event) => ({ ...event, index: x.indexOf(event.date) }))
+    .filter((event) => event.index >= 0);
+  const eventsOn = (date: string) => markers.filter((event) => event.date === date);
 
   const barGroup = band * 0.72;
   const tooltipOnRight = active >= 0 && xAt(active) < width / 2;
@@ -281,6 +297,17 @@ export function Timeseries({
             </g>
           ))}
 
+          {markers.map((event) => (
+            <g key={`${event.date}-${event.label}`} className={`ct-ts__event ct-ts__event--${event.tone ?? 'info'}`} data-event={event.date}>
+              <title>{`${event.date} ${event.label}`}</title>
+              <line className="ct-ts__event-line" x1={xAt(event.index)} x2={xAt(event.index)} y1={MARGIN.top} y2={baseline} />
+              <path
+                className="ct-ts__event-flag"
+                d={`M${xAt(event.index) - 4},${MARGIN.top - 8} h8 v5 l-4,4 l-4,-4 Z`}
+              />
+            </g>
+          ))}
+
           {active >= 0 ? <line className="ct-ts__crosshair" x1={xAt(active)} x2={xAt(active)} y1={MARGIN.top} y2={baseline} /> : null}
 
           <rect
@@ -300,6 +327,12 @@ export function Timeseries({
             style={tooltipOnRight ? { left: xAt(active) + 12 } : { right: width - xAt(active) + 12 }}
           >
             <p className="ct-ts__tooltip-date">{x[active]}</p>
+            {eventsOn(x[active]).map((event) => (
+              <p key={event.label} className={`ct-ts__tooltip-event ct-ts__tooltip-event--${event.tone ?? 'info'}`}>
+                <span aria-hidden="true">▼ </span>
+                {event.label}
+              </p>
+            ))}
             <ul>
               {series.map((item, seriesIndex) => {
                 const breach = kind === 'line' || kind === 'area' ? worstThreshold(item.values[active], thresholds) : undefined;
@@ -339,6 +372,13 @@ export function Timeseries({
             </li>
           );
         })}
+        {markers.length > 0 ? (
+          <li className="ct-ts__legend-event">
+            <span className="ct-ts__event-swatch" aria-hidden="true" />
+            변경 이벤트
+            <span className="ct-figure">{markers.length}건</span>
+          </li>
+        ) : null}
       </ul>
 
       <details className="ct-data-details">
@@ -359,6 +399,7 @@ export function Timeseries({
                     합계
                   </th>
                 ) : null}
+                {markers.length > 0 ? <th scope="col">이벤트</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -374,6 +415,13 @@ export function Timeseries({
                     );
                   })}
                   {stacked ? <td className="ct-num">{format(totals[index])}</td> : null}
+                  {markers.length > 0 ? (
+                    <td>
+                      {eventsOn(date)
+                        .map((event) => event.label)
+                        .join(', ')}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>

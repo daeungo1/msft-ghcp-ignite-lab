@@ -1,25 +1,27 @@
-# 03 · Specify, Plan, Tasks (20–31분)
+# 03 · Specify, Plan, Tasks (20–23분)
 
 | 항목 | 내용 |
 |---|---|
 | 목표 | Spec Kit 절차로 무엇을 만들지 고정하고, Team Plugin이 어떻게 만들지 고정하는 것을 봅니다 |
-| 결과 | `specs/001-*/spec.md`, `plan.md`, `tasks.md` |
+| 결과 | `specs/001-agent-control-tower/spec.md`, `plan.md`, `tasks.md` |
 | 다음 | [04 · Implement](04-implement.md) |
 
-각 단계가 끝나면 산출물에서 **볼 곳 한 군데**만 확인합니다.
+세 단계 모두 아래 상자의 prompt를 **그대로 복사해** 붙여 넣습니다. 팀 preset이 각 단계를 짧은 팀 버전으로
+바꿔 두었기 때문에 단계마다 파일 하나만 생기고, 리허설에서는 세 단계가 합쳐 1분 안에 끝났습니다.
+각 단계가 끝나면 **볼 곳 한 군데**만 확인합니다.
 
-## 1. Specify (4분)
+## 1. Specify
 
 새 Chat(`+`)을 열고 입력합니다. Run A와 **같은 요구사항**입니다.
 
 ```text
-/speckit-specify REQUIREMENT.md의 요구사항으로 기능 명세를 작성해줘
+/speckit-specify REQUIREMENT.md
 ```
 
-**볼 곳 — `spec.md`**: 수용 기준 7개가 Given/When/Then으로 들어갔는가. 예산 100%, 검토 90일처럼 경계값이 Edge Cases에 있는가. 기술 용어가 없는가.
-Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니다.
+**볼 곳 — `spec.md`의 수용 기준**: AC1~AC5가 요구사항 순서대로 있고, 숫자(예산 90%·100%, 오류율 2%, 절감 30%)가
+그대로 들어 있는가. 기술 용어는 없습니다. Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니다.
 
-## 2. Plan (4분)
+## 2. Plan
 
 ```text
 /speckit-plan
@@ -27,55 +29,53 @@ Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니
 
 **볼 곳 — `plan.md`의 Technical Context와 Team Standard Check**
 
-* React, Vite, TypeScript, FastAPI, SQLAlchemy 2, SQLite가 이미 적혀 있습니다. CSV는 시작할 때
-  `app.ingest.read_csv`로 검증해 SQLite에 넣고, 차트는 팀 UI kit widget으로 그립니다(차트 library, pandas 없음).
-* **내가 고르지 않았습니다.** Team Plugin의 preset이 plan template에 팀 값을 채워 두었습니다.
+* React, Vite, TypeScript, FastAPI, SQLAlchemy 2, SQLite가 이미 적혀 있습니다. **내가 고르지 않았습니다.**
+  팀 preset의 plan command가 Team Profile을 고정값으로 넣었습니다.
 * Team Standard Check 표에서 원칙 I–V가 모두 PASS인지 봅니다.
 
-**볼 곳 — `plan.md`의 UI Design**: `team-design` skill의 dashboard 규칙(D1–D8)으로 group 표가 채워졌는가.
+**볼 곳 — `plan.md`의 Briefing 표**: insight마다 어떤 `app.insights` builder가 문장을 만드는지 적혀 있는가.
 
-| Group | 기대하는 모습 |
-|---|---|
-| TemplateBar | 기간 7/14/30일, 부서 선택, 비교 기간 표시 |
-| 01 · OVERVIEW | KPI 5개(총 토큰, 총 비용, 일평균 활성 사용자, 오류율, throttling) + 직전 기간 대비 |
-| 02–04 | 일별 토큰(model별 누적), 활성 사용자, model별 비용, 부서별 예산, 오류율·throttling 기준선 |
-| 05 · ACCESS | 위험한 권한이 이유와 함께 맨 위인 표 |
+| AC | 조건 | builder |
+|---|---|---|
+| AC2 | 예산 100% 초과 위험, 90% 초과 주의 | `limit_insight` |
+| AC2 | 오류율 2% 초과 위험 | `rate_insight` |
+| AC2 | 비용 30% 이상 감소 개선 | `saving_insight` |
+| AC1 | 요약 한 문장 | `headline` |
 
-Datadog 같은 운영 dashboard의 검증된 규칙(전역 조건, group, 비교 기준, 기준선, 색 + 모양 + 단어)이
-skill에 들어 있어서, 경제적 model도 같은 설계 언어로 계획합니다.
+숫자를 늘어놓는 것은 어떤 model이든 잘합니다. 차이는 **판단을 어떻게 만드는가**입니다. 비교 기준, 원인 연결,
+순위, 문장 형식이 팀 부품(`app.insights`)에 들어 있어서, 경제적 model도 같은 판단 구조로 계획하고 문장을 새로 짓지 않습니다.
 
 > 사람이 승인하는 지점입니다. 팀 표준과 다른 선택이 있으면 여기서 멈추고 Copilot에게 고치게 합니다.
 
-## 3. Tasks (3분)
+## 3. Tasks
 
 ```text
 /speckit-tasks
 ```
 
-**볼 곳 — `tasks.md`의 첫 task와 마지막 task**
-
-* T001: 팀 golden path starter 생성 (`scaffold.mjs`)
-* 각 user story: 테스트가 구현보다 먼저
-* 마지막: `/team-check`로 남은 항목 확인 후 수정
+**볼 곳 — `tasks.md`**: task가 11개 안팎이고, 순서가 golden path 확인 → backend 테스트 → backend 코드 →
+frontend 테스트 → frontend 코드 → build → README → Team Check입니다. 테스트가 구현보다 먼저입니다.
 
 ## 확인
 
-* `specs/` 아래에 spec, plan, tasks 세 파일
-* plan.md에 팀 stack과 dashboard group 표, tasks.md의 T001이 golden path
+* `specs/001-agent-control-tower/` 아래에 spec, plan, tasks 세 파일
+* plan.md에 팀 stack과 builder 표
 
 ## 대기 중 설명 (facilitator)
 
 * Spec Kit은 **무엇을** 만들지(요구, 수용 기준, 작업 순서), Team Plugin은 **어떻게**
   만들지(stack, 구조, 디자인, 품질 기준)를 고정합니다.
-* Plugin은 Spec Kit을 fork하지 않습니다. Spec Kit의 공식 확장 지점인 **preset**으로 template만 바꿉니다.
+* Plugin은 Spec Kit을 fork하지 않습니다. Spec Kit의 공식 확장 지점인 **preset**으로 constitution과
+  command 네 개(specify, plan, tasks, implement)를 팀 버전으로 바꿉니다
+  ([`speckit-preset/`](../plugins/team-web-standards/speckit-preset/)).
 
 ## 막혔을 때
 
 | 증상 | 조치 |
 |---|---|
 | `/speckit-specify`가 목록에 없음 | Lab 02의 `hol init`을 다시 실행하고 새 Chat을 엽니다 |
-| 26분까지 plan이 없음 | `hol checkpoint plan`으로 완성된 spec, plan을 받고 `/speckit-tasks`부터 진행합니다 |
-| Clarify를 권함 | 오늘은 건너뜁니다. 시간이 남으면 `/speckit-clarify`를 써 봅니다 |
+| 23분까지 plan이 없음 | `hol checkpoint plan`으로 완성된 spec, plan을 받고 `/speckit-tasks`부터 진행합니다 |
+| Clarify를 권함 | 오늘은 건너뜁니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: `copilot` 입력창에 같은 slash command를 입력합니다.

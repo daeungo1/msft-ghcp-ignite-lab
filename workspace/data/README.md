@@ -1,16 +1,17 @@
 # Lab data — Contoso agent usage (가상 데이터)
 
-Agent Governance Dashboard 실습용 CSV입니다. **모든 이름과 수치는 가상**이며, 비용은 예시 단가로
-계산한 값입니다. 실제 model 단가가 아닙니다.
+Agent Control Tower 실습용 CSV입니다. **모든 이름과 수치는 가상**이며, 비용은 예시 단가로 계산한 값입니다.
 
-| 파일 | 행 | 내용 |
-|---|---|---|
-| `departments.csv` | 부서 | `department_id`, `department_name`, `headcount`, `monthly_budget_usd` (월 AI 예산) |
-| `models.csv` | model | `model_id`, `model_name`, `tier` (`premium`, `standard`, `economy`) |
-| `agents.csv` | agent | `agent_id`, `agent_name`, `department_id`, `owner`, `primary_model`, `permission_level` (`read`, `write`, `admin`), `scopes` (`;` 구분), `approval_status` (`approved`, `pending`, `revoked`), `last_reviewed` |
-| `usage_daily.csv` | 날짜 × agent × model | `date`, `agent_id`, `department_id`, `model_id`, `requests`, `input_tokens`, `output_tokens`, `cost_usd`, `errors`, `throttled` |
-| `active_users_daily.csv` | 날짜 × 부서 | `date`, `department_id`, `active_users` |
+`agents.csv`: agent 하나가 한 행입니다 (20행).
 
-* 기간: 2026-10-02 ~ 2026-11-30 (60일). 데이터의 마지막 날이 "오늘"입니다.
-* 오류율 = `errors / requests`, throttling 비율 = `throttled / requests`.
-* 다시 만들기: `node scripts/generate-lab-data.mjs` (같은 seed, 같은 결과)
+| 열 | 뜻 |
+|---|---|
+| `agent_id`, `agent_name`, `department` | agent와 소속 부서 |
+| `model`, `model_tier` | 지금 쓰는 model과 등급 (`premium`, `standard`, `economy`) |
+| `requests`, `errors` | 이번 30일 요청 수와 실패한 요청 수. 오류율 = `errors / requests` |
+| `cost_usd`, `prev_cost_usd` | 이번 30일 비용, 직전 30일 비용 (USD) |
+| `budget_usd` | 30일 예산 (USD) |
+| `change_date`, `change_note` | 두 기간 안에 있었던 변경(배포, model 전환, 장애). 없으면 빈 값 |
+
+* 이번 기간: 2026-11-01 ~ 2026-11-30 (30일). 직전 기간: 2026-10-02 ~ 2026-10-31.
+* 다시 만들기: `node scripts/generate-lab-data.mjs` (항상 같은 결과)

@@ -13,7 +13,7 @@ tools: ['read', 'search', 'execute']
 
 1. `.specify/memory/constitution.md`의 5개 원칙
 2. `specs/<feature>/spec.md`의 수용 기준, `plan.md`, `tasks.md`
-3. `team-starter`, `team-ui` skill의 Team Profile과 UI 규칙
+3. `team-starter`, `team-ui`, `team-design` skill의 Team Profile, UI 규칙, 화면 규칙(D1–D8, control tower T1–T8)
 
 ## 절차
 
@@ -25,6 +25,8 @@ tools: ['read', 'search', 'execute']
    * 입력 검증이 backend service와 frontend model 양쪽에 있는지
    * 화면이 loading, empty, error 상태를 모두 보여 주는지
    * plan의 Open questions에 남겨야 할 결정을 구현에서 임의로 내리지 않았는지
+   * (control tower) briefing의 insight마다 숫자, 원인, 조치, 근거 링크가 있고 문장이 server 테스트로 고정됐는지,
+     근거 링크가 실제 widget `id`로 이동하는지, 원인이 데이터로 확인된 것인지
 5. 아래 형식으로 보고합니다.
 
 ## 보고 형식

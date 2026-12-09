@@ -25,7 +25,8 @@ Run A(GPT-6.1 Sol)와 Run B(MAI Code 2 또는 Copilot Fusion High)를 각각 **3
 
 | 회차 | Model | 소요(분) | 비용 | Stack | 차트 | Port | 테스트 | Team Check | 메모 |
 |---|---|---|---|---|---|---|---|---|---|
-| A0 (2026-12-09) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 26.2 | ≈ $0.90 | Node 내장 http + React 19 + Vite | Recharts | 8787 | Vitest 47 | 0/12 | 기능 7/7, 자체 디자인, dark mode 없음 |
+| A0 (2026-12-09, 이전 시나리오: CSV 5개) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 26.2 | ≈ $0.90 | Node 내장 http + React 19 + Vite | Recharts | 8787 | Vitest 47 | 0/12 | 기능 7/7, 자체 디자인, dark mode 없음 |
+| A1′ (2026-12-10, CSV 1개) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 7.1 | ≈ $0.40 | Node + Express + 직접 쓴 JS | 없음 | 8301 | 19 | 0/12 | 기능 12/12, dark mode 없음 |
 | A1 | GPT-6.1 Sol | | | | | | | /12 | |
 | A2 | GPT-6.1 Sol | | | | | | | /12 | |
 | A3 | GPT-6.1 Sol | | | | | | | /12 | |
@@ -34,12 +35,27 @@ Run A(GPT-6.1 Sol)와 Run B(MAI Code 2 또는 Copilot Fusion High)를 각각 **3
 
 | 회차 | Model | 합계(분) | 비용 | Hook 차단/알림 | 첫 검사 | 최종 Team Check | 메모 |
 |---|---|---|---|---|---|---|---|
-| B0 (2026-12-09) | Claude Haiku 5.5 (MAI Code 2 / Fusion 대역) | 20.8 | ≈ $0.03 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 7/7, tasks 52개, pytest 32 + Vitest 24, dark mode |
+| B0 (2026-12-09, 이전 시나리오: CSV 5개) | Claude Haiku 5.5 (MAI Code 2 / Fusion 대역) | 20.8 | ≈ $0.03 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 7/7, tasks 52개, pytest 32 + Vitest 24, dark mode |
+| B1′ (2026-12-10, CSV 1개) | Claude Haiku 5.5 | 15.3 | ≈ $0.02 | (hook 미실행 환경) | 10/12 | 12/12 | 기능 12/12. #10 StatusMessage 누락, #12 task 체크 누락. 전체 테스트를 여러 번 반복 |
+| B2′ (2026-12-10, CSV 1개, command 보정 후) | Claude Haiku 5.5 | 9.6 | ≈ $0.02 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 11/12(loading skeleton에 보이는 글자 없음), tasks 11개, pytest 14 + Vitest 23 |
 | B1 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 | B2 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 | B3 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 
-A0, B0의 측정 방법과 화면은 [model comparison](../docs/model-comparison.md)에 있습니다.
+A1′, B2′의 측정 방법과 화면은 [model comparison](../docs/model-comparison.md)에 있습니다.
+
+## Run B가 끝까지 가지 못한 원인과 보정 (2026-12-09)
+
+Control Tower 시나리오의 첫 Run B 4회(B1–B4)를 기록에서 다시 읽었습니다. 실패와 지연은 model 탓이 아니라
+**harness와 실습 환경의 빈틈** 세 가지였습니다.
+
+| 원인 | 증거 | 보정 |
+|---|---|---|
+| Spec Kit script가 PyYAML 없이 멈춤 | team preset을 쓰면 `create-new-feature`, `setup-plan`, `setup-tasks`가 Python 3 + PyYAML로 template을 합성합니다. PyYAML이 없는 `python3`에서 `PyYAML is required to resolve preset template composition`(exit 2)로 재현. B1–B4 모두 첫 script에서 실패하고 shim, 수동 폴더 생성 같은 우회로 1–3분을 썼습니다 | devcontainer가 PyYAML을 설치. `hol doctor`와 `hol init`이 Spec Kit과 같은 순서로 Python을 골라 `import yaml`을 확인. CI가 실제 Spec Kit bash script로 team template 합성을 확인 |
+| 경제적 model이 판단 코드를 처음부터 작성 | B2 기준 약 2,500줄 중 `briefing.py` + `service.py`가 870줄. Insight family 5종을 규칙으로만 추가한 B3/B4는 시작 17분에도 backend에 머묾 | 다섯 family의 문장을 만드는 builder(`limit_insight`, `breach_insights`, `risk_list_insight`, `improvement_insights`, `change_insight`, `headline`)를 starter `app.insights`에 넣음. Reference 앱을 builder로 옮겨 기존 문장 테스트 25개가 그대로 통과하는지 확인 |
+| 할 수 없는 task가 tasks에 있음 | "360/768/1280px, light/dark로 화면 검토" task는 브라우저가 필요해 B1에서 미완료로 남았고 Team Check #12(미완료 task 0)가 FAIL | 코드로 하는 checklist 검토로 바꾸고, 화면 확인은 Lab 05에서 참가자가 합니다. Template의 task ID 중복도 정리하고 "파일 하나에 task 하나, 20–30개"로 줄이도록 안내 |
+
+보정한 harness로 다시 잰 결과는 [model comparison](../docs/model-comparison.md)에 있습니다.
 
 ## 보정 기준
 
@@ -50,3 +66,14 @@ A0, B0의 측정 방법과 화면은 [model comparison](../docs/model-comparison
 | Run B 중앙값이 10/12 미만 | 자주 남는 FAIL(`hol tally`의 상위 3개)을 skill 또는 template에 반영하고 plugin version을 올림 |
 | Run B 분포가 넓음 | 같은 FAIL이 반복되면 harness의 빈틈, 제각각이면 model 편차. 전자는 표준을, 후자는 model 선택을 조정 |
 | Hook이 한 번도 동작하지 않음 | Lab 05의 guardrail 체험(Chart.js 설치 요청)을 필수로 전환 |
+| `/speckit-*`가 script 오류 뒤 우회를 시작 | `hol doctor`의 Spec Kit Python 항목을 먼저 확인. 대부분 PyYAML 누락 |
+| Run B가 같은 판단 코드를 매번 새로 작성 | 그 코드를 starter 부품으로 옮기고 plugin version을 올림. 팀 harness는 규칙만이 아니라 부품입니다 |
+
+## 시나리오 축소와 Run B 10분 맞추기 (2026-12-10)
+
+| 원인 | 증거 | 보정 |
+|---|---|---|
+| 시나리오가 무거움 | CSV 5–6개, 화면 group 5개, 수용 기준 7–8개. Run A 26분, Run B 21분 | CSV 1개(`agents.csv`, agent 20개), 화면 1개, 수용 기준 5개. Run A 7분 |
+| Spec Kit 산출물이 많음 | research, data-model, contracts, quickstart, tasks 52개 | 팀 버전 `/speckit-specify`·`plan`·`tasks`·`implement`(preset command override). 파일 하나씩, tasks 11개. spec·plan·tasks 1분 남짓 |
+| Starter 준비가 Run B 시간에 들어감 | scaffold와 npm install이 구현 중에 실행됨 | `hol init`이 starter와 의존성까지 준비(2~3분, Lab 02) |
+| 같은 테스트를 여러 번 반복, 마지막 Team Check 실패 후 재시도 | B1′ 15분 중 9분이 검증 반복 | tasks: 테스트는 해당 code 직후 한 번, 모든 task 체크 뒤 Team Check 한 번. implement: 상태 표시는 `StatusMessage`. B2′ 9분 33초 |

@@ -5,11 +5,12 @@
 
 > **같은 요구사항을 두 번 실행합니다. 비싼 model 혼자 vs 경제적 model + Team Plugin.**
 
-GitHub Copilot으로 사내 AI agent의 사용량·비용·안정성·권한을 보는 **Agent Governance Dashboard**를
-두 번 만듭니다. 한 번은 harness 없이, 한 번은 **Spec Kit + Team Plugin**으로 만듭니다.
-같은 CSV 5개(60일치 token, 비용, 부서 예산, 권한, 일별 사용자, model별 token, 오류율, throttling)를
-넣고 결과를 화면, 구조, 점수로 비교하면서 "우리 팀도 이렇게 harness를 구성하면 되겠다"를 직접 확인하는
-60분 Hands-on Lab입니다.
+GitHub Copilot으로 사내 AI agent 운영 책임자가 매일 아침 여는 **Agent Control Tower**를 두 번 만듭니다.
+숫자만 늘어놓은 dashboard가 아니라, 무슨 일이 있었고 왜 그런지, 지금 무엇을 해야 하는지를 맨 위
+briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면입니다. 한 번은 harness 없이, 한 번은
+**Spec Kit + Team Plugin**으로 만듭니다. 같은 CSV 1개(agent 20개의 이번 30일과 직전 30일 비용, 예산,
+요청과 오류, 그리고 배포·model 전환·장애 같은 변경)를 넣고 결과를 화면, 구조, 점수로
+비교하면서 "우리 팀도 이렇게 harness를 구성하면 되겠다"를 직접 확인하는 60분 Hands-on Lab입니다.
 
 **▶ 참가자용 Lab guide: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>** (타이머, 진행 체크, 명령 복사)
 
@@ -19,9 +20,9 @@ GitHub Copilot으로 사내 AI agent의 사용량·비용·안정성·권한을 
 
 | 시점 | 참가자가 보는 것 |
 |---|---|
-| 15분 | Harness 없이 만든 dashboard도 돌아간다. 다만 stack, 구조, 차트 방식이 옆자리와 다 다르다 |
-| 27분 | Team Plugin을 장착하자 plan.md에 우리 팀 Tech Stack과 dashboard group 표가 이미 적혀 있다 |
-| 50분 | 누가 만들어도 팀 공통 Spec(Tech Stack, 구조, Design System, 테스트)을 바닥으로 깐 결과물. 30명의 Team Check 분포가 한쪽으로 모인다 |
+| 15분 | Harness 없이 만든 화면도 돌아간다. 다만 stack, 구조, briefing을 만드는 방식이 옆자리와 다 다르다 |
+| 22분 | Team Plugin을 장착하자 plan.md에 우리 팀 Tech Stack과 insight builder 표(수용 기준 · 조건 · builder · 근거 widget)가 이미 적혀 있다 |
+| 40분 | 누가 만들어도 팀 공통 Spec(Tech Stack, 구조, Design System, 테스트)을 바닥으로 깐 결과물. 30명의 Team Check 분포가 한쪽으로 모인다 |
 | 56분 | 표준을 release하면 모든 프로젝트의 품질 기준이 함께 올라간다 |
 
 > Team Plugin의 목적은 결과를 똑같이 만드는 것이 아닙니다. 팀이 합의한 품질 기준을
@@ -41,18 +42,21 @@ Run B는 경제적 model(MAI Code 2 또는 Copilot Fusion High)에 Spec Kit + Te
 
 | 기준 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
 |---|---|---|
-| 비용 (추정) | 약 $0.90 | **약 $0.03 (약 1/30)** |
-| 수용 기준 7개 (기능) | 7/7 | 7/7 |
-| Team Check (팀 표준) | 0/12 | **12/12** (첫 검사) |
-| 걸린 시간 | 26분 13초 | **20분 45초** (spec, plan, tasks 52개, 테스트 우선 구현 포함) |
-| Stack | Node 내장 http + React + Recharts | 팀 stack: FastAPI + SQLAlchemy + SQLite, React + UI kit widget |
-| 화면 | 완성도 높은 자체 디자인, dark mode 없음 | Contoso Blueprint, Datadog식 group 5개, dark mode |
+| 비용 (추정) | 약 $0.40 | **약 $0.02 (약 1/20)** |
+| 기능 (점검 12개) | 12/12 | 11/12 (loading이 글자 없는 skeleton) |
+| Team Check (팀 표준) | 0/12 | **12/12** |
+| 걸린 시간 | 7분 3초 (prompt 한 번) | 9분 33초 (spec, plan, tasks 11개, 구현, 테스트, Team Check 포함) |
+| Stack | Node + Express + 직접 쓴 JavaScript | 팀 stack: FastAPI + SQLAlchemy + SQLite, React + UI kit |
+| Briefing 문장 | 실행마다 model이 새로 씀 | 팀 insight builder가 씀. Run B 두 번의 headline이 글자까지 같음 |
+| 화면 | 깔끔한 자체 디자인, dark mode 없음 | Contoso Blueprint, 위험 → 주의 → 개선 카드, dark mode |
 
-Run A가 못 만든 것이 아닙니다. 기능은 둘 다 7/7입니다. 차이는 **우리 팀 방식인가**입니다.
+Run A가 못 만든 것이 아닙니다. 둘 다 같은 숫자와 같은 판단(위험 2, 주의 1, 개선 1)을 냈습니다.
+차이는 **우리 팀 방식인가**, 그리고 **30명이 해도 같은 모양인가**입니다.
 
 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
 |---|---|
-| ![Run A 화면: Recharts로 그린 자체 디자인 dashboard, 억 단위 숫자, dark mode 없음](docs/images/ab-run-a.png) | ![Run B 화면: Contoso header, template bar, OVERVIEW·USAGE·COMPARE group, 위험 부서가 맨 위인 예산 표](docs/images/ab-run-b.png) |
+| ![Run A 화면: 자체 디자인 briefing과 insight 카드 4개, dark mode 없음](docs/images/ab-run-a.png) | ![Run B 화면: Contoso header, briefing, 위험·주의·개선 insight 카드, 핵심 지표 4개](docs/images/ab-run-b.png) |
+
 ## 시작하기
 
 1. GitHub에 로그인합니다 (Copilot license 필요).
@@ -62,12 +66,12 @@ Run A가 못 만든 것이 아닙니다. 기능은 둘 다 7/7입니다. 차이�
 | 시간 | Lab | 하는 일 |
 |---|---|---|
 | 0–5 | [00 · 준비](labs/00-setup.md) | Codespace, Copilot Chat Agent mode, `hol doctor` |
-| 5–15 | [01 · Run A](labs/01-run-a.md) | Harness 없이 `REQUIREMENT.md`와 `data/`로 dashboard 만들기 |
-| 15–20 | [02 · Team Plugin 장착](labs/02-team-plugin.md) | Marketplace에서 plugin 설치, `hol init` |
-| 20–31 | [03 · Specify, Plan, Tasks](labs/03-spec-plan-tasks.md) | `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` |
-| 31–45 | [04 · Implement](labs/04-implement.md) | `/speckit-implement`, plugin 해부 |
-| 45–53 | [05 · 확인과 비교](labs/05-verify.md) | localhost:5173, `/team-check`, `hol compare`, `hol report` |
-| 53–60 | [06 · 표준 변경과 마무리](labs/06-standard-change.md) | plugin 1.1.0 release, 우리 팀 버전 만들기 |
+| 5–15 | [01 · Run A](labs/01-run-a.md) | Harness 없이 `REQUIREMENT.md`와 `data/`로 control tower 만들기 |
+| 15–20 | [02 · Team Plugin 장착](labs/02-team-plugin.md) | Marketplace에서 plugin 설치, `hol init` (팀 preset + starter) |
+| 20–23 | [03 · Specify, Plan, Tasks](labs/03-spec-plan-tasks.md) | `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` |
+| 23–33 | [04 · Implement](labs/04-implement.md) | `/speckit-implement` (약 10분), plugin 해부 |
+| 33–48 | [05 · 확인과 비교](labs/05-verify.md) | localhost:5173, `/team-check`, `hol compare`, `hol report` |
+| 48–60 | [06 · 표준 변경과 마무리](labs/06-standard-change.md) | plugin 1.1.0 release, 우리 팀 버전 만들기 |
 
 ## 절차는 Spec Kit, 표준은 Team Plugin
 
@@ -84,9 +88,9 @@ Run A가 못 만든 것이 아닙니다. 기능은 둘 다 7/7입니다. 차이�
 | 유형 | 이름 | 역할 |
 |---|---|---|
 | Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile |
-| Skill | `team-starter` | Team Profile과 golden path starter (React + FastAPI) |
-| Skill | `team-ui` | Contoso UI kit(QueryValue, Timeseries, TopList, DataTable 등 dashboard widget 포함), design token, UI 상태, 접근성 |
-| Skill | `team-design` | Enterprise design pattern: Datadog식 dashboard 규칙 D1–D8, pattern catalog 9종, Contoso Blueprint 시각 언어, design review checklist |
+| Skill | `team-starter` | Team Profile과 golden path starter (React + FastAPI, insight engine `app.insights` 포함) |
+| Skill | `team-ui` | Contoso UI kit(dashboard widget, control tower 부품: Briefing, ActionList, EventStream, 이벤트 깃발), design token, UI 상태, 접근성 |
+| Skill | `team-design` | Enterprise design pattern: control tower 규칙 T1–T8, Datadog식 dashboard 규칙 D1–D8, pattern catalog 10종, Contoso Blueprint 시각 언어, design review checklist |
 | Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) |
 | Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰 |
 | Hook | `preToolUse`, `postToolUse` | 미승인 package(chart library, pandas 등), 다른 generator, 팀 소유 파일 편집 차단, 편집 직후 검사 |
@@ -94,7 +98,8 @@ Run A가 못 만든 것이 아닙니다. 기능은 둘 다 7/7입니다. 차이�
 
 Team Profile: React 19 + Vite 8 + TypeScript 6 strict, Python 3.12 + FastAPI + SQLAlchemy 2 +
 SQLite, Node.js 24 LTS, Web 5173 / API 8000, `{"error": {"code", "message"}}`, Contoso design token
-(light/dark), overview-first 화면 골격, CSV 원천 데이터는 `app.ingest.read_csv`로 검증 후 적재.
+(light/dark), overview-first 화면 골격, CSV 원천 데이터는 `app.ingest.read_csv`로 검증 후 적재,
+briefing 문장과 조치 목록은 server가 `app.insights` 규칙으로 계산(LLM 없음, 문장까지 테스트).
 자세한 내용은 [plugin README](plugins/team-web-standards/README.md)와 [concepts](docs/concepts.md)를 보세요.
 
 ## 우리 팀 버전으로 바꾸기
@@ -118,8 +123,8 @@ facilitator/                  진행표, 사전 점검, 리허설 기록, 표준
 plugins/team-web-standards/   Team Plugin (marketplace source)
 .github/plugin/marketplace.json  marketplace: ghcp-ignite-lab
 workspace/                    Copilot이 일하는 폴더 (REQUIREMENT.md + data/)
-lab/                          Run A, Run B 공통 입력 (REQUIREMENT.md, data/ CSV 5개)
-reference/agent-governance/   완성본 (checkpoint, CI 기준)
+lab/                          Run A, Run B 공통 입력 (REQUIREMENT.md, data/agents.csv)
+reference/agent-control-tower/  완성본 (checkpoint, CI 기준)
 scripts/hol.mjs               실습 도우미 (doctor, park, init, check, compare, report, tally, checkpoint)
 scripts/generate-lab-data.mjs 실습 CSV 생성기 (seed 고정, 결정적)
 scripts/release-standard.mjs  표준 version up (Lab 06 시연)
@@ -141,7 +146,7 @@ docs/                         concepts, 그림
 | Marketplace, plugin, preset | `python scripts/validate-marketplace.py` |
 | Plugin self-tests (hooks, scaffold, Team Check) | `node --test plugins/team-web-standards/tests/plugin.test.mjs` |
 | Lab 일관성 (reference = starter) | `node --test scripts/tests/lab.test.mjs` |
-| 완성본 12/12 | `node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/agent-governance --strict` |
+| 완성본 12/12 | `node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/agent-control-tower --strict` |
 | Lab guide 사이트 | `cd site && npm install --no-package-lock && npm run build` |
 
 CI는 Ubuntu, Windows, macOS에서 위 검사를 실행하고, starter와 완성본을 실제로 build/test하며,

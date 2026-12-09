@@ -2,7 +2,7 @@
 
 Domains load their source files once at startup and store them through their repository:
 
-    rows = read_csv(data_dir / "usage_daily.csv", UsageRow)
+    rows = read_csv(data_dir / "agents.csv", AgentCsvRow)
 
 A missing file or a bad row raises DataFileError with the file name and line number,
 so the API fails fast with a message a person can act on.

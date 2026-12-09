@@ -30,12 +30,12 @@ Backend 기능은 `backend/app/<domain>/`의 models, schemas, repository, servic
 ### IV. Contoso Design System
 
 모든 화면은 `AppShell`과 Contoso UI kit으로 조립하고 `var(--ct-*)` token만 사용합니다.
-화면 골격은 `team-design` skill의 overview-first anatomy(overview → workspace → details)를
-따르고, 화면 pattern은 catalog의 후보를 비교한 결정표로 정합니다. 지표 화면은 dashboard 규칙 D1–D8
-(template bar, widget group, 비교 기준이 있는 숫자, 색 + 모양 + 단어로 표시하는 상태, 데이터 없음 ≠ 0)을 따르고,
-차트는 UI kit widget으로 그립니다. 데이터를 다루는 화면은
-loading, empty, error 상태를 표시하고, 모든 입력은 label과 연결하며, light/dark와
-reduced motion을 지원합니다.
+화면 골격은 `team-design` skill을 따릅니다. 매일 판단과 조치를 이끄는 운영 화면(control tower)은
+맨 위 briefing(headline 한 문장 + insight 3~5개, 각각 숫자 · 원인 · 조치 · 근거 widget 링크) → 핵심 지표
+(`QueryValue`, 비교 기준이 있는 숫자) → 근거 widget(`DataTable`, 차트) 순서입니다. 상태는 색 + 모양 + 단어로
+표시하고, 데이터 없음은 0이 아닙니다. Insight 문장은 server가 `app.insights` builder(`limit_insight`,
+`rate_insight`, `saving_insight`, `headline`, `rank`)로 만들고 문장까지 테스트합니다. 데이터를 다루는 화면은
+loading, empty, error 상태를 표시하고, 모든 입력은 label과 연결하며, light/dark와 reduced motion을 지원합니다.
 
 ### V. Test-First Acceptance (NON-NEGOTIABLE)
 
@@ -54,9 +54,11 @@ spec의 수용 기준마다 backend(pytest)와 frontend(Vitest)에서 관찰 가
 
 ## Development Workflow
 
-1. `/speckit-specify`는 사용자 가치와 수용 기준만 다룹니다. 기술 선택은 쓰지 않습니다.
-2. `/speckit-plan`은 template에 채워진 Team Profile을 유지하고 domain 설계만 추가합니다.
-3. `/speckit-tasks`는 golden path → 테스트 → 구현 → `/team-check` 순서를 지킵니다.
+이 preset은 Spec Kit의 specify, plan, tasks, implement를 짧은 팀 버전으로 바꿉니다.
+
+1. `/speckit-specify`는 spec.md 하나만 씁니다: 사용자 가치와 수용 기준(AC), 기술 선택은 쓰지 않습니다.
+2. `/speckit-plan`은 plan.md 하나만 씁니다: Team Profile은 고정, domain 설계와 builder 선택만 추가합니다.
+3. `/speckit-tasks`는 12개 이하의 task로 golden path → 테스트 → 구현 → gate(`/team-check`) 순서를 지킵니다.
 4. `/speckit-implement`의 완료 보고에는 실행한 명령과 결과를 그대로 적습니다.
 
 ## Governance

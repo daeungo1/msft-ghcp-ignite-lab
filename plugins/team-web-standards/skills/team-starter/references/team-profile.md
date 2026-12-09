@@ -16,7 +16,7 @@
 | 실행 | Web 5173, API 8000. 루트에서 `npm run dev` 한 줄로 둘 다 기동 |
 | Error | 모든 API 오류는 `{"error": {"code": "...", "message": "..."}}` 하나의 형식 |
 | API 호출 | `frontend/src/shared/api/client.ts`만 `fetch`를 호출. 화면 코드는 client 함수만 사용 |
-| UI | `AppShell`, Contoso UI kit, `var(--ct-*)` token만 사용 (light/dark). overview-first 화면 골격, dashboard 규칙 D1–D8, Contoso Blueprint 시각 언어 (`team-design`). 차트는 UI kit widget. loading, empty, error 상태 표시 |
+| UI | `AppShell`, Contoso UI kit, `var(--ct-*)` token만 사용 (light/dark). overview-first 화면 골격, control tower 규칙 T1–T8, dashboard 규칙 D1–D8, Contoso Blueprint 시각 언어 (`team-design`). 차트는 UI kit widget. loading, empty, error 상태 표시 |
 | Test | 수용 기준 하나에 테스트 하나. pytest와 Vitest |
 | 금지 | 다른 framework, CSS framework, UI library, HTTP client, 차트 library, data frame library 추가. 색상 값 직접 입력. 팀 소유 파일 수정 |
 

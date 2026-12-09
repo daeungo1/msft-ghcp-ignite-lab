@@ -12,6 +12,8 @@ applyTo: 'frontend/src/**/*.ts, frontend/src/**/*.tsx, frontend/src/**/*.css'
 * 데이터를 불러오는 화면은 `StatusMessage`로 loading, empty, error 상태를 표시합니다.
 * 지표 화면(dashboard)은 `AppShell width="wide"` → `TemplateBar` → `WidgetGroup` × N → `Widget`/`QueryValue`로
   구성합니다. 차트는 `Timeseries`, `TopList`, `DataTable`만 씁니다(차트 library 금지).
+* 운영 화면(control tower)은 `TemplateBar` 바로 아래 `Briefing`, 그다음 `ActionList` + `EventStream` group을 둡니다.
+  insight와 조치는 server 응답을 순서 그대로 넘기고, 근거 widget에는 같은 `id`를, 추세 차트에는 `Timeseries events`를 줍니다.
 * 숫자는 `formatCompact`, `formatUsd`, `formatPercent`, `formatDay`로 표시하고, 값이 없으면 0이 아니라 `null`을 넘깁니다.
 * 색, 간격, radius, font는 `var(--ct-*)` token만 씁니다. hex, `rgb()` 값을 직접 쓰지 않습니다.
 

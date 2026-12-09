@@ -19,7 +19,7 @@
    **<https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1>**
 
 3. VS Code가 열리면 Explorer에 `REQUIREMENT.md`와 `data/`만 보입니다. 이 폴더가 `workspace/`이고,
-   Copilot은 이 폴더 안에서만 일합니다. `data/`의 CSV 5개는 dashboard의 원천 데이터입니다.
+   Copilot은 이 폴더 안에서만 일합니다. `data/agents.csv`가 control tower의 원천 데이터입니다.
 
 ### 2. Copilot Chat 준비
 

@@ -18,8 +18,8 @@
   },
   "forwardPorts": [5173, 8000],
   "portsAttributes": {
-    "5173": { "label": "Agent Governance (web)", "onAutoForward": "notify" },
-    "8000": { "label": "Agent Governance (API)", "onAutoForward": "silent" }
+    "5173": { "label": "Agent Control Tower (web)", "onAutoForward": "notify" },
+    "8000": { "label": "Agent Control Tower (API)", "onAutoForward": "silent" }
   },
   "customizations": {
     "vscode": {

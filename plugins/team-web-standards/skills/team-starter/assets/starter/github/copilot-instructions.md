@@ -8,6 +8,7 @@
 * Frontend: React 19, Vite 8, TypeScript strict. Backend: FastAPI, SQLAlchemy 2, pydantic 2, SQLite.
 * 차트는 UI kit dashboard widget(`QueryValue`, `Timeseries`, `TopList`, `DataTable`)으로 그립니다. 차트 library, pandas를 설치하지 않습니다.
 * CSV 같은 원천 파일은 `app.ingest.read_csv`로 검증해 SQLite에 적재합니다.
+* 운영 화면의 briefing 문장, insight, 조치 목록은 server가 `app.insights`로 계산합니다(규칙, LLM 호출 없음).
 * 승인 목록 밖의 package를 설치하지 않습니다. 필요하면 plan의 Open questions에 남깁니다.
 * 팀 소유 파일(`tokens.css`, `components.css`, `standard.ts`, `.team/standard.json`)은 수정하지 않습니다.
 
@@ -15,6 +16,8 @@
 
 * 화면 골격과 pattern은 `team-design` skill을 따릅니다. 지표 화면은 dashboard 규칙 D1–D8
   (template bar, widget group, 비교 기준, 상태 색 + 모양 + 단어, 데이터 없음 ≠ 0).
+* 매일 판단과 조치를 이끄는 운영 화면(control tower)은 T1–T8: 맨 위 briefing(headline + insight 3~5개:
+  숫자 · 원인 · 조치 · 근거 링크), 지금 조치할 일, 변경 이벤트, 그 아래 근거 widget.
 * 부품과 props는 `team-ui` skill을 따릅니다.
 
 ## 작업 방식

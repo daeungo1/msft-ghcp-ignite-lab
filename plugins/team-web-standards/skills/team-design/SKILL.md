@@ -1,6 +1,6 @@
 ---
 name: team-design
-description: 'Contoso enterprise web design pattern: 운영 dashboard 규칙(D1–D8, Datadog 원칙 기반), overview-first 화면 골격, 12-column grid, typography, color와 상태·기준선, dark mode, motion, widget 선택, Contoso Blueprint 시각 언어, design review checklist. USE FOR: 새 화면이나 dashboard 설계, plan의 UI 설계 결정, layout·widget·시각화 pattern 선택, 화면 완성도와 일관성 개선. DO NOT USE FOR: component props와 사용 규칙(team-ui), 기술 스택 선택(team-starter), 적합도 점수(team-check).'
+description: 'Contoso enterprise web design pattern: control tower 규칙(T1–T8: 글로 된 briefing, insight, 조치 목록, 변경 이벤트, 근거 링크), 운영 dashboard 규칙(D1–D8, Datadog 원칙 기반), overview-first 화면 골격, 12-column grid, typography, color와 상태·기준선, dark mode, motion, widget 선택, Contoso Blueprint 시각 언어, design review checklist. USE FOR: 새 화면, dashboard, control tower 설계, plan의 UI 설계 결정과 insight catalog, layout·widget·시각화 pattern 선택, 화면 완성도와 일관성 개선. DO NOT USE FOR: component props와 사용 규칙(team-ui), 기술 스택 선택(team-starter), 적합도 점수(team-check).'
 license: MIT
 compatibility: 'Requires a project created from the team-starter golden path (Contoso UI kit and design tokens).'
 metadata:
@@ -17,8 +17,9 @@ metadata:
 
 | 참고 | 내용 |
 |---|---|
+| [references/control-tower-patterns.md](references/control-tower-patterns.md) | **Control tower 규칙 T1–T8** (briefing, insight anatomy, 수준과 순위, 근거 링크, 조치 목록, 변경 이벤트, server 계산, 문장 형식) |
 | [references/dashboard-patterns.md](references/dashboard-patterns.md) | **운영 dashboard 규칙 D1–D8** (layout, template bar, widget chrome, widget 선택, 색·기준선, 숫자 형식, 상태, anti-pattern)과 출처 |
-| [references/pattern-catalog.md](references/pattern-catalog.md) | 화면 pattern 9종: 언제 쓰고, 언제 피하고, 어떻게 만드는가 |
+| [references/pattern-catalog.md](references/pattern-catalog.md) | 화면 pattern 10종: 언제 쓰고, 언제 피하고, 어떻게 만드는가 |
 | [references/review-checklist.md](references/review-checklist.md) | 완료 전 design review checklist |
 
 ## 1. 다섯 가지 원칙
@@ -28,7 +29,8 @@ metadata:
 2. **알려진 pattern에서 출발합니다.** 화면 구조를 새로 발명하지 않고
    [dashboard 규칙](references/dashboard-patterns.md)과 [pattern catalog](references/pattern-catalog.md)에서
    후보 2–3개를 비교해 결정표로 남깁니다.
-3. **숫자에는 비교 기준이 있습니다.** 직전 기간, 기준치, 예산 중 하나 없이 숫자만 두지 않습니다.
+3. **숫자에는 비교 기준이 있고, 판단은 글로 먼저 줍니다.** 직전 기간, 기준치, 예산 중 하나 없이 숫자만 두지 않습니다.
+   운영 화면은 숫자를 해석하는 일을 사람에게 맡기지 않고 briefing으로 "무슨 일이, 왜, 무엇을"을 먼저 말합니다(T1–T8).
 4. **Progressive enhancement.** 시각화와 motion이 없어도 내용은 읽히고 기능은 동작합니다.
    차트는 같은 내용의 text(범례 요약값, 기준 초과 날짜 문장, 데이터 표) 위에 얹습니다.
 5. **모든 사람이 씁니다.** WCAG 2.2 AA, keyboard만으로 조작, 색만으로 의미를 전하지 않기,
@@ -39,8 +41,9 @@ metadata:
 | 단계 | 할 일 | 산출물 |
 |---|---|---|
 | 질문 | "이 화면에서 사용자가 가장 먼저 알아야 하는 것은?"을 한 문장으로 씁니다 | plan.md의 UI Design |
-| 유형 | 지표를 비교하고 추세를 보는 화면이면 **dashboard**(4번), 입력과 목록이면 workspace(3번) | anatomy 이름 |
-| 골격 | dashboard는 group 표(group · widget · span · 답하는 질문), workspace는 anatomy | group 표 |
+| 유형 | 매일 판단과 조치를 이끄는 운영 화면이면 **control tower**(4번), 지표 비교와 추세만이면 dashboard(4번 아래 부분), 입력과 목록이면 workspace(3번) | anatomy 이름 |
+| 골격 | control tower와 dashboard는 group 표(group · widget · span · 답하는 질문), workspace는 anatomy | group 표 |
+| Briefing | control tower는 builder 표(수용 기준 · 조건 · `app.insights` builder · 근거 widget)와 headline | builder 표 |
 | Pattern | 후보 2–3개를 비교하고 채택 이유와 뺀 이유를 씁니다 | 결정표 |
 | 색과 숫자 | entity 색, 상태 기준(주의·위험), 숫자 형식을 정합니다 | D5, D6 결정 |
 | 상태 | loading, empty, error, no data 문구와 위치를 정합니다 | 상태 표 |
@@ -51,9 +54,9 @@ Plan의 결정표 예:
 
 | 후보 | 판단 |
 |---|---|
-| **Operational Dashboard (TemplateBar + WidgetGroup + 12-col grid)** | 채택. 지표가 많고 서로 비교해야 하며, 기간과 부서 조건이 모든 widget에 적용된다 |
-| Overview Band + Split Workspace | 입력 form이 없는 읽기 전용 화면이라 split이 필요 없다 |
-| Bento Overview | 숫자 tile만으로는 추세와 기준 초과일을 보여 줄 수 없다 |
+| **Control Tower (P10: Briefing + 조치 목록 + 이벤트, 그 아래 P9 dashboard)** | 채택. 운영자가 매일 "무엇을 먼저 할지"를 알아야 하고, 기준치·예산·변경 이벤트가 있어 원인과 조치를 말할 수 있다 |
+| Operational Dashboard만 (P9) | 숫자는 모두 보이지만 해석과 우선순위를 사람이 매번 해야 한다 |
+| Bento Overview (P5) | 숫자 tile만으로는 추세, 기준 초과일, 원인을 보여 줄 수 없다 |
 
 ## 3. Workspace page anatomy
 
@@ -73,17 +76,33 @@ AppShell            brand bar (h1 = app 이름), skip link, footer의 표준 bad
 | 계층 탐색 | PageHeader → Zoomable Hierarchy + 설명 시트 |
 | 설명형 이야기 | PageHeader → Scrollytelling(sticky graphic + steps) |
 
-## 4. Dashboard anatomy
+## 4. Control tower와 dashboard anatomy
 
 ```text
 AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 └─ TemplateBar        sticky. 기간 SegmentedControl · 범위 SelectField · meta(기간 · 비교 기간)
-└─ WidgetGroup 01     OVERVIEW: QueryValue 4–6개 (span 2–3), 직전 기간 대비 ▲/▼, 기준치 상태
-└─ WidgetGroup 02     추세: Timeseries (span ≥ 4, 보통 6–8) + 보조 widget
-└─ WidgetGroup 03     비교: TopList (큰 순서, 예산·목표 marker)
-└─ WidgetGroup 04     이상: Timeseries + 기준선 + 초과 점 + 초과 날짜 문장
-└─ WidgetGroup 05     조치: DataTable (조치할 행이 맨 위, 행 severity, 이유)
+└─ Briefing           00 · BRIEFING: headline 한 문장 · 수준별 개수 · InsightCard 3~5개 (control tower)
+└─ WidgetGroup 01     ACT NOW: ActionList (span 8, 위험한 것부터) + EventStream (span 4, 최신순) (control tower)
+└─ WidgetGroup 02     OVERVIEW: QueryValue 4–6개 (span 2–3), 직전 기간 대비 ▲/▼, 기준치 상태
+└─ WidgetGroup 03     추세: Timeseries (span ≥ 4, 보통 6–8) + 변경 이벤트 깃발 + 보조 widget
+└─ WidgetGroup 04     비교: TopList (큰 순서, 예산·목표 marker)
+└─ WidgetGroup 05     이상: Timeseries + 기준선 + 초과 점 + 장애·quota 깃발 + 초과 날짜 문장
+└─ WidgetGroup 06     권한·목록: DataTable (조치할 행이 맨 위, 행 severity, 이유)
 ```
+
+근거가 되는 widget에는 `id`(`widget-budget` 등)를 주고 insight와 조치가 그 id로 이동합니다.
+Control tower가 아닌 dashboard는 Briefing과 ACT NOW를 빼고 OVERVIEW부터 시작합니다.
+
+| Control tower 규칙 | 한 줄 | 자세히 |
+|---|---|---|
+| T1 Briefing first | headline 한 문장 + insight 3~5개가 맨 위 | [T1](references/control-tower-patterns.md#t1--briefing-first) |
+| T2 Insight anatomy | 무엇이 얼마나 · 비교 기준 · 원인 · 조치 · 근거 | [T2](references/control-tower-patterns.md#t2--insight-anatomy) |
+| T3 수준과 순위 | 후보(한도 `limit_insight`, 기준 초과 비율 `rate_insight`, 개선 `saving_insight`)를 행마다 모두 계산, 위험 ▲ → 주의 ◆ → 개선 ✓ → 참고 ●, 최대 5개 (`rank`) | [T3](references/control-tower-patterns.md#t3--수준과-순위) |
+| T4 근거 링크 | 모든 insight와 조치가 실제 widget id로 이동 | [T4](references/control-tower-patterns.md#t4--근거-링크) |
+| T5 지금 조치할 일 | 대상 · 이유(숫자) · 권장 조치, 기준 초과는 구간 단위 | [T5](references/control-tower-patterns.md#t5--지금-조치할-일) |
+| T6 변경 이벤트 | 목록 + 차트별 깃발, 원인 문장에 날짜와 함께 | [T6](references/control-tower-patterns.md#t6--변경-이벤트) |
+| T7 Server 계산 | 규칙으로 계산(`app.insights`), 문장까지 테스트, LLM 없음 | [T7](references/control-tower-patterns.md#t7--server가-계산한다) |
+| T8 문장과 숫자 | 형용사 대신 숫자, `change_words`, `usd`, `josa` | [T8](references/control-tower-patterns.md#t8--문장과-숫자) |
 
 | Dashboard 규칙 | 한 줄 | 자세히 |
 |---|---|---|
@@ -159,6 +178,9 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 
 | 질문 | Widget |
 |---|---|
+| 무슨 일이, 왜, 무엇을 | `Briefing` + `InsightCard` (server가 계산한 insight) |
+| 지금 해야 할 일 | `ActionList` (위험한 것부터, 근거 링크) |
+| 그 무렵 무엇이 바뀌었나 | `EventStream` + `Timeseries events` 깃발 |
 | 지금 값과 변화 | `QueryValue` (+ sparkline) |
 | 시간에 따른 변화 (비율, 연속값) | `Timeseries kind="line"` + 기준선 |
 | 시간에 따른 양 (더할 수 있는 값) | `Timeseries kind="stacked-bars"` / `"area"` |
@@ -180,6 +202,7 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 | Loading (조건 변경) | 이전 값 유지 + template bar meta `업데이트 중` | - |
 | No data (값 하나) | 차트 선 끊김, tooltip `데이터 없음` | 0으로 그리지 않음 |
 | Empty (화면 전체) | `StatusMessage kind="empty"` | 무엇이 없는지 + 다음 행동 하나 |
+| 알릴 것 없음 (briefing, 조치) | `Briefing emptyText`, `ActionList` 정상 | 기준을 넘은 지표와 위험한 변화가 없습니다. / 지금 조치할 일이 없습니다. |
 | Error | `StatusMessage kind="error"` + `다시 시도` | 무엇이 실패했는지 + 복구 방법 |
 | Success | 결과가 화면에 바로 보이게 (새 항목 `ct-reveal`) | 별도 알림이 필요하면 `aria-live="polite"`로 짧게 |
 
@@ -189,6 +212,7 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 
 * 사용법 안내 문구("누르면 펼쳐집니다"). 생김새와 hover/focus 상태로 알 수 있게 합니다.
 * 비교 기준 없는 숫자, 단위 없는 숫자, 제목에 들어간 단위.
+* 숫자 tile만 늘어놓은 운영 화면, 원인 없는 insight, 조치 없는 경고, KPI를 다시 읽어 주는 briefing 문장.
 * Spaghetti 선 그래프(시리즈 10개 이상), pie·donut, 비율을 쌓은 그래프, 이중 y축.
 * Group 없이 떠 있는 widget, 모든 영역에 테두리와 그림자를 둔 카드 남용.
 * 색만으로 상태 표시, 모든 widget이 빨간 화면(강조 색은 10% 이하).
@@ -198,6 +222,7 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 ## 13. 완료 기준
 
 1. plan.md에 질문 한 문장, anatomy 또는 group 표, pattern 결정표, 색·숫자 결정, 상태 표가 있습니다.
+   Control tower는 builder 표와 근거 widget id도 있습니다.
 2. [review checklist](references/review-checklist.md)를 모두 통과합니다.
 3. 1440px, 1024px, 375px와 light/dark, reduced motion에서 확인했습니다.
 4. `/team-check` 12/12.

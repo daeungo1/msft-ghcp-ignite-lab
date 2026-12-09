@@ -144,7 +144,7 @@ function layout({ page, title, html, headings, index }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} · GHCP Ignite Lab</title>
-<meta name="description" content="GitHub Copilot harness hands-on lab: Spec Kit + Team Plugin으로 Agent Governance Dashboard 만들기">
+<meta name="description" content="GitHub Copilot harness hands-on lab: Spec Kit + Team Plugin으로 Agent Control Tower 만들기">
 <link rel="stylesheet" href="assets/site.css?v=${ASSET_VERSION}">
 <script>document.documentElement.dataset.theme = localStorage.getItem('hol-theme') || '';</script>
 </head>

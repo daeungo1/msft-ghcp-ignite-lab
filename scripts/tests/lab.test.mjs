@@ -14,13 +14,13 @@ import { DATA_FILES, DATA_README, generateLabData } from '../generate-lab-data.m
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const starter = join(root, 'plugins/team-web-standards/skills/team-starter/assets/starter');
-const reference = join(root, 'reference/agent-governance');
+const reference = join(root, 'reference/agent-control-tower');
 const RENAMES = new Map([
   ['gitignore', '.gitignore'],
   ['nvmrc', '.nvmrc'],
   ['python-version', '.python-version'],
 ]);
-// Files the Agent Governance feature is expected to change after scaffolding.
+// Files the Agent Control Tower feature is expected to change after scaffolding.
 const FEATURE_EDITS = new Set(['README.md', 'backend/app/main.py', 'frontend/src/app/App.tsx', 'frontend/src/app/App.test.tsx']);
 
 function files(directory) {
@@ -41,7 +41,7 @@ describe('lab content', () => {
     const generated = { ...generateLabData(), 'README.md': DATA_README };
     for (const name of [...DATA_FILES, 'README.md']) {
       const expected = generated[name].replace(/\r\n/g, '\n');
-      for (const folder of ['lab/data', 'workspace/data', 'reference/agent-governance/data']) {
+      for (const folder of ['lab/data', 'workspace/data', 'reference/agent-control-tower/data']) {
         assert.equal(read(join(root, folder, name)), expected, `${folder}/${name} is stale: run node scripts/generate-lab-data.mjs`);
       }
     }
@@ -53,7 +53,7 @@ describe('lab content', () => {
       if (FEATURE_EDITS.has(target)) {
         continue;
       }
-      const expected = read(join(starter, file)).split('__APP_NAME__').join('Agent Governance').split('__PACKAGE_NAME__').join('agent-governance');
+      const expected = read(join(starter, file)).split('__APP_NAME__').join('Agent Control Tower').split('__PACKAGE_NAME__').join('agent-control-tower');
       assert.equal(read(join(reference, target)), expected, `${relative(root, join(reference, target))} drifted from the starter`);
     }
   });

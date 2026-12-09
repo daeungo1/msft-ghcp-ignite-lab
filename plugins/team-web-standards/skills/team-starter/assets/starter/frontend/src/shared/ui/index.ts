@@ -36,12 +36,20 @@ export type { WidgetGroupProps, WidgetProps, WidgetSpan, WidgetState } from './W
 export { QueryValue, Sparkline } from './QueryValue';
 export type { QueryValueProps, SparklineProps } from './QueryValue';
 export { Timeseries, axisTicks, niceStep } from './Timeseries';
-export type { TimeseriesKind, TimeseriesProps, TimeseriesSeries, TimeseriesThreshold } from './Timeseries';
+export type { TimeseriesEvent, TimeseriesKind, TimeseriesProps, TimeseriesSeries, TimeseriesThreshold } from './Timeseries';
 export { TopList } from './TopList';
 export type { TopListItem, TopListProps } from './TopList';
 export { DataTable } from './DataTable';
 export type { DataTableColumn, DataTableProps } from './DataTable';
 export { DashboardCursorProvider, useSyncedCursor } from './cursor';
+
+// Control tower: briefing, actions, change events (team-design T1–T8)
+export { Briefing, InsightBadge, InsightCard, INSIGHT_LABELS } from './Briefing';
+export type { BriefingProps, Insight, InsightBadgeProps, InsightCardProps, InsightSeverity } from './Briefing';
+export { ActionList } from './ActionList';
+export type { ActionItem, ActionListProps } from './ActionList';
+export { EventStream } from './EventStream';
+export type { ChangeEvent, EventStreamProps } from './EventStream';
 
 // Formatting and thresholds
 export { changeBetween, formatCompact, formatDay, formatInteger, formatPercent, formatUsd } from './format';

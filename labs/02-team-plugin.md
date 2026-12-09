@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 목표 | 팀 표준을 담은 Team Plugin을 설치하고 Spec Kit을 팀 preset으로 초기화합니다 |
-| 결과 | `/speckit-*`, `/team-check` 사용 가능, 팀 constitution 배치 |
+| 결과 | `/speckit-*`, `/team-check` 사용 가능, 팀 constitution 배치, 팀 starter와 의존성 준비 |
 | 다음 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) |
 
 ## 할 일
@@ -36,20 +36,22 @@ copilot plugin install team-web-standards@ghcp-ignite-lab
 
 CLI로 설치한 plugin은 VS Code Chat에서도 인식됩니다.
 
-### 2. Spec Kit과 팀 preset 초기화
+### 2. Spec Kit, 팀 preset, golden path 준비
 
 ```bash
 hol init
 ```
 
-내부에서 실행하는 명령은 하나입니다.
+리허설에서는 2~3분 걸렸습니다. 기다리는 동안 facilitator가 아래 세 줄을 설명합니다.
 
-```bash
-specify init --here --force --integration copilot --preset <plugin>/speckit-preset
-```
+| 단계 | 내부 명령 | 결과 |
+|---|---|---|
+| Spec Kit + 팀 preset | `specify init --here --integration copilot --preset <plugin>/speckit-preset` | 팀 constitution, 팀 버전 `/speckit-specify`·`plan`·`tasks`·`implement` |
+| Golden path | `team-starter` skill의 `scaffold.mjs` | React + FastAPI 골격, Contoso UI kit, insight builder, 테스트 설정 |
+| 의존성 | `npm run setup` | frontend npm install, backend uv sync |
 
 Spec Kit은 preset을 먼저 설치하고 constitution을 만듭니다. 그래서 `/speckit-constitution`을
-따로 실행하지 않아도 팀 원칙이 놓입니다.
+따로 실행하지 않아도 팀 원칙이 놓입니다. 앱 골격도 팀이 정한 starter에서 시작하므로 Copilot은 기능만 만듭니다.
 
 ### 3. 확인
 
@@ -62,12 +64,12 @@ Spec Kit은 preset을 먼저 설치하고 constitution을 만듭니다. 그래�
 | I. Team Profile Stack | React + Vite + TypeScript, FastAPI + SQLAlchemy 2 + SQLite, 승인 package만 |
 | II. Golden Path First | 팀 starter로 시작, 팀 소유 파일은 수정 금지 |
 | III. Domain Modules and Contracts | domain 폴더 구조, 하나의 error 형식, API client 경유, CSV는 검증 후 적재 |
-| IV. Contoso Design System | AppShell, UI kit, token, 상태, dashboard 규칙 D1–D8 |
+| IV. Contoso Design System | AppShell, UI kit, token, 상태, control tower 순서(briefing → 지표 → 근거), insight builder |
 | V. Test-First Acceptance | 수용 기준마다 테스트 먼저 |
 
 ## 확인
 
-* `hol init` 출력에 `팀 constitution이 배치됐습니다`
+* `hol init` 출력에 `팀 constitution이 배치됐습니다`, `팀 버전 command`, `team starter와 의존성이 준비됐습니다`
 * Chat의 `/` 목록에 `speckit-*`와 `team-check`
 
 ## 막혔을 때
@@ -79,3 +81,4 @@ Spec Kit은 preset을 먼저 설치하고 constitution을 만듭니다. 그래�
 | `/team-check`가 안 보임 | 새 Chat을 엽니다 (`+`) |
 | `hol init`이 plugin을 못 찾음 | lab 저장소의 같은 version을 자동으로 씁니다. 그대로 진행합니다 |
 | `Failed to install preset` 경고 | Spec Kit이 오래됐습니다. `hol doctor`의 안내 명령으로 1.4.9를 설치하고 `hol init`을 다시 실행합니다 |
+| `npm run setup이 실패했습니다` | 네트워크를 확인하고 `hol init`을 다시 실행합니다. 이미 만든 starter는 그대로 둡니다 |

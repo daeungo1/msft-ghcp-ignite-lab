@@ -22,6 +22,18 @@ applyTo: 'backend/**/*.py'
   `create_app(db_url, data_path)`에 작은 fixture CSV 폴더를 넘깁니다.
 * 집계는 SQL(`func.sum`, `group_by`)로 합니다. 행을 모두 Python으로 가져와 더하지 않습니다.
 
+## Insight (control tower)
+
+* Briefing과 insight는 화면 응답에 함께 넣고 `backend/app/<domain>/service.py`에서 계산합니다.
+* Insight 문장은 `app.insights` builder로 만듭니다. 직접 f-string으로 쓰지 않습니다: 한도(예산) `limit_insight`
+  (90% 주의, 100% 위험), 기준 초과 비율(오류율) `rate_insight`, 비용 절감 `saving_insight`(30% 이상 감소 = 개선),
+  요약 한 문장 `headline`, 순서 `rank`(위험 → 주의 → 개선). 원인 문장은 `event_text(날짜, 변경 내용)`.
+  Builder는 해당 없으면 None을 돌려주므로 행마다 호출하고 None을 거릅니다.
+* 표의 상태는 `level(값, warn=..., alert=...)`과 `worst(...)`로 정합니다. 문장 형식은 `pct`, `change_words`, `usd`,
+  `day`, `josa`. 응답 model은 `InsightRead`, `BriefingRead`(camelCase)입니다.
+* 숫자는 widget과 같은 query에서 가져옵니다. 원인은 데이터로 확인한 것만 문장에 넣습니다.
+* 테스트는 손으로 계산할 수 있는 fixture로 headline과 insight 문장을 정확히 비교합니다.
+
 ## 오류
 
 * 모든 오류 응답은 `{"error": {"code": "...", "message": "..."}}`입니다.

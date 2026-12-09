@@ -7,6 +7,8 @@ export type WidgetSpan = 2 | 3 | 4 | 6 | 8 | 12;
 export type WidgetState = 'ready' | 'loading' | 'empty' | 'error';
 
 export interface WidgetProps {
+  /** Anchor for "근거 보기" links from the briefing and action list: "widget-budget". */
+  id?: string;
   /** Sentence case, no unit, no group name: "일별 토큰 사용량". */
   title: string;
   /** Unit and scope in mono: "tokens · model별 · 일 단위". */
@@ -40,11 +42,11 @@ function WidgetBody({ title, state, message, children }: Pick<WidgetProps, 'titl
 }
 
 /** Widget chrome: title, unit, info, and the loading / no-data / error states. */
-export function Widget({ title, subtitle, info, span = 6, state = 'ready', message, actions, className, children }: WidgetProps) {
+export function Widget({ id, title, subtitle, info, span = 6, state = 'ready', message, actions, className, children }: WidgetProps) {
   const titleId = useId();
   const classes = ['ct-widget', `ct-span-${span}`, className].filter(Boolean).join(' ');
   return (
-    <section className={classes} aria-labelledby={titleId} aria-busy={state === 'loading' ? true : undefined}>
+    <section id={id} className={classes} aria-labelledby={titleId} aria-busy={state === 'loading' ? true : undefined}>
       <header className="ct-widget__header">
         <div>
           <div className="ct-widget__heading">

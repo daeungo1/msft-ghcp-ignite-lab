@@ -1,11 +1,11 @@
 # Design review checklist
 
 완료 보고 전에 모든 항목을 확인합니다. 확인할 수 없는 항목은 이유와 함께 보고합니다.
-Dashboard가 아닌 화면은 "Dashboard" 절을 건너뜁니다.
+Dashboard가 아닌 화면은 "Dashboard" 절을, control tower가 아닌 화면은 "Control tower" 절을 건너뜁니다.
 
 ## 구조
 
-- [ ] 화면의 첫 영역이 overview다 (workspace: PageHeader와 지표, dashboard: TemplateBar 다음 KPI group)
+- [ ] 화면의 첫 영역이 overview다 (workspace: PageHeader와 지표, dashboard: TemplateBar 다음 KPI group, control tower: TemplateBar 다음 briefing)
 - [ ] plan.md에 질문 한 문장, anatomy 또는 group 표, pattern 결정표(후보 2–3개), 상태 표가 있다
 - [ ] 제목 단계가 h1(AppShell) → h2(PageHeader 또는 WidgetGroup) → h3(Card 또는 Widget) 순서이고 건너뛰지 않는다
 - [ ] 상세 정보는 필요할 때 연다(details-on-demand). 첫 화면에 모든 것을 쏟지 않는다
@@ -24,6 +24,18 @@ Dashboard가 아닌 화면은 "Dashboard" 절을 건너뜁니다.
 - [ ] 큰 수는 K/M/B, 비용은 `$`, 비율은 `%`로 모든 widget에서 같은 자릿수다
 - [ ] 값이 없는 날은 0이 아니라 끊긴 선과 `데이터 없음`이다
 - [ ] 조치 표는 조치할 행이 맨 위이고 이유가 행 안에 보인다
+
+## Control tower (T1–T8)
+
+- [ ] TemplateBar 바로 아래 briefing이 있고, headline 한 문장이 기간 · 핵심 숫자와 변화 · 조치할 일 수 · 가장 먼저 볼 것을 말한다
+- [ ] Insight는 3~5개이고 위험 → 주의 → 개선 순서이며, 개선 1개 자리가 있다
+- [ ] 다섯 family(한도, 기준 초과 구간, 위험 목록, 개선, 변화)를 모두 후보로 계산한다. 위험 목록(권한 등)이 briefing 후보에 있고, 개선은 agent·model 단위로 찾는다
+- [ ] 모든 insight에 숫자가 든 제목, 비교 기준, 원인(기여 1위 또는 날짜가 붙은 이벤트), 조치, 근거 링크가 있다
+- [ ] 원인은 데이터로 확인한 것만 쓰고, 추측 표현("아마", "~로 보입니다")이 없다
+- [ ] 모든 근거 링크가 실제 widget `id`로 이동하고 그 widget이 강조된다
+- [ ] 조치 목록에 조치가 필요한 항목만 있고, 대상 · 이유(숫자) · 권장 조치가 보이며, 연속된 기준 초과일은 한 항목이다
+- [ ] 변경 이벤트가 목록(최신순)과 관련 차트의 깃발로 보인다
+- [ ] Briefing과 조치 목록은 server가 계산하고, 기간·범위를 바꾸면 함께 바뀌며, 문장까지 테스트가 있다
 
 ## 시각 언어
 

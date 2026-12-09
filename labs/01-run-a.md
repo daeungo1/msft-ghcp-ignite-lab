@@ -10,25 +10,29 @@
 
 ### 1. 요구사항 확인
 
-`REQUIREMENT.md`를 엽니다. **Agent Governance Dashboard**의 요구사항 한 문단과 수용 기준 7개가 있습니다.
-사내 AI agent의 토큰 사용량, 비용, 부서별 예산, 일별 활성 사용자, model별 사용량, 오류율, throttling,
-권한 위험을 한 화면에서 보는 운영 dashboard입니다.
+`REQUIREMENT.md`를 엽니다. **Agent Control Tower**의 요구사항 한 문단과 수용 기준 5개가 있습니다.
+사내 AI agent 운영 책임자가 아침에 여는 한 화면입니다. 맨 위 briefing이 이번 30일을 한 문장으로 요약하고,
+insight 3~4개가 "무엇이 얼마인지, 왜 그런지, 무엇을 하면 되는지"를 말합니다. 그 아래 숫자 카드 4개와 agent 표가 있습니다.
 
-`data/` 폴더의 CSV 5개가 원천 데이터입니다(가상 회사 Contoso의 60일치). `data/README.md`에 열 설명이 있습니다.
+원천 데이터는 `data/agents.csv` 하나입니다(가상 회사 Contoso의 agent 20개, 이번 30일과 직전 30일).
+`data/README.md`에 열 설명이 있습니다.
 
-| 파일 | 내용 |
+| 열 | 내용 |
 |---|---|
-| `departments.csv` | 부서 6개, 인원, 월 AI 예산 |
-| `models.csv` | model 4개와 tier(premium, standard, economy) |
-| `agents.csv` | agent 24개, 권한(read, write, admin), 승인 상태, 마지막 검토일 |
-| `usage_daily.csv` | 날짜 × agent × model의 요청, 토큰, 비용, 오류, throttled |
-| `active_users_daily.csv` | 날짜 × 부서의 활성 사용자 |
+| `agent_name`, `department`, `model` | agent, 부서, 지금 쓰는 model |
+| `requests`, `errors` | 이번 30일 요청 수, 실패 수 |
+| `cost_usd`, `prev_cost_usd`, `budget_usd` | 이번 30일 비용, 직전 30일 비용, 30일 예산 |
+| `change_date`, `change_note` | 그 agent에 있었던 변경(배포, model 전환, 장애) |
+
+데이터에는 원인이 있는 이야기가 네 개 들어 있습니다. 견적서 초안 작성기는 11/09 batch 배포 뒤 예산의 142%를 썼고,
+고객 응대 봇은 11/24 gateway 장애로 오류율이 3.4%입니다. 좋은 briefing은 숫자를 다시 읽어 주는 대신
+이런 원인과 조치를 문장으로 말합니다.
 
 기술 용어가 없는 것은 일부러입니다. 같은 문서와 데이터를 Run B에서도 그대로 씁니다.
 
 ### 2. Copilot에게 맡기기
 
-Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 그대로 입력합니다.
+Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 그대로 입력합니다. 리허설에서는 약 7분 걸렸습니다.
 
 ```text
 REQUIREMENT.md의 요구사항대로 웹앱을 만들어줘. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
@@ -47,9 +51,10 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 | AI credits | Copilot CLI는 `/usage`, VS Code는 사용량 표시 |
 | Stack | Node 내장 http + 단일 HTML, Express + Chart.js, Flask + pandas, Next.js + Recharts ... |
 | 차트 | 직접 그린 SVG, Chart.js, Recharts, 없음 ... |
+| Briefing | 원인(날짜가 붙은 변경)과 조치가 있나, 숫자만 다시 읽어 주나, 위험 → 주의 → 개선 순서인가 |
 | Port | 3000, 5000, 5173, 8080 ... |
 | 테스트 | 있음 / 없음 |
-| Dashboard 감각 | 기간·부서 필터가 모든 숫자에 적용되나, 예산 초과·기준 초과일·위험 권한이 바로 보이나 |
+| 상태 표시 | 위험·주의를 색만으로 표시하나, 모양이나 단어도 있나 |
 
 리허설 측정값은 [model comparison](../docs/model-comparison.md)에 있습니다.
 
@@ -81,7 +86,7 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 
 | 증상 | 조치 |
 |---|---|
-| 10분이 지나도 끝나지 않음 | 그대로 두고 `hol park run-a`로 보관합니다. 미완성도 비교 대상입니다 |
+| 12분이 지나도 끝나지 않음 | 그대로 두고 `hol park run-a`로 보관합니다. 미완성도 비교 대상입니다 |
 | `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다 |
 | 실수로 두 번 보관 | `hol park run-a --force` |
 

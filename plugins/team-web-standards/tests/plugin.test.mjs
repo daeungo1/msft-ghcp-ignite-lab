@@ -41,7 +41,7 @@ before(() => {
   teamProject = join(workspace, 'team');
   plainProject = join(workspace, 'plain');
   mkdirSync(join(plainProject, '.git'), { recursive: true });
-  const result = spawnSync(node, [scaffold, teamProject, '--name', 'Agent Governance'], { encoding: 'utf8', env: nodeEnv });
+  const result = spawnSync(node, [scaffold, teamProject, '--name', 'Agent Control Tower'], { encoding: 'utf8', env: nodeEnv });
   assert.equal(result.status, 0, result.stderr);
 });
 

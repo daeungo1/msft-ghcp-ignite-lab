@@ -13,8 +13,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const LAB_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKSPACE = join(LAB_ROOT, 'workspace');
 const RUNS = join(LAB_ROOT, '.runs');
-const REFERENCE = join(LAB_ROOT, 'reference', 'agent-governance');
-const SPEC_DIR = '001-agent-governance';
+const REFERENCE = join(LAB_ROOT, 'reference', 'agent-control-tower');
+const SPEC_DIR = '001-agent-control-tower';
 const LAB_DATA = join(LAB_ROOT, 'lab', 'data');
 const LAB_PLUGIN = join(LAB_ROOT, 'plugins', 'team-web-standards');
 /** Lab inputs that stay in workspace between runs: the requirement and its CSV source data. */
@@ -24,6 +24,7 @@ const CHECK_COUNT = 12;
 /** The team preset declares speckit_version >=1.4.0; the lab pins v1.4.9. */
 const MIN_SPEC_KIT = '1.4.0';
 const PLUGIN_NAME = 'team-web-standards';
+const APP_NAME = 'Agent Control Tower';
 const isWindows = process.platform === 'win32';
 
 const color = (code, text) => (process.stdout.isTTY && !process.env.NO_COLOR ? `\u001b[${code}m${text}\u001b[0m` : text);
@@ -33,7 +34,7 @@ const fail = (text) => console.log(`${color('31', 'FAIL')} ${text}`);
 
 /** Windows needs a shell for npm/uv shims; pass one quoted command line to avoid DEP0190. */
 function commandLine(command, args) {
-  return [command, ...args.map((arg) => (/[\s"]/.test(arg) ? `"${arg.replace(/"/g, '\\"')}"` : arg))].join(' ');
+  return [command, ...args].map((arg) => (/[\s"]/.test(arg) ? `"${arg.replace(/"/g, '\\"')}"` : arg)).join(' ');
 }
 
 function spawnPortable(command, args, options) {
@@ -60,13 +61,17 @@ function workspaceEntries() {
   return existsSync(WORKSPACE) ? readdirSync(WORKSPACE).filter((name) => !KEEP_IN_WORKSPACE.has(name)) : [];
 }
 
-function gitInit(directory) {
-  run('git', ['init', '-q', '-b', 'main'], { cwd: directory });
+function gitCommit(directory, message) {
   run('git', ['add', '-A'], { cwd: directory });
   const identity = run('git', ['config', 'user.email'], { cwd: directory }).ok
     ? []
     : ['-c', 'user.name=GHCP Lab', '-c', 'user.email=lab@example.com'];
-  run('git', [...identity, 'commit', '-q', '-m', 'chore: start lab workspace', '--allow-empty'], { cwd: directory });
+  run('git', [...identity, 'commit', '-q', '-m', message, '--allow-empty'], { cwd: directory });
+}
+
+function gitInit(directory) {
+  run('git', ['init', '-q', '-b', 'main'], { cwd: directory });
+  gitCommit(directory, 'chore: start lab workspace');
 }
 
 /** Finds an installed team-web-standards plugin, falling back to the copy in this repository. */
@@ -137,6 +142,49 @@ function atLeast(text, minimum) {
   return true;
 }
 
+/**
+ * Spec Kit scripts read the team preset's templates with Python 3 and PyYAML. Without PyYAML,
+ * /speckit-specify, /speckit-plan and /speckit-tasks fail at their first script and the agent
+ * starts improvising. Pick the interpreter the way Spec Kit's common.sh and common.ps1 do.
+ */
+function specKitPython() {
+  const isPython3 = (command, args) => run(command, [...args, '-c', 'import sys; raise SystemExit(sys.version_info.major != 3)']).ok;
+  const hasYaml = (command, args) => run(command, [...args, '-c', 'import yaml']).ok;
+  const override = process.env.SPECKIT_PYTHON_EXECUTABLE || process.env.SPECKIT_PYTHON;
+  if (override && isPython3(override, []) && hasYaml(override, [])) {
+    return { label: override, yaml: true };
+  }
+  let picked;
+  if (isWindows) {
+    // common.ps1 takes python3 as soon as the command exists, even the Microsoft Store shortcut.
+    if (run('where', ['python3']).ok) picked = ['python3', []];
+    else if (isPython3('python', [])) picked = ['python', []];
+    else if (isPython3('py', ['-3'])) picked = ['py', ['-3']];
+  } else if (isPython3('python3', [])) {
+    picked = ['python3', []];
+  } else if (isPython3('python', [])) {
+    picked = ['python', []];
+  }
+  if (!picked) {
+    return undefined;
+  }
+  return { label: [picked[0], ...picked[1]].join(' '), yaml: hasYaml(...picked) };
+}
+
+function specKitPythonProblem() {
+  const python = specKitPython();
+  const fix = isWindows
+    ? 'PyYAML이 있는 Python을 지정합니다: `py -3 -m pip install pyyaml`, `setx SPECKIT_PYTHON_EXECUTABLE <그 python.exe 경로>` 뒤 VS Code를 다시 엽니다'
+    : '`python3 -m pip install --user pyyaml`';
+  if (!python) {
+    return `Spec Kit script가 쓸 Python 3을 찾지 못했습니다. ${fix}`;
+  }
+  if (!python.yaml) {
+    return `Spec Kit script가 쓸 Python(${python.label})에 PyYAML이 없습니다. team preset template을 읽지 못해 /speckit-* 단계가 실패합니다. 해결: ${fix}`;
+  }
+  return undefined;
+}
+
 function doctor() {
   let failures = 0;
   const node = process.versions.node.split('.').map(Number);
@@ -173,6 +221,14 @@ function doctor() {
     ok(`Python: ${python.out.split(/\r?\n/).pop()}`);
   } else {
     warn('Python 3.12를 uv로 찾지 못했습니다. `uv python install 3.12`를 실행하세요.');
+  }
+  const specKitProblem = specKitPythonProblem();
+  if (specKitProblem) {
+    // The team preset replaces specify/plan/tasks/implement with commands that run no script;
+    // only the optional /speckit-clarify, /speckit-analyze, /speckit-checklist read templates through Python.
+    warn(`${specKitProblem} (실습의 4단계에는 영향 없음, 선택 단계에서만 필요)`);
+  } else {
+    ok(`Spec Kit script용 Python: ${specKitPython().label} (PyYAML 있음)`);
   }
   if (existsSync(join(WORKSPACE, '.git'))) {
     const extra = workspaceEntries();
@@ -286,6 +342,36 @@ function init() {
     fail('.github/skills/speckit-* 가 없습니다.');
     process.exitCode = 1;
   }
+  const plan = join(WORKSPACE, '.github', 'skills', 'speckit-plan', 'SKILL.md');
+  if (existsSync(plan) && readFileSync(plan, 'utf8').includes('preset:team-web-standards')) {
+    ok('specify, plan, tasks, implement는 팀 버전 command입니다 (team preset).');
+  } else {
+    fail('/speckit-plan이 팀 버전이 아닙니다. team preset의 command가 적용되지 않았습니다.');
+    process.exitCode = 1;
+  }
+  if (process.exitCode) {
+    return;
+  }
+
+  // Golden path: the team starter (UI kit, insight builders, gates) is ready before the first prompt.
+  console.log('');
+  if (existsSync(join(WORKSPACE, '.team', 'standard.json'))) {
+    ok('team starter가 이미 있습니다.');
+  } else {
+    const scaffold = join(plugin.root, 'skills', 'team-starter', 'scripts', 'scaffold.mjs');
+    if (!runVisible(process.execPath, [scaffold, WORKSPACE, '--name', APP_NAME], WORKSPACE)) {
+      fail('team starter scaffold가 실패했습니다.');
+      process.exitCode = 1;
+      return;
+    }
+  }
+  if (!runVisible('npm', ['run', 'setup'], WORKSPACE)) {
+    fail('npm run setup이 실패했습니다. 네트워크를 확인하고 hol init을 다시 실행하세요.');
+    process.exitCode = 1;
+    return;
+  }
+  gitCommit(WORKSPACE, 'chore: team preset and golden path');
+  ok('team starter와 의존성이 준비됐습니다.');
   console.log('\n다음: Copilot Chat에서 /speckit-specify 를 실행합니다 (labs/03-spec-plan-tasks.md).');
 }
 

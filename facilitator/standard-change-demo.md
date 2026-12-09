@@ -1,4 +1,4 @@
-# 표준 변경 시연 (Lab 06, 53–60분)
+# 표준 변경 시연 (Lab 06, 48–60분)
 
 목표: "표준은 version이 있는 package"를 참가자가 화면으로 확인하게 합니다.
 Facilitator가 1.1.0을 release하고, 참가자는 plugin update와 `--sync`로 받습니다.

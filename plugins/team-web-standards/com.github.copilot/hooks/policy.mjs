@@ -93,7 +93,7 @@ function generatorMessage(tokens, index) {
 
 function unapprovedMessage(names, ecosystem, profile) {
   const approved = profile.approvedPackages[ecosystem].join(', ');
-  return `${PREFIX} ${names.join(', ')}은(는) ${profile.name} ${profile.version} 승인 패키지가 아닙니다. 승인 목록(${ecosystem}): ${approved}. 스타일은 var(--ct-*) token과 UI kit, 차트는 UI kit의 QueryValue·Timeseries·TopList·DataTable, CSV는 app.ingest.read_csv, HTTP는 shared/api/client.ts를 사용하세요. 꼭 필요하면 설치하지 말고 plan의 Open questions에 근거를 남겨 팀 승인을 요청하세요.`;
+  return `${PREFIX} ${names.join(', ')}은(는) ${profile.name} ${profile.version} 승인 패키지가 아닙니다. 승인 목록(${ecosystem}): ${approved}. 스타일은 var(--ct-*) token과 UI kit, 차트는 UI kit의 QueryValue·Timeseries(events 깃발 포함)·TopList·DataTable, briefing과 조치 목록은 Briefing·ActionList·EventStream과 server의 app.insights, CSV는 app.ingest.read_csv, HTTP는 shared/api/client.ts를 사용하세요. 꼭 필요하면 설치하지 말고 plan의 Open questions에 근거를 남겨 팀 승인을 요청하세요.`;
 }
 
 /** Returns a denial reason for package installs or project generators that bypass the golden path. */
