@@ -10,6 +10,7 @@
 | Marketplace 추가가 실패 | 조직 policy, 네트워크 | `copilot plugin install daeungo1/msft-ghcp-ignite-lab:plugins/team-web-standards` |
 | `hol init`이 lab 저장소 copy를 씀 | VS Code 설치 위치를 찾지 못함 | 동작은 같습니다. 진행합니다 |
 | `specify init` 실패 | Spec Kit 미설치 | `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.9` |
+| (로컬 Windows) `/speckit-*` script가 `exit 9009`로 실패 | Spec Kit PowerShell script가 부르는 `python3`가 Microsoft Store 실행 별칭(stub)으로 연결됨 | **설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭**에서 `python.exe`, `python3.exe` 별칭을 끄고 새 terminal. Codespaces에서는 발생하지 않음 |
 | plan.md에 팀 stack이 없음 | preset 없이 init됨 | `hol init` 재실행 후 `/speckit-plan` 재실행 |
 | Hook 메시지가 전혀 안 보임 | 차단할 일이 없었을 수 있음 | Lab 05의 Tailwind 요청으로 확인. 그래도 없으면 plugin enabled 여부 확인 |
 | `npm run dev`에서 5173 사용 중 | Run A 서버가 남음 | Run A를 실행한 terminal에서 `Ctrl+C`, 또는 그 terminal을 닫음 |

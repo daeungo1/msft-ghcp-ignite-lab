@@ -19,6 +19,7 @@ Spec Kit이 **절차**(specify → plan → tasks → implement)를 고정한다
 | Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile 기본값 | 안내 (template) |
 | Skill | `team-starter` | Team Profile, golden path starter, backend/frontend 패턴 | 안내 |
 | Skill | `team-ui` | Contoso UI kit, design token, UI 상태, 접근성 | 안내 |
+| Skill | `team-design` | Overview-first 화면 골격, pattern catalog 8종, Contoso Blueprint 시각 언어, design review checklist | 안내 |
 | Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) | 강제 (script 판정) |
 | Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰. 코드를 수정하지 않음 | 검토 |
 | Hook | `preToolUse` | 위험 명령, 미승인 package, 다른 generator, 팀 소유 파일 편집 차단 | 강제 |
@@ -37,6 +38,9 @@ team-web-standards/
 │   │   ├── assets/starter/             # golden path (backend, frontend, instructions)
 │   │   └── scripts/scaffold.mjs        # starter 생성, --sync
 │   ├── team-ui/SKILL.md
+│   ├── team-design/
+│   │   ├── SKILL.md
+│   │   └── references/{pattern-catalog.md, review-checklist.md}
 │   └── team-check/
 │       ├── SKILL.md
 │       └── scripts/{check.mjs, rules.mjs}
@@ -81,9 +85,9 @@ Spec Kit은 preset을 먼저 설치한 뒤 constitution을 만듭니다. 그래�
 |---|---|
 | constitution | preset이 팀 constitution(원칙 5개)을 배치 |
 | specify | constitution: 기술 선택은 plan에서만 |
-| plan | plan template의 Technical Context, Team Standard Check, 구조 |
+| plan | plan template의 Technical Context, Team Standard Check, 구조, UI Design(`team-design`) |
 | tasks | tasks template: T001 golden path → 테스트 → 구현 → `/team-check` |
-| implement | `team-starter`, `team-ui` skill, hook 2종, starter instructions |
+| implement | `team-starter`, `team-ui`, `team-design` skill, hook 2종, starter instructions |
 | verify | `/team-check` 12항목, `team-reviewer` agent |
 
 ## Team Check

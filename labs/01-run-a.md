@@ -15,7 +15,7 @@
 
 ### 2. Copilot에게 맡기기
 
-Chat(Agent mode)에 그대로 입력합니다.
+Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 그대로 입력합니다.
 
 ```text
 REQUIREMENT.md의 요구사항대로 웹앱을 만들어줘. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
@@ -30,9 +30,14 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 
 | 메모할 것 | 예 |
 |---|---|
-| Stack | Express + 단일 HTML, Next.js, Flask, Vite + MUI ... |
+| 걸린 시간 | 시작부터 앱 실행까지 |
+| AI credits | Copilot CLI는 `/usage`, VS Code는 사용량 표시 |
+| Stack | Node 내장 http + 단일 HTML, Next.js, Flask, Vite + MUI ... |
 | Port | 3000, 5000, 5173, 8080 ... |
 | 테스트 | 있음 / 없음 |
+
+리허설에서는 비싼 model이 8분 38초 만에 깔끔한 단일 열 화면과 테스트 21개를 만들었지만
+Team Check는 1/12였습니다 ([model comparison](../docs/model-comparison.md)).
 
 ### 4. 결과 보관
 

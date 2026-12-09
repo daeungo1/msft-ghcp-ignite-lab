@@ -23,8 +23,8 @@
 
 1. Chat view를 엽니다 (`Ctrl+Alt+I`, macOS는 `⌃⌘I`).
 2. Mode를 **Agent**로 둡니다.
-3. Model picker에서 **Copilot Fusion → Standard**를 고릅니다. 없으면 **Auto**를 고릅니다.
-   Run A와 Run B 모두 같은 model을 씁니다.
+3. Model picker에서 Run A용 **GPT-6.1 Sol**을 고릅니다. Run B에서는 Lab 02에서 경제적
+   model로 바꿉니다. 고를 수 없으면 facilitator가 안내하는 대체 model을 쓰고 기록합니다.
 
 ### 3. 환경 점검
 
@@ -49,4 +49,4 @@ hol doctor
 
 > [!NOTE]
 > **CLI로 진행할 때**: Terminal에서 `copilot`을 실행하고 처음이면 `/login`을 따릅니다.
-> `/model`로 같은 model을 고릅니다. 이후 모든 prompt는 CLI 입력창에 그대로 입력합니다.
+> `/model`로 GPT-6.1 Sol을 고릅니다. 이후 모든 prompt는 CLI 입력창에 그대로 입력합니다.

@@ -48,6 +48,20 @@ hol compare
 
 Run A가 못 만든 것이 아닙니다. **우리 팀 표준을 알 수 없었을 뿐**입니다.
 
+비용, 품질, 시간을 함께 적어 봅니다. 오른쪽 두 열은 리허설 측정값입니다
+([model comparison](../docs/model-comparison.md)).
+
+| 기준 | 내 Run A | 내 Run B | 리허설 Run A (비싼 model) | 리허설 Run B (경제적 model + harness) |
+|---|---|---|---|---|
+| AI credits / 비용 | | | 약 $0.50 | 약 $0.02 (약 1/26) |
+| Team Check | /12 | /12 | 1/12 | 12/12 |
+| 걸린 시간 | | | 8분 38초 | 16분 58초 (명세·계획·작업·테스트 포함) |
+| 화면 | | | 단일 열, dark mode 없음 | Contoso Blueprint, dark mode |
+
+> **메시지**: 가장 비싼 model을 고르는 것보다 팀 harness를 잘 만드는 쪽이 팀이 원하는 결과를
+> 훨씬 싸게 만듭니다. 시간은 명세와 테스트를 거치는 만큼 더 들 수 있고, 그 대신 다시 작업할
+> 일이 없습니다.
+
 ### 4. Guardrail 체험 (선택, 1분)
 
 Chat에 입력합니다.

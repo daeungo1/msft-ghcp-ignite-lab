@@ -42,8 +42,8 @@
     <text x="504" y="208">끝은 /team-check</text>
 
     <rect x="648" y="144" width="140" height="92" rx="10" fill="#e3f5f2" stroke="#0f7d6e"/>
-    <text x="660" y="168">team-starter</text>
-    <text x="660" y="188">team-ui · hook 2종</text>
+    <text x="660" y="168">team-starter · team-ui</text>
+    <text x="660" y="188">team-design · hook 2종</text>
     <text x="660" y="208">instructions</text>
 
     <rect x="804" y="144" width="132" height="92" rx="10" fill="#e3f5f2" stroke="#0f7d6e"/>

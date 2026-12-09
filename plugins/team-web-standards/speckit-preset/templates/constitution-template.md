@@ -28,8 +28,10 @@ Backend 기능은 `backend/app/<domain>/`의 models, schemas, repository, servic
 ### IV. Contoso Design System
 
 모든 화면은 `AppShell`과 Contoso UI kit으로 조립하고 `var(--ct-*)` token만 사용합니다.
-데이터를 다루는 화면은 loading, empty, error 상태를 표시하고, 모든 입력은 label과
-연결합니다.
+화면 골격은 `team-design` skill의 overview-first anatomy(overview → workspace → details)를
+따르고, 화면 pattern은 catalog의 후보를 비교한 결정표로 정합니다. 데이터를 다루는 화면은
+loading, empty, error 상태를 표시하고, 모든 입력은 label과 연결하며, light/dark와
+reduced motion을 지원합니다.
 
 ### V. Test-First Acceptance (NON-NEGOTIABLE)
 

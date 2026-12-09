@@ -1,17 +1,23 @@
 /*
- * team-web-standards 1.0.0 — Contoso design tokens
+ * team-web-standards 1.0.0 — Contoso design tokens (Contoso Blueprint)
  * Owner: Contoso Design System team. Do not edit in application repositories.
  * Request changes through a pull request to the team-web-standards plugin.
  */
 :root {
+  color-scheme: light dark;
+
   --ct-color-brand: #2f3fb8;
   --ct-color-brand-strong: #1f2a87;
   --ct-color-brand-soft: #e8eafc;
   --ct-color-accent: #0f7d6e;
   --ct-color-accent-soft: #e3f5f2;
+  --ct-color-header-bg: var(--ct-color-brand);
+  --ct-color-header-text: #ffffff;
   --ct-color-bg: #f4f5fa;
   --ct-color-surface: #ffffff;
+  --ct-color-surface-sunken: #eceef6;
   --ct-color-border: #d9dce6;
+  --ct-color-border-strong: #b9bed0;
   --ct-color-text: #1b1f2a;
   --ct-color-text-muted: #545b6e;
   --ct-color-text-inverse: #ffffff;
@@ -19,17 +25,30 @@
   --ct-color-danger-soft: #fdecea;
   --ct-color-success: #127a3e;
   --ct-color-success-soft: #e7f6ec;
+  --ct-color-warning: #8a5300;
+  --ct-color-warning-soft: #fff3df;
+  --ct-color-info: #1d5bbf;
+  --ct-color-info-soft: #e6effc;
   --ct-color-focus: #f5a524;
+  --ct-color-grid: rgb(47 63 184 / 7%);
+  --ct-color-cat-1: #2f3fb8;
+  --ct-color-cat-2: #0f7d6e;
+  --ct-color-cat-3: #b4237a;
+  --ct-color-cat-4: #8a5300;
 
   --ct-font-family: "Segoe UI", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --ct-font-mono: "Cascadia Code", "JetBrains Mono", "D2Coding", Consolas, ui-monospace, monospace;
   --ct-font-size-xs: 0.75rem;
   --ct-font-size-sm: 0.875rem;
   --ct-font-size-md: 1rem;
   --ct-font-size-lg: 1.25rem;
-  --ct-font-size-xl: 1.75rem;
+  --ct-font-size-xl: 1.5rem;
+  --ct-font-size-2xl: 2rem;
   --ct-font-weight-regular: 400;
   --ct-font-weight-bold: 600;
   --ct-line-height: 1.6;
+  --ct-line-height-tight: 1.2;
+  --ct-letter-spacing-kicker: 0.12em;
 
   --ct-space-1: 4px;
   --ct-space-2: 8px;
@@ -43,6 +62,51 @@
   --ct-radius-md: 12px;
   --ct-radius-pill: 999px;
   --ct-shadow-card: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 12px rgb(16 24 40 / 6%);
+  --ct-shadow-raised: 0 8px 24px rgb(16 24 40 / 12%);
   --ct-focus-ring: 0 0 0 3px var(--ct-color-focus);
-  --ct-content-width: 960px;
+
+  --ct-duration-fast: 120ms;
+  --ct-duration-base: 200ms;
+  --ct-duration-slow: 360ms;
+  --ct-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ct-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  --ct-grid-size: 24px;
+  --ct-content-width: 1120px;
+  --ct-aside-width: 360px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ct-color-brand-strong: #c3ccff;
+    --ct-color-brand-soft: #1d2450;
+    --ct-color-accent: #4fd1bd;
+    --ct-color-accent-soft: #0f2f2a;
+    --ct-color-header-bg: #161c3d;
+    --ct-color-header-text: #eef0ff;
+    --ct-color-bg: #0c1018;
+    --ct-color-surface: #141a26;
+    --ct-color-surface-sunken: #10151f;
+    --ct-color-border: #2a3346;
+    --ct-color-border-strong: #3d4860;
+    --ct-color-text: #e7eaf3;
+    --ct-color-text-muted: #a5adbf;
+    --ct-color-text-inverse: #0c1018;
+    --ct-color-danger: #ff8f80;
+    --ct-color-danger-soft: #3b1714;
+    --ct-color-success: #63d496;
+    --ct-color-success-soft: #10301e;
+    --ct-color-warning: #f4c26b;
+    --ct-color-warning-soft: #33260c;
+    --ct-color-info: #85b4ff;
+    --ct-color-info-soft: #13243f;
+    --ct-color-focus: #ffcc66;
+    --ct-color-grid: rgb(139 156 255 / 8%);
+    --ct-color-cat-1: #9aa8ff;
+    --ct-color-cat-2: #4fd1bd;
+    --ct-color-cat-3: #f08cc4;
+    --ct-color-cat-4: #f4c26b;
+    --ct-shadow-card: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
+    --ct-shadow-raised: 0 8px 24px rgb(0 0 0 / 45%);
+  }
 }

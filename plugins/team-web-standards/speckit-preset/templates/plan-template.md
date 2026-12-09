@@ -49,7 +49,7 @@
 | I | Team Profile Stack | React + Vite + TypeScript, FastAPI + SQLAlchemy 2 + SQLite, approved packages only | [PASS/FAIL] |
 | II | Golden Path First | Start from `team-starter` scaffold; team-owned files untouched | [PASS/FAIL] |
 | III | Domain Modules and Contracts | `backend/app/[domain]/`, `frontend/src/features/[domain]/`, error envelope, `shared/api/client.ts` | [PASS/FAIL] |
-| IV | Contoso Design System | `AppShell`, UI kit, tokens, loading/empty/error states | [PASS/FAIL] |
+| IV | Contoso Design System | `AppShell`, UI kit, tokens, team-design anatomy and pattern decision, loading/empty/error states | [PASS/FAIL] |
 | V | Test-First Acceptance | One pytest and one Vitest test per acceptance criterion, written first | [PASS/FAIL] |
 
 ## Project Structure
@@ -99,6 +99,32 @@ frontend/
 ```
 
 **Structure Decision**: Team golden path (web application). [FEATURE: list the domain and files added]
+
+## UI Design (team-design)
+
+<!--
+  Follow the team-design skill. Keep this section short and concrete.
+-->
+
+**First question**: [FEATURE: what must the user know first on this screen, in one sentence]
+
+**Page anatomy**: [e.g., PageHeader + StatGroup → SplitLayout(aside: form, main: list)]
+
+**Pattern decision**:
+
+| 후보 | 판단 |
+|---|---|
+| [Adopted pattern from the team-design catalog] | 채택. [why it fits the first question] |
+| [Alternative] | [why not] |
+
+**States**:
+
+| 상태 | 형태 | 문구 |
+|---|---|---|
+| Loading | Skeleton | - |
+| Empty | StatusMessage empty | [what is missing + one next action] |
+| Error | StatusMessage error | [what failed + how to recover] |
+| Success | new item with ct-reveal | - |
 
 ## Open Questions
 

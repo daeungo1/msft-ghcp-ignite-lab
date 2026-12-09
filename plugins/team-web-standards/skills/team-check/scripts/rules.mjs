@@ -361,7 +361,8 @@ export function runChecks(rootInput, options = {}) {
     npmNames.push(...Object.keys({ ...(pkg?.dependencies ?? {}), ...(pkg?.devDependencies ?? {}) }));
   }
   const unapproved = [...new Set([...unapprovedNpm(npmNames, profile), ...unapprovedPython([...pyDeps, ...requirementNames], profile)])];
-  const hasManifest = webPkg !== undefined || pyproject !== undefined || otherManifests.length > 0 || requirementNames.length > 0;
+  const hasManifest =
+    webPkg !== undefined || rootPkg !== undefined || pyproject !== undefined || otherManifests.length > 0 || requirementNames.length > 0;
   results.push(
     check(
       'approved-packages',

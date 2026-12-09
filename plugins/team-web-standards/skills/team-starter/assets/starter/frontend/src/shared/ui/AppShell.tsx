@@ -35,7 +35,13 @@ export function AppShell({ appName, description, actions, children }: AppShellPr
       <footer className="ct-shell__footer">
         <div className="ct-shell__footer-bar">
           <span className="ct-badge">{STANDARD_LABEL}</span>
-          <span>Built with GitHub Copilot · Spec Kit · Team Plugin</span>
+          <dl className="ct-titleblock" aria-label="표준 정보">
+            <dt>APP</dt>
+            <dd>{appName}</dd>
+            <dt>DESIGN</dt>
+            <dd>Contoso Blueprint</dd>
+          </dl>
+          <span className="ct-shell__credit">Built with GitHub Copilot · Spec Kit · Team Plugin</span>
         </div>
       </footer>
     </div>

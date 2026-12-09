@@ -85,7 +85,8 @@ description: "Task list template for team-web-standards features"
 
 **Purpose**: Prove the feature meets the team standard
 
-- [ ] TXXX Compose the feature in frontend/src/app/App.tsx and summarize it in README.md
+- [ ] TXXX Compose the screen in frontend/src/app/App.tsx with the team-design anatomy from plan.md (PageHeader overview first) and summarize it in README.md
+- [ ] TXXX Review the screen with the team-design review checklist (360/768/1280px, light/dark, reduced motion)
 - [ ] TXXX Run `npm run test:api`, `npm run test:web`, and `npm run build`; fix failures in the implementation
 - [ ] TXXX Run `/team-check` (team-check skill `check.mjs`) and reach 12/12
 

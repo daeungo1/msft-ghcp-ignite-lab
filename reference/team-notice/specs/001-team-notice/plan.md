@@ -87,6 +87,29 @@ frontend/
 
 **Structure Decision**: Team golden path (web application). `notices` domain과 feature만 추가합니다.
 
+## UI Design (team-design)
+
+**First question**: 지금 팀에 공지가 몇 건 있고, 가장 최근 공지는 무엇인가?
+
+**Page anatomy**: PageHeader(`01 · TEAM BOARD`) + StatGroup(전체 공지, 오늘 등록, 최근 등록) → SplitLayout(aside: 새 공지 form, main: 공지 목록 Card Feed)
+
+**Pattern decision**:
+
+| 후보 | 판단 |
+|---|---|
+| **P1 Overview Band + P2 Split Workspace + P3 Card Feed** | 채택. 현황을 먼저 보여 주고, 쓰기와 읽기를 한 화면에서 오간다 |
+| P5 Bento Overview | 지표가 3개뿐이라 tile이 비어 보인다 |
+| P4 Details-on-demand (상세 화면) | 본문이 500자 이하라 목록에서 바로 읽는 편이 빠르다 |
+
+**States**:
+
+| 상태 | 형태 | 문구 |
+|---|---|---|
+| Loading | Skeleton, 지표는 `—` | - |
+| Empty | StatusMessage empty | 아직 등록된 공지가 없습니다. 첫 공지를 올려 보세요. |
+| Error | StatusMessage error | 서버의 `error.message` (예: 서버에 연결할 수 없습니다. API가 실행 중인지 확인하세요.) |
+| Success | 새 공지가 목록 맨 위에 `ct-reveal`로 등장, 지표 갱신 | - |
+
 ## API Contract
 
 | Method | Path | Request | Success | Error |

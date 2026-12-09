@@ -73,7 +73,7 @@ json(join(plugin, 'skills/team-starter/references/team-profile.json'), (value) =
   value.version = version;
 });
 update(join(plugin, 'speckit-preset/preset.yml'), (text) => text.replace(/(\n {2}version: ")[^"]+(")/, `$1${version}$2`));
-for (const skill of ['team-starter', 'team-ui', 'team-check']) {
+for (const skill of ['team-starter', 'team-ui', 'team-design', 'team-check']) {
   update(join(plugin, 'skills', skill, 'SKILL.md'), (text) => text.replace(/(\n {2}version: )\S+/, `$1${version}`));
 }
 for (const file of [

@@ -65,6 +65,7 @@
 
 ## Phase N: Team Verification
 
-- [X] T020 Compose the feature in frontend/src/app/App.tsx and summarize it in README.md
-- [X] T021 Run `npm run test:api`, `npm run test:web`, and `npm run build`
-- [X] T022 Run `/team-check` and reach 12/12
+- [X] T020 Compose the screen in frontend/src/app/App.tsx with the team-design anatomy (PageHeader overview first) and summarize it in README.md
+- [X] T021 Review the screen with the team-design review checklist (360/768/1280px, light/dark, reduced motion)
+- [X] T022 Run `npm run test:api`, `npm run test:web`, and `npm run build`
+- [X] T023 Run `/team-check` and reach 12/12

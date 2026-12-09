@@ -8,6 +8,11 @@
 
 ## 할 일
 
+### 0. Model 바꾸기
+
+Model picker에서 **MAI Code 2** 또는 **Copilot Fusion → effort High**로 바꿉니다. 이제부터는
+경제적 model + 팀 harness입니다. 시각을 적어 둡니다.
+
 ### 1. Team Plugin 설치
 
 팀은 표준을 문서가 아니라 **version이 있는 package**로 배포합니다. 이 저장소가 그

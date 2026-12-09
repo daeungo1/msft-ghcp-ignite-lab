@@ -3,7 +3,7 @@
 [![CI](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1)
 
-> **같은 요구사항을 두 번 실행합니다. 바뀌는 것은 Team Plugin 하나입니다.**
+> **같은 요구사항을 두 번 실행합니다. 비싼 model 혼자 vs 경제적 model + Team Plugin.**
 
 GitHub Copilot으로 팀 공지 보드를 두 번 만듭니다. 한 번은 harness 없이, 한 번은
 **Spec Kit + Team Plugin**으로 만듭니다. 결과를 화면, 구조, 점수로 비교하면서
@@ -23,6 +23,23 @@ GitHub Copilot으로 팀 공지 보드를 두 번 만듭니다. 한 번은 harne
 > Team Plugin의 목적은 결과를 똑같이 만드는 것이 아닙니다. 팀이 합의한 품질 기준을
 > 모든 결과물의 **바닥(floor)** 으로 만드는 것입니다. 기능과 domain은 프로젝트마다 다르고,
 > stack, 구조, 보안, 테스트, 디자인의 기준은 누가 만들어도 같습니다.
+
+## 비싼 model vs 잘 만든 harness
+
+Run A는 가장 비싼 model(GPT-6.1 Sol)에 요구사항만, Run B는 경제적 model(MAI Code 2 또는
+Copilot Fusion High)에 Spec Kit + Team Plugin을 줍니다. 리허설 측정값입니다
+(Claude Opus 5.5와 Haiku 5.5로 대신 측정, [측정 방법과 한계](docs/model-comparison.md)).
+
+| 기준 | Run A · 비싼 model | Run B · 경제적 model + harness |
+|---|---|---|
+| 비용 (추정) | 약 $0.50 | **약 $0.02 (약 1/26)** |
+| Team Check | 1/12 | **12/12** |
+| 걸린 시간 | **8분 38초** | 16분 58초 (spec, plan, tasks, 테스트 우선 구현 포함) |
+| 화면 | 단일 열, dark mode 없음 | Contoso Blueprint, dark mode |
+
+| Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
+|---|---|
+| ![Run A 화면: 단일 열의 일반적인 공지 보드](docs/images/ab-run-a.png) | ![Run B 화면: Contoso header, overview band, 입력과 목록 split](docs/images/ab-run-b.png) |
 
 ## 시작하기
 
@@ -57,13 +74,15 @@ GitHub Copilot으로 팀 공지 보드를 두 번 만듭니다. 한 번은 harne
 | Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile |
 | Skill | `team-starter` | Team Profile과 golden path starter (React + FastAPI) |
 | Skill | `team-ui` | Contoso UI kit, design token, UI 상태, 접근성 |
+| Skill | `team-design` | Enterprise design pattern: overview-first 화면 골격, pattern catalog 8종, Contoso Blueprint 시각 언어, design review checklist |
 | Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) |
 | Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰 |
 | Hook | `preToolUse`, `postToolUse` | 미승인 package, 다른 generator, 팀 소유 파일 편집 차단, 편집 직후 검사 |
 | Instructions | starter의 `.github/instructions/*.instructions.md` | backend, frontend 경로별 지속 규칙 |
 
 Team Profile: React 19 + Vite 8 + TypeScript 6 strict, Python 3.12 + FastAPI + SQLAlchemy 2 +
-SQLite, Node.js 24 LTS, Web 5173 / API 8000, `{"error": {"code", "message"}}`, Contoso design token.
+SQLite, Node.js 24 LTS, Web 5173 / API 8000, `{"error": {"code", "message"}}`, Contoso design token
+(light/dark), overview-first 화면 골격.
 자세한 내용은 [plugin README](plugins/team-web-standards/README.md)와 [concepts](docs/concepts.md)를 보세요.
 
 ## 우리 팀 버전으로 바꾸기

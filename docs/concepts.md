@@ -40,7 +40,7 @@ Model이 읽고 따르기를 기대하는 장치입니다. 대부분의 수렴�
 | 장치 | 위치 | 역할 |
 |---|---|---|
 | Spec Kit preset | `speckit-preset/` | constitution 배치, plan/tasks template에 팀 기본값 |
-| Skills | `skills/team-starter`, `skills/team-ui` | Team Profile, golden path, UI 규칙 |
+| Skills | `skills/team-starter`, `skills/team-ui`, `skills/team-design` | Team Profile, golden path, UI 규칙, 화면 골격과 design pattern |
 | Instructions | starter의 `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | 파일 경로별 지속 규칙 (`applyTo`) |
 | Agent | `team-reviewer` | 독립 context의 리뷰 |
 
@@ -102,8 +102,14 @@ Script가 같은 입력에 같은 판정을 냅니다. 안내가 샌 것을 잡�
 Run A가 낮은 점수를 받는 이유는 품질이 나빠서가 아니라 **팀 표준을 알 수 없었기 때문**입니다.
 비교 기준을 "우리 팀 표준에 맞는가"로 두면 대비가 실행마다 안정적으로 재현됩니다.
 
-## Model 선택
+## Model 선택 — harness가 model 등급을 대신한다
 
-Run A와 Run B는 같은 model을 씁니다. 기본은 **Copilot Fusion Standard**, 사용할 수 없으면
-**Auto**입니다. Agent와 skill 파일에는 model 이름을 고정하지 않습니다. Model availability는
-plan과 조직 policy에 따라 달라지기 때문입니다.
+Run A는 가장 비싼 model(**GPT-6.1 Sol**)에 요구사항만 주고, Run B는 경제적 model(**MAI Code 2**
+또는 **Copilot Fusion, effort High**)에 Spec Kit과 Team Plugin을 붙입니다. 리허설에서는 Run B가
+약 1/26 비용으로 Team Check 12/12를 받았고 Run A는 1/12였습니다. 시간은 Run B가 약 2배 걸렸고,
+그 시간에 spec, plan, tasks, 테스트가 함께 만들어졌습니다. 자세한 측정은
+[model comparison](model-comparison.md)에 있습니다.
+
+Agent와 skill 파일에는 model 이름을 고정하지 않습니다. Model availability는 plan과 조직 policy에
+따라 달라지기 때문입니다. Harness가 결정을 미리 해 두면 model이 할 일은 "결정"에서 "정해진 틀
+안의 구현"으로 줄어들고, 그만큼 작은 model로도 팀 수준의 결과가 나옵니다.

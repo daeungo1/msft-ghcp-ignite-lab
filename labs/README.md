@@ -1,6 +1,6 @@
 # Lab guide — 60분
 
-> 같은 요구사항을 두 번 실행합니다. 바뀌는 것은 **Team Plugin 하나**입니다.
+> 같은 요구사항을 두 번 실행합니다. **비싼 model 혼자** vs **경제적 model + Team Plugin**.
 
 이 가이드는 브라우저 탭에서 보고, 명령은 Codespace에서 실행합니다. Copilot이 일하는
 `workspace/`에는 가이드와 plugin source가 없습니다. Run A가 팀 표준을 미리 볼 수 없게
@@ -26,9 +26,20 @@
 > 목표는 결과를 똑같이 만드는 것이 아니라, 팀이 합의한 품질 기준을 모든 결과물의
 > **바닥(floor)** 으로 만드는 것입니다.
 
+## Model 선택 — 비싼 model vs 잘 만든 harness
+
+| Run | Model | Harness |
+|---|---|---|
+| Run A | **GPT-6.1 Sol** (가장 비싼 축) | 없음 |
+| Run B | **MAI Code 2** 또는 **Copilot Fusion (effort High)** (경제적) | Spec Kit + Team Plugin |
+
+비싼 model 혼자보다 경제적 model + 팀 harness가 팀 표준을 지키는 결과를 더 싸게 만드는지
+확인합니다. 리허설 측정값은 [model comparison](../docs/model-comparison.md)에 있습니다.
+각 Run의 시작·종료 시각과 AI credits를 적어 두면 Lab 05에서 함께 비교합니다.
+
 ## 공통 규칙
 
-* Run A와 Run B는 **같은 model**을 씁니다. 기본은 **Copilot Fusion Standard**, 없으면 **Auto**.
+* Model은 위 표를 따릅니다. 고를 수 없는 model은 facilitator가 안내하는 대체 model을 쓰고 기록합니다.
 * Copilot이 tool 실행 승인을 물으면 이 codespace 안에서는 **Allow (this session)** 를 선택합니다.
 * 늦어도 괜찮습니다. 각 Lab의 **막혔을 때**에 있는 checkpoint 명령으로 합류합니다.
 * Copilot CLI가 편하면 각 Lab의 **CLI로 진행할 때** 상자를 따릅니다. 결과는 같습니다.

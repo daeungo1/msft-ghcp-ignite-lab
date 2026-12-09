@@ -41,6 +41,11 @@ async function submit(title: string, body: string) {
   await user.click(screen.getByRole('button', { name: '등록' }));
 }
 
+function statValue(label: string): string | null | undefined {
+  const term = within(screen.getByLabelText('공지 현황')).getByText(label);
+  return term.parentElement?.querySelector('dd')?.textContent;
+}
+
 const saved: Notice = { id: 1, title: '코드 리뷰 규칙 변경', body: 'PR마다 리뷰어 2명', createdAt: '2026-12-08T00:30:00Z' };
 
 afterEach(() => {
@@ -62,7 +67,7 @@ describe('Team Notice board', () => {
 
     await submit('12월 워크숍 장소 안내', '3층 대회의실에서 진행합니다.');
 
-    expect(await screen.findByRole('heading', { level: 3, name: '12월 워크숍 장소 안내' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 4, name: '12월 워크숍 장소 안내' })).toBeInTheDocument();
     expect(postCalls(fetchMock)).toHaveLength(1);
     expect(screen.getByLabelText('제목')).toHaveValue('');
   });
@@ -94,7 +99,7 @@ describe('Team Notice board', () => {
     await submit('제목', '본문');
 
     expect(await screen.findByText('본문은 1~500자로 입력하세요.')).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { level: 3, name: '제목' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 4, name: '제목' })).not.toBeInTheDocument();
   });
 
   it('AC4 shows the new notice at the top of the list', async () => {
@@ -104,18 +109,41 @@ describe('Team Notice board', () => {
 
     await submit('새 공지', '방금 올린 공지입니다.');
 
-    await screen.findByRole('heading', { level: 3, name: '새 공지' });
+    await screen.findByRole('heading', { level: 4, name: '새 공지' });
     const items = within(screen.getByRole('list', { name: '공지 목록' })).getAllByRole('listitem');
     expect(items[0]).toHaveTextContent('새 공지');
+    expect(items[0]).toHaveClass('ct-reveal');
     expect(items[1]).toHaveTextContent(saved.title);
+    expect(items[1]).not.toHaveClass('ct-reveal');
   });
 
   it('AC5 shows saved notices when the page opens again', async () => {
     stubApi([saved]);
     render(<NoticeBoard />);
 
-    expect(await screen.findByRole('heading', { level: 3, name: saved.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 4, name: saved.title })).toBeInTheDocument();
     expect(screen.getByText(saved.body)).toBeInTheDocument();
+  });
+
+  it('shows the overview figures first and updates them after registering', async () => {
+    stubApi([saved]);
+    render(<NoticeBoard />);
+    await screen.findByText(saved.title);
+    expect(statValue('전체 공지')).toBe('1');
+
+    await submit('오늘의 공지', '방금 올린 공지입니다.');
+
+    await screen.findByRole('heading', { level: 4, name: '오늘의 공지' });
+    expect(statValue('전체 공지')).toBe('2');
+    expect(statValue('오늘 등록')).toMatch(/^[12]$/);
+  });
+
+  it('reserves space with a loading placeholder while notices load', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => undefined)));
+    render(<NoticeBoard />);
+
+    expect(screen.getByRole('status', { name: '공지를 불러오는 중' })).toBeInTheDocument();
+    expect(statValue('전체 공지')).toBe('—');
   });
 
   it('shows an error state when the API cannot be reached', async () => {

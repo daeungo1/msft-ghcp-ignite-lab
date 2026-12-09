@@ -1,6 +1,6 @@
 # 진행표 (Run of Show) — 60분
 
-> 같은 요구사항을 두 번 실행합니다. 바뀌는 것은 Team Plugin 하나입니다.
+> 같은 요구사항을 두 번 실행합니다. 비싼 model 혼자 vs 경제적 model + Team Plugin.
 
 Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 plugin 해부에 씁니다.
 별도 강의 시간을 두지 않습니다. 아래 시간은 설계 목표이며 [리허설 기록](rehearsal-log.md)으로 보정합니다.
@@ -26,6 +26,7 @@ Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 
 | 15분 | stack, 구조, 디자인이 실행마다 제각각 | "돌아갑니다. 다만 우리 팀 방식인지는 model이 알 수 없습니다." |
 | 27분 | plan.md에 팀 stack이 이미 있다 | "여러분이 고르지 않았습니다. 팀이 골라 두었습니다." |
 | 50분 | 팀 공통 Spec을 충족하는 고품질 결과, 12/12 | "획일화가 아니라 품질의 바닥을 올린 것입니다. 판정은 model이 아니라 script가 했고, CI에서도 같은 script입니다." |
+| 52분 | 비싼 model(Run A)보다 경제적 model + harness(Run B)가 약 1/26 비용으로 12/12 | "좋은 harness가 model 등급을 대신합니다. 시간은 명세와 테스트만큼 더 들지만 다시 작업할 일이 없습니다." |
 | 56분 | 표준 1.1.0이 모든 프로젝트에 반영 | "표준은 문서가 아니라 version이 있는 package입니다." |
 
 ## 구간별 talk track
@@ -57,11 +58,15 @@ Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 
 2. `speckit-preset/templates/plan-template.md` — "27분에 plan.md에 stack이 들어간 이유"
 3. `skills/team-starter/references/team-profile.json` — 고객 팀이 바꿀 파일
 4. `skills/team-ui/SKILL.md` — 모든 화면이 같은 Design System 품질을 갖는 이유
-5. `com.github.copilot/hooks/policy.mjs` — 미승인 package 차단
-6. `skills/team-check/scripts/rules.mjs` — 12항목 판정
+5. `skills/team-design/SKILL.md` — overview first, pattern catalog, Contoso Blueprint. "화면 완성도도 팀 표준입니다"
+6. `com.github.copilot/hooks/policy.mjs` — 미승인 package 차단
+7. `skills/team-check/scripts/rules.mjs` — 12항목 판정
 
 ### 45–53 · 비교
 
+* [model comparison](../docs/model-comparison.md)의 두 화면과 비용·품질·시간 표를 띄웁니다.
+* Run A는 GPT-6.1 Sol(비싼 model), Run B는 MAI Code 2 또는 Copilot Fusion High(경제적 model)였다는 점을 다시 짚습니다.
+* 시간은 정직하게 말합니다. 리허설에서 Run B는 약 2배 걸렸고, 그 시간에 spec, plan, tasks, 테스트가 함께 만들어졌습니다.
 * Run A 캡처 모음과 Run B 캡처 모음을 한 화면에 띄웁니다.
 * `hol compare` 결과를 한 명 화면 공유로 보여 줍니다.
 * 시간이 있으면 Tailwind 설치 요청으로 hook 차단을 보여 줍니다.

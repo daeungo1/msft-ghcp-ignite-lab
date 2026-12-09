@@ -24,6 +24,7 @@ Copilot이 일하는 동안 할 일은 두 가지입니다.
 |---|---|---|
 | T001에서 `scaffold.mjs` 실행 | `team-starter` skill의 golden path | 안내 |
 | AppShell, UI kit, token으로 화면 조립 | `team-ui` skill | 안내 |
+| Overview band → workspace → feed 순서로 화면 골격 결정 | `team-design` skill (plan의 UI Design 결정표) | 안내 |
 | `npm create vite`, 미승인 package 설치 시도 | `preToolUse` hook이 차단 | 강제 |
 | 편집 직후 `any`, raw color, 직접 `fetch` 발견 | `postToolUse` hook이 알림 | 강제 |
 | `backend/`, `frontend/` 규칙이 이후 요청에 붙음 | starter의 `.github/instructions/` | 안내 |
@@ -36,8 +37,9 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 2. `speckit-preset/` — 방금 plan.md에 stack이 들어간 이유
 3. `skills/team-starter/` — Team Profile과 golden path starter
 4. `skills/team-ui/` — 모든 화면이 같은 Design System 품질을 갖는 이유
-5. `com.github.copilot/hooks/` — 새는 것을 잡는 script
-6. `skills/team-check/` — 판정은 model이 아니라 script
+5. `skills/team-design/` — overview first, pattern 결정표, Contoso Blueprint: 화면 완성도를 정하는 설계 기준
+6. `com.github.copilot/hooks/` — 새는 것을 잡는 script
+7. `skills/team-check/` — 판정은 model이 아니라 script
 
 ## 확인
 

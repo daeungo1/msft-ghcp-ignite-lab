@@ -14,6 +14,7 @@ function messageOf(error: unknown): string {
 
 export function useNotices() {
   const [state, setState] = useState<NoticesState>({ kind: 'loading' });
+  const [lastAddedId, setLastAddedId] = useState<number>();
 
   useEffect(() => {
     let active = true;
@@ -35,11 +36,12 @@ export function useNotices() {
 
   const add = useCallback(async (draft: NoticeDraft): Promise<void> => {
     const created = await createNotice(draft);
+    setLastAddedId(created.id);
     setState((current) => ({
       kind: 'ready',
       notices: [created, ...(current.kind === 'ready' ? current.notices : [])],
     }));
   }, []);
 
-  return { state, add };
+  return { state, add, lastAddedId };
 }

@@ -1,12 +1,15 @@
-import { AppShell, Card } from '../shared/ui';
+import { AppShell, Card, PageHeader } from '../shared/ui';
 
 export function App() {
   return (
     <AppShell appName="__APP_NAME__" description="Contoso golden path로 생성한 앱입니다.">
-      <Card title="시작하기">
-        <p>
-          기능은 <code>src/features/&lt;feature&gt;/</code> 아래에 만들고 이 화면에서 조립합니다.
-        </p>
+      <PageHeader
+        kicker="00 · GOLDEN PATH"
+        title="시작하기"
+        summary="기능은 src/features/<feature>/ 아래에 만들고 이 화면에서 조립합니다."
+      />
+      <Card title="다음 단계">
+        <p>team-design skill의 page anatomy를 따라 overview, workspace, details 순서로 화면을 구성합니다.</p>
       </Card>
     </AppShell>
   );

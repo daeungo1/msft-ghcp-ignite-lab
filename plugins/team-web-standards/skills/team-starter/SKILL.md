@@ -23,7 +23,7 @@ metadata:
 | Runtime | Node.js 24 LTS (최소 22.12), Python 3.12 |
 | 실행 | 루트에서 `npm run dev` → Web `http://localhost:5173`, API `http://localhost:8000` (`/api` proxy) |
 | Error | `{"error": {"code": "...", "message": "..."}}` 하나의 형식 |
-| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token. 상세는 `team-ui` skill |
+| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token (light/dark). 부품은 `team-ui`, 화면 골격과 pattern은 `team-design` skill |
 
 승인 패키지 밖의 framework, UI library, CSS framework, HTTP client를 추가하지 않습니다.
 필요하면 설치하지 말고 plan의 **Open questions**에 남깁니다. Hook이 미승인 설치를 차단합니다.
@@ -51,8 +51,8 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 | `backend/app/errors.py` | `AppError`, `InvalidInputError`, `NotFoundError`, 팀 error envelope handler |
 | `backend/tests/conftest.py` | `client` fixture (테스트마다 별도 SQLite) |
 | `frontend/src/shared/api/client.ts` | `apiGet`, `apiPost`, `ApiError` (유일한 `fetch` 호출 위치) |
-| `frontend/src/shared/ui/` | `AppShell`, `Button`, `Card`, `TextField`, `TextAreaField`, `SelectField`, `StatusMessage`, `Tag` |
-| `frontend/src/shared/styles/` | `tokens.css`, `components.css` (팀 소유, 수정 금지) |
+| `frontend/src/shared/ui/` | `AppShell`, `PageHeader`, `StatGroup`, `Stat`, `SplitLayout`, `Card`, `Button`, `TextField`, `TextAreaField`, `SelectField`, `Skeleton`, `StatusMessage`, `Tag` |
+| `frontend/src/shared/styles/` | `tokens.css`(light/dark, motion, type scale), `components.css`(Contoso Blueprint). 팀 소유, 수정 금지 |
 | `scripts/dev.mjs` | API와 Web을 함께 기동 |
 | `.github/copilot-instructions.md`, `.github/instructions/` | 이후 모든 요청에 붙는 팀 규칙 (backend, frontend `applyTo`) |
 
@@ -80,7 +80,7 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 |---|---|
 | `api.ts` | `apiGet`/`apiPost`로 backend 호출. `fetch` 직접 호출 금지 |
 | `model.ts` | 타입과 입력 validation (React import 없음) |
-| `<Feature>Page.tsx` 등 | 화면. `team-ui` skill의 UI kit만 사용 |
+| `<Feature>Page.tsx` 등 | 화면. `team-design`의 page anatomy와 `team-ui`의 UI kit만 사용 |
 | `<feature>.test.tsx` | 수용 기준마다 사용자 관점 테스트. `vi.stubGlobal('fetch', ...)`로 API를 대체 |
 
 화면은 `frontend/src/app/App.tsx`에서 `<AppShell appName="..." description="...">`로 감쌉니다.
@@ -89,7 +89,7 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 
 | 단계 | 할 일 |
 |---|---|
-| `/speckit-plan` | Technical Context와 Project Structure를 위 표로 채우고 Team Standard Check 표를 작성 |
+| `/speckit-plan` | Technical Context와 Project Structure를 위 표로 채우고 Team Standard Check 표를 작성. UI Design 절은 `team-design` 절차로 작성 |
 | `/speckit-tasks` | T001 golden path scaffold → backend 테스트/구현 → frontend 테스트/구현 → 마지막 `/team-check` |
 | `/speckit-implement` | scaffold → `npm run setup` → 테스트 먼저 → 구현 → 완료 기준 실행 |
 
