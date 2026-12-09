@@ -14,7 +14,7 @@
     "UV_LINK_MODE": "copy"
   },
   "remoteEnv": {
-    "PATH": "${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
+    "PATH": "/home/node/.local/bin:${containerEnv:PATH}"
   },
   "forwardPorts": [5173, 8000],
   "portsAttributes": {

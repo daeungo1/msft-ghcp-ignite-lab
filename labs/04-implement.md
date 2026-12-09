@@ -35,7 +35,7 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 1. `plugin.json` — Agent Plugins 1.0 manifest 한 장
 2. `speckit-preset/` — 방금 plan.md에 stack이 들어간 이유
 3. `skills/team-starter/` — Team Profile과 golden path starter
-4. `skills/team-ui/` — 화면이 모두 같아지는 이유
+4. `skills/team-ui/` — 모든 화면이 같은 Design System 품질을 갖는 이유
 5. `com.github.copilot/hooks/` — 새는 것을 잡는 script
 6. `skills/team-check/` — 판정은 model이 아니라 script
 

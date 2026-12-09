@@ -15,9 +15,8 @@ uv tool install specify-cli --force --from "git+https://github.com/github/spec-k
 echo "==> GitHub Copilot CLI"
 npm install -g @github/copilot
 
-echo "==> hol command"
-mkdir -p "$HOME/.local/bin"
+echo "==> hol command (npm global bin is already on PATH)"
 chmod +x "$LAB_ROOT/scripts/hol.mjs"
-ln -sf "$LAB_ROOT/scripts/hol.mjs" "$HOME/.local/bin/hol"
+ln -sf "$LAB_ROOT/scripts/hol.mjs" "$(npm prefix -g)/bin/hol"
 
 bash "$LAB_ROOT/.devcontainer/update-content.sh"

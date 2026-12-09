@@ -3,7 +3,9 @@
 ## 한 문장
 
 **Spec Kit은 무엇을 만들지를, Team Plugin은 어떻게 만들지를 고정합니다.**
-둘을 합치면 누가 요청해도 같은 stack, 같은 구조, 같은 화면, 같은 품질 기준의 결과가 나옵니다.
+둘을 합치면 누가 요청해도 우리 팀 공통 Spec(Tech Stack, 구조, Design System, 테스트)을
+충족하는 고품질 결과물이 나옵니다. 획일화가 아니라, 팀이 합의한 품질 기준이 모든 결과물의
+바닥(floor)이 되는 것입니다.
 
 ![Spec Kit 단계마다 Team Plugin이 개입하는 지점과 안내·강제·조직 3단 통제](images/harness-layers.svg)
 

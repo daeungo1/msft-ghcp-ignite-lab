@@ -13,15 +13,18 @@
 | 15–20 | [02 · Team Plugin 장착](02-team-plugin.md) | Marketplace에서 plugin 설치, `hol init` | constitution에 팀 원칙 5개 |
 | 20–31 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | plan.md에 팀 stack이 이미 있다 |
 | 31–45 | [04 · Implement](04-implement.md) | `/speckit-implement` | tasks가 체크된다 |
-| 45–53 | [05 · 확인과 비교](05-verify.md) | localhost 화면, `/team-check`, `hol compare` | 12/12, 옆자리와 같은 화면 |
-| 53–60 | [06 · 표준 변경과 마무리](06-standard-change.md) | plugin version up으로 전원 화면이 함께 바뀜 | footer version 변경 |
+| 45–53 | [05 · 확인과 비교](05-verify.md) | localhost 화면, `/team-check`, `hol compare` | Team Check 12/12, 팀 표준 충족 |
+| 53–60 | [06 · 표준 변경과 마무리](06-standard-change.md) | plugin version up으로 새 표준이 모든 프로젝트에 반영 | footer version 변경 |
 
 ## 오늘 느껴야 하는 네 순간
 
-1. **15분** — 내 화면과 옆자리 화면이 다르다. 돌아가긴 하는데 우리 팀 방식은 아니다.
+1. **15분** — 돌아가긴 한다. 다만 stack, 구조, 디자인이 실행마다 제각각이고 우리 팀 방식은 아니다.
 2. **27분** — plan.md에 우리 팀 Tech Stack이 이미 적혀 있다. 내가 고르지 않았다.
-3. **50분** — 전원의 localhost 화면이 같고 Team Check가 12/12다.
-4. **56분** — 표준 한 줄을 바꿔 release하니 전원 화면이 함께 바뀐다.
+3. **50분** — 우리 팀 공통 Spec(Tech Stack, 구조, Design System, 테스트)을 충족하는 고품질 결과물이 나온다. Team Check 12/12.
+4. **56분** — 표준을 release하면 모든 프로젝트의 품질 기준이 함께 올라간다.
+
+> 목표는 결과를 똑같이 만드는 것이 아니라, 팀이 합의한 품질 기준을 모든 결과물의
+> **바닥(floor)** 으로 만드는 것입니다.
 
 ## 공통 규칙
 

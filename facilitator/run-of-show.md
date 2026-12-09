@@ -14,7 +14,7 @@ Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 
 | 15–20 | [02](../labs/02-team-plugin.md) | Plugin 설치, `hol init`, constitution 읽기 | "표준은 package" | constitution 원칙 5개 |
 | 20–31 | [03](../labs/03-spec-plan-tasks.md) | specify → plan → tasks | 산출물마다 볼 곳 한 군데 | plan.md에 팀 stack |
 | 31–45 | [04](../labs/04-implement.md) | `/speckit-implement`, hook 메시지에 손들기 | Plugin 해부 (10분) | tasks 체크 진행 |
-| 45–53 | [05](../labs/05-verify.md) | localhost, `/team-check`, `hol compare` | A 모음과 B 모음 캡처를 나란히 | 12/12, 같은 화면 |
+| 45–53 | [05](../labs/05-verify.md) | localhost, `/team-check`, `hol compare` | A 모음과 B 모음 캡처를 나란히 | 12/12, 팀 표준 충족 |
 | 53–60 | [06](../labs/06-standard-change.md) | plugin update, `--sync` | 1.1.0 release 시연, 마무리 | footer version 변경 |
 
 필수 구간은 53분입니다. 지연되면 **06의 표준 변경**을 facilitator 화면 시연으로 대체합니다.
@@ -23,10 +23,10 @@ Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 
 
 | 시점 | 참가자가 보는 것 | 멘트 |
 |---|---|---|
-| 15분 | 내 화면과 옆자리 화면이 다르다 | "돌아갑니다. 다만 우리 팀 방식인지는 model이 알 수 없습니다." |
+| 15분 | stack, 구조, 디자인이 실행마다 제각각 | "돌아갑니다. 다만 우리 팀 방식인지는 model이 알 수 없습니다." |
 | 27분 | plan.md에 팀 stack이 이미 있다 | "여러분이 고르지 않았습니다. 팀이 골라 두었습니다." |
-| 50분 | 전원 화면이 같고 12/12 | "판정은 model이 아니라 script가 했습니다. CI에서도 같은 script입니다." |
-| 56분 | 표준 1.1.0이 전원 화면에 반영 | "표준은 문서가 아니라 version이 있는 package입니다." |
+| 50분 | 팀 공통 Spec을 충족하는 고품질 결과, 12/12 | "획일화가 아니라 품질의 바닥을 올린 것입니다. 판정은 model이 아니라 script가 했고, CI에서도 같은 script입니다." |
+| 56분 | 표준 1.1.0이 모든 프로젝트에 반영 | "표준은 문서가 아니라 version이 있는 package입니다." |
 
 ## 구간별 talk track
 
@@ -56,7 +56,7 @@ Agent가 일하는 시간이 약 25분입니다. 이 시간을 개념 설명과 
 1. `plugin.json` — manifest 한 장. Agent Plugins 1.0
 2. `speckit-preset/templates/plan-template.md` — "27분에 plan.md에 stack이 들어간 이유"
 3. `skills/team-starter/references/team-profile.json` — 고객 팀이 바꿀 파일
-4. `skills/team-ui/SKILL.md` — 화면이 모두 같아지는 이유
+4. `skills/team-ui/SKILL.md` — 모든 화면이 같은 Design System 품질을 갖는 이유
 5. `com.github.copilot/hooks/policy.mjs` — 미승인 package 차단
 6. `skills/team-check/scripts/rules.mjs` — 12항목 판정
 

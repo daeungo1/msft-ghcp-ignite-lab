@@ -7,7 +7,8 @@ description: Spec Kit 기반 개발에 Contoso 팀 tech stack, golden path, 품�
 
 Spec Kit이 **절차**(specify → plan → tasks → implement)를 고정한다면, 이 plugin은
 **팀 표준**(무엇으로, 어떤 구조로, 어떤 기준으로 만드는가)을 고정합니다. 누가 요청해도
-같은 stack, 같은 구조, 같은 화면, 같은 품질 기준의 결과가 나오게 하는 것이 목적입니다.
+팀 공통 Spec을 충족하는 고품질 결과물이 나오도록, 팀이 합의한 품질 기준을 모든 결과물의
+바닥(floor)으로 만드는 것이 목적입니다.
 
 > Contoso는 예시 팀입니다. 고객 팀에 맞게 바꾸는 방법은 [Make it yours](#make-it-yours)를 보세요.
 

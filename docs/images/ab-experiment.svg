@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc" font-family="Segoe UI, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
   <title id="title">같은 요구사항, 두 번의 실행</title>
-  <desc id="desc">같은 REQUIREMENT.md로 Run A는 Copilot만, Run B는 Spec Kit과 Team Plugin을 사용한다. Run A는 참가자마다 다른 stack과 2~4/12 점수, Run B는 같은 구조와 12/12 점수.</desc>
+  <desc id="desc">같은 REQUIREMENT.md로 Run A는 Copilot만, Run B는 Spec Kit과 Team Plugin을 사용한다. Run A는 실행마다 stack과 구조가 제각각이고 2~4/12, Run B는 Team Stack, Design System, API Contract, Test-First를 모두 충족하는 고품질 결과로 Team Check 12/12.</desc>
   <rect width="960" height="430" fill="#ffffff"/>
 
   <!-- Input -->
@@ -23,49 +23,50 @@
   <rect x="276" y="280" width="300" height="110" rx="12" fill="#e8eafc" stroke="#2f3fb8"/>
   <text x="296" y="310" font-size="16" font-weight="600" fill="#1b1f2a">Run B · Spec Kit + Team Plugin</text>
   <text x="296" y="336" font-size="13" fill="#545b6e">specify → plan → tasks → implement</text>
-  <text x="296" y="358" font-size="13" fill="#545b6e">팀 preset · skill · hook · Team Check</text>
-  <text x="296" y="378" font-size="13" fill="#545b6e">가 같은 표준을 적용</text>
+  <text x="296" y="358" font-size="13" fill="#545b6e">팀 preset · skill · hook · Team Check가</text>
+  <text x="296" y="378" font-size="13" fill="#545b6e">팀 공통 Spec을 품질 기준으로 적용</text>
 
-  <path d="M576 95 L 612 95" stroke="#8a90a2" stroke-width="2"/>
-  <path d="M576 335 L 612 335" stroke="#8a90a2" stroke-width="2"/>
+  <path d="M576 95 L 608 95" stroke="#8a90a2" stroke-width="2"/>
+  <path d="M576 335 L 608 335" stroke="#8a90a2" stroke-width="2"/>
 
-  <!-- Run A outputs -->
+  <!-- Run A outputs: a different stack every run -->
   <g font-size="12" fill="#1b1f2a">
-    <rect x="612" y="40" width="96" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
-    <text x="660" y="60" text-anchor="middle">Next.js</text>
-    <text x="660" y="78" text-anchor="middle" fill="#545b6e">:3000</text>
-    <rect x="716" y="40" width="96" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
-    <text x="764" y="60" text-anchor="middle">Express</text>
-    <text x="764" y="78" text-anchor="middle" fill="#545b6e">:8080</text>
-    <rect x="612" y="98" width="96" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
-    <text x="660" y="118" text-anchor="middle">Flask</text>
-    <text x="660" y="136" text-anchor="middle" fill="#545b6e">:5000</text>
-    <rect x="716" y="98" width="96" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
-    <text x="764" y="118" text-anchor="middle">단일 HTML</text>
-    <text x="764" y="136" text-anchor="middle" fill="#545b6e">file://</text>
+    <rect x="608" y="40" width="100" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
+    <text x="658" y="60" text-anchor="middle">Next.js</text>
+    <text x="658" y="78" text-anchor="middle" fill="#545b6e">:3000</text>
+    <rect x="716" y="40" width="100" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
+    <text x="766" y="60" text-anchor="middle">Express</text>
+    <text x="766" y="78" text-anchor="middle" fill="#545b6e">:8080</text>
+    <rect x="608" y="98" width="100" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
+    <text x="658" y="118" text-anchor="middle">Flask</text>
+    <text x="658" y="136" text-anchor="middle" fill="#545b6e">:5000</text>
+    <rect x="716" y="98" width="100" height="48" rx="8" fill="#ffffff" stroke="#d9dce6"/>
+    <text x="766" y="118" text-anchor="middle">단일 HTML</text>
+    <text x="766" y="136" text-anchor="middle" fill="#545b6e">file://</text>
   </g>
-  <rect x="826" y="62" width="110" height="62" rx="12" fill="#fdecea" stroke="#b42318"/>
-  <text x="881" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#b42318">2~4/12</text>
-  <text x="881" y="112" text-anchor="middle" font-size="12" fill="#b42318">사람마다 다름</text>
+  <rect x="828" y="58" width="114" height="72" rx="12" fill="#fdecea" stroke="#b42318"/>
+  <text x="885" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#b42318">2~4/12</text>
+  <text x="885" y="110" text-anchor="middle" font-size="12" fill="#b42318">실행마다 제각각</text>
 
-  <!-- Run B outputs -->
-  <g font-size="12" fill="#ffffff">
-    <rect x="612" y="280" width="96" height="48" rx="8" fill="#2f3fb8"/>
-    <text x="660" y="300" text-anchor="middle">React+FastAPI</text>
-    <text x="660" y="318" text-anchor="middle">:5173</text>
-    <rect x="716" y="280" width="96" height="48" rx="8" fill="#2f3fb8"/>
-    <text x="764" y="300" text-anchor="middle">React+FastAPI</text>
-    <text x="764" y="318" text-anchor="middle">:5173</text>
-    <rect x="612" y="338" width="96" height="48" rx="8" fill="#2f3fb8"/>
-    <text x="660" y="358" text-anchor="middle">React+FastAPI</text>
-    <text x="660" y="376" text-anchor="middle">:5173</text>
-    <rect x="716" y="338" width="96" height="48" rx="8" fill="#2f3fb8"/>
-    <text x="764" y="358" text-anchor="middle">React+FastAPI</text>
-    <text x="764" y="376" text-anchor="middle">:5173</text>
+  <!-- Run B outputs: every run meets the team spec -->
+  <g fill="#ffffff" text-anchor="middle">
+    <rect x="608" y="280" width="100" height="48" rx="8" fill="#2f3fb8"/>
+    <text x="658" y="300" font-size="12" font-weight="600">Team Stack</text>
+    <text x="658" y="318" font-size="11">React · FastAPI</text>
+    <rect x="716" y="280" width="100" height="48" rx="8" fill="#2f3fb8"/>
+    <text x="766" y="300" font-size="12" font-weight="600">Design System</text>
+    <text x="766" y="318" font-size="11">AppShell · token</text>
+    <rect x="608" y="338" width="100" height="48" rx="8" fill="#2f3fb8"/>
+    <text x="658" y="358" font-size="12" font-weight="600">API Contract</text>
+    <text x="658" y="376" font-size="11">error envelope</text>
+    <rect x="716" y="338" width="100" height="48" rx="8" fill="#2f3fb8"/>
+    <text x="766" y="358" font-size="12" font-weight="600">Test-First</text>
+    <text x="766" y="376" font-size="11">pytest · Vitest</text>
   </g>
-  <rect x="826" y="302" width="110" height="62" rx="12" fill="#e7f6ec" stroke="#127a3e"/>
-  <text x="881" y="330" text-anchor="middle" font-size="20" font-weight="700" fill="#127a3e">12/12</text>
-  <text x="881" y="352" text-anchor="middle" font-size="12" fill="#127a3e">전원 같은 결과</text>
+  <rect x="828" y="290" width="114" height="88" rx="12" fill="#e7f6ec" stroke="#127a3e"/>
+  <text x="885" y="320" text-anchor="middle" font-size="20" font-weight="700" fill="#127a3e">12/12</text>
+  <text x="885" y="342" text-anchor="middle" font-size="12" fill="#127a3e">Team Standard 충족</text>
+  <text x="885" y="360" text-anchor="middle" font-size="12" fill="#127a3e">고품질 결과</text>
 
   <text x="480" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f2a">바뀌는 것은 Team Plugin 하나 · model은 동일</text>
 </svg>

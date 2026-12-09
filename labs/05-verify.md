@@ -19,7 +19,8 @@ npm run dev
 1. 제목과 본문으로 공지를 등록합니다. 목록 맨 위에 나타납니다.
 2. 제목을 비우고 **등록**을 누릅니다. 등록되지 않고 이유가 표시됩니다.
 3. 새로 고침합니다. 공지가 남아 있습니다.
-4. Footer에 `team-web-standards 1.0.0` badge가 있습니다. 옆자리 화면과 비교합니다.
+4. Footer의 `team-web-standards 1.0.0` badge와 함께 팀 Design System(header, card, form,
+   loading/empty/error 상태)이 적용됐는지 봅니다. Run A 캡처와 나란히 놓고 비교합니다.
 
 ### 2. Team Check
 

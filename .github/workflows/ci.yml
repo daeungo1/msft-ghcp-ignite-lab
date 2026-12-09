@@ -91,6 +91,8 @@ jobs:
             pwd
             test "$(basename "$PWD")" = "workspace"
             ls -A
+            echo "PATH=$PATH"
+            command -v hol uv specify copilot
             hol doctor
             specify --version
             copilot --version

@@ -9,16 +9,20 @@ GitHub Copilot으로 팀 공지 보드를 두 번 만듭니다. 한 번은 harne
 **Spec Kit + Team Plugin**으로 만듭니다. 결과를 화면, 구조, 점수로 비교하면서
 "우리 팀도 이렇게 harness를 구성하면 되겠다"를 직접 확인하는 60분 Hands-on Lab입니다.
 
-![같은 REQUIREMENT.md로 Run A는 참가자마다 다른 stack과 2~4/12, Run B는 같은 구조와 12/12](docs/images/ab-experiment.svg)
+![같은 REQUIREMENT.md로 Run A는 실행마다 stack과 구조가 제각각이고 2~4/12, Run B는 팀 공통 Spec을 충족하는 고품질 결과로 Team Check 12/12](docs/images/ab-experiment.svg)
 
 ## 무엇을 경험하나
 
 | 시점 | 참가자가 보는 것 |
 |---|---|
-| 15분 | Harness 없이 만든 앱은 돌아간다. 다만 내 화면과 옆자리 화면이 다르다 |
+| 15분 | Harness 없이 만든 앱도 돌아간다. 다만 stack, 구조, 디자인이 실행마다 제각각이다 |
 | 27분 | Team Plugin을 장착하자 plan.md에 우리 팀 Tech Stack이 이미 적혀 있다. 내가 고르지 않았다 |
-| 50분 | 전원의 localhost 화면이 같고 Team Check가 12/12다 |
-| 56분 | 표준 한 줄을 바꿔 release하니 전원 화면이 함께 바뀐다 |
+| 50분 | 누가 만들어도 우리 팀 공통 Spec(Tech Stack, 구조, Design System, 테스트)을 충족하는 고품질 결과물. Team Check 12/12 |
+| 56분 | 표준을 release하면 모든 프로젝트의 품질 기준이 함께 올라간다 |
+
+> Team Plugin의 목적은 결과를 똑같이 만드는 것이 아닙니다. 팀이 합의한 품질 기준을
+> 모든 결과물의 **바닥(floor)** 으로 만드는 것입니다. 기능과 domain은 프로젝트마다 다르고,
+> stack, 구조, 보안, 테스트, 디자인의 기준은 누가 만들어도 같습니다.
 
 ## 시작하기
 
