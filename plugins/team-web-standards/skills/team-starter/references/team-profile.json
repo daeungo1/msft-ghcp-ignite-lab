@@ -33,6 +33,7 @@
     "python": [
       "fastapi",
       "httpx",
+      "httpx2",
       "pydantic",
       "pytest",
       "sqlalchemy",

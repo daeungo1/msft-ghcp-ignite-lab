@@ -25,8 +25,10 @@ Instructions와 skill은 agent가 **따르기를 기대하는 안내**입니다.
 * **Fail open**: stdin이 없거나, JSON이 잘못됐거나, script 오류가 나면 `{}`를 반환해 일반
   승인 흐름으로 넘깁니다. Hook 장애가 개발을 멈추지 않습니다.
 * **빠른 실행**: Node.js 내장 module만 사용합니다. 2초 안에 입력이 없으면 종료합니다.
-* **Cross-platform**: `bash`와 `powershell` 명령을 모두 제공합니다. PowerShell은
-  `$input`으로 stdin을 전달합니다.
+* **Cross-platform**: `bash`와 `powershell` 명령을 모두 제공합니다. 두 shell 모두 node가
+  hook 입력(stdin)을 그대로 상속합니다. PowerShell에서 `$input | node ...`로 넘기면
+  Windows PowerShell 5.1에서는 입력이 전달되지 않으므로 쓰지 않습니다. 테스트가 bash,
+  Windows PowerShell 5.1, PowerShell 7에서 실제 hook 명령을 실행해 확인합니다.
 * **같은 규칙, 같은 코드**: 판정 함수는 `team-check` skill의 `rules.mjs`를 공유합니다.
   CI에서 실행하는 Team Check와 결과가 어긋나지 않습니다.
 

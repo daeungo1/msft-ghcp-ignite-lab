@@ -6,7 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { after, before, describe, it } from 'node:test';
@@ -122,6 +122,48 @@ describe('preToolUse guard', () => {
     const invalid = spawnSync(node, [guard], { input: 'not json', encoding: 'utf8', env: nodeEnv });
     assert.deepEqual(JSON.parse(invalid.stdout), {});
   });
+});
+
+describe('hooks.json commands in real shells', () => {
+  const hooks = JSON.parse(readFileSync(join(pluginRoot, 'com.github.copilot/hooks/hooks.json'), 'utf8')).hooks;
+  const gitBash = 'C:/Program Files/Git/bin/bash.exe';
+  const shells =
+    process.platform === 'win32'
+      ? [
+          ['Windows PowerShell 5.1', 'powershell.exe', 'powershell'],
+          ['PowerShell 7', 'pwsh.exe', 'powershell'],
+          ['Git Bash', gitBash, 'bash'],
+        ]
+      : [
+          ['bash', 'bash', 'bash'],
+          ['PowerShell 7', 'pwsh', 'powershell'],
+        ];
+  const argsFor = (key, command) => (key === 'bash' ? ['-c', command] : ['-NoProfile', '-NonInteractive', '-Command', command]);
+  const available = (exe, key) =>
+    (exe !== gitBash || existsSync(gitBash)) && spawnSync(exe, argsFor(key, 'exit 0'), { timeout: 30000 }).status === 0;
+
+  for (const [label, exe, key] of shells) {
+    it(`${label} passes the hook input to node intact`, { skip: !available(exe, key) && `${label} not installed` }, () => {
+      const run = (event, payload) =>
+        spawnSync(exe, argsFor(key, hooks[event][0][key]), {
+          input: Buffer.from(JSON.stringify(payload), 'utf8'),
+          env: { ...nodeEnv, PLUGIN_ROOT: pluginRoot },
+          cwd: teamProject,
+          timeout: 60000,
+        });
+      const denied = run('preToolUse', shell('npm install 한글패키지 tailwindcss', teamProject));
+      assert.equal(denied.status, 0, denied.stderr?.toString());
+      const reason = JSON.parse(denied.stdout.toString('utf8')).permissionDecisionReason;
+      assert.match(reason, /한글패키지, tailwindcss/);
+
+      const file = join(teamProject, 'frontend/src/features/notices/Shell.tsx');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, 'export const value: any = 1;\n');
+      const edited = run('postToolUse', { toolName: 'create', toolArgs: { path: file }, toolResult: { resultType: 'success' }, cwd: teamProject });
+      rmSync(file);
+      assert.match(JSON.parse(edited.stdout.toString('utf8')).additionalContext, /any/);
+    });
+  }
 });
 
 describe('postToolUse quick check', () => {

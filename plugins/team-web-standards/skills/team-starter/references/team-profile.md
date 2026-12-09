@@ -24,7 +24,7 @@
 | 구분 | Package |
 |---|---|
 | npm | `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `typescript`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom`, `@testing-library/user-event`, `@types/react`, `@types/react-dom`, `@types/node` |
-| Python | `fastapi`, `uvicorn`, `sqlalchemy`, `pydantic`, `pytest`, `httpx` |
+| Python | `fastapi`, `uvicorn`, `sqlalchemy`, `pydantic`, `pytest`, `httpx`, `httpx2` |
 
 목록에 없는 예: Next.js, Express, Flask, Django, Tailwind CSS, Bootstrap, MUI,
 styled-components, axios, Redux, Zustand, moment, lodash, requests.
