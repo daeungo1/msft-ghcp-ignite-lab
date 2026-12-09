@@ -77,6 +77,24 @@ jobs:
       - name: Team Check (strict, runs pytest and Vitest)
         run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/team-notice --strict
 
+  devcontainer:
+    name: Codespace devcontainer is ready for Lab 00
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the devcontainer, run lifecycle scripts, and check the lab environment
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -e
+            pwd
+            test "$(basename "$PWD")" = "workspace"
+            ls -A
+            hol doctor
+            specify --version
+            copilot --version
+
   lab-flow:
     name: Lab commands with Spec Kit
     runs-on: ubuntu-latest
