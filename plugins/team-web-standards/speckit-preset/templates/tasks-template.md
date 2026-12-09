@@ -23,7 +23,8 @@ description: "Task list template for team-web-standards features"
 
 - **Backend**: `backend/app/[domain]/{models,schemas,repository,service,routes}.py`, tests in `backend/tests/test_[domain].py`
 - **Frontend**: `frontend/src/features/[domain]/`, composed in `frontend/src/app/App.tsx`
-- **Starter files** (`backend/app/main.py`, `db.py`, `errors.py`, `frontend/src/shared/`) already exist after T001
+- **Starter files** (`backend/app/main.py`, `db.py`, `errors.py`, `ingest.py`, `frontend/src/shared/`) already exist after T001
+- **Source data**: files in `data/` (CSV, ...) are read-only; load them at startup with `app.ingest.read_csv`
 
 <!--
   ============================================================================
@@ -49,8 +50,9 @@ description: "Task list template for team-web-standards features"
 
 - [ ] T004 Create `[domain]` model in backend/app/[domain]/models.py and schemas in backend/app/[domain]/schemas.py
 - [ ] T005 Create repository in backend/app/[domain]/repository.py
-- [ ] T006 Register the `[domain]` router in backend/app/main.py
+- [ ] T006 Register the `[domain]` router in backend/app/main.py (if the requirement has `data/` files: row models in schemas.py, `load_source_data` with `read_csv` in service.py, called from `create_app`)
 - [ ] T007 [P] Create frontend types and validation in frontend/src/features/[domain]/model.ts and API calls in frontend/src/features/[domain]/api.ts
+- [ ] T008 (dashboard only) Create the template bar state hook in frontend/src/features/[domain]/use[Feature]Dashboard.ts: newest request wins, previous values stay while updating, retry
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 

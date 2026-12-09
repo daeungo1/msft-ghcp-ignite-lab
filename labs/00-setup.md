@@ -11,13 +11,15 @@
 ### 1. Codespace 열기
 
 1. GitHub에 로그인합니다. Copilot이 활성화된 계정이어야 합니다.
+   이 가이드는 별도 브라우저 탭으로 열어 둡니다: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>
+   (위쪽 타이머로 60분 진행을 보고, 각 Lab의 **확인** 항목을 체크합니다)
 2. 아래 링크로 Codespace를 만듭니다. Fork나 template 복제를 하지 않습니다.
    prebuild는 원본 저장소에서 바로 만들 때만 적용됩니다.
 
    **<https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1>**
 
-3. VS Code가 열리면 Explorer에 `REQUIREMENT.md` 하나만 보입니다. 이 폴더가 `workspace/`이고,
-   Copilot은 이 폴더 안에서만 일합니다.
+3. VS Code가 열리면 Explorer에 `REQUIREMENT.md`와 `data/`만 보입니다. 이 폴더가 `workspace/`이고,
+   Copilot은 이 폴더 안에서만 일합니다. `data/`의 CSV 5개는 dashboard의 원천 데이터입니다.
 
 ### 2. Copilot Chat 준비
 
@@ -36,7 +38,7 @@ hol doctor
 
 ## 확인
 
-* `Node.js`, `npm`, `git`, `uv`, `Spec Kit CLI`, `workspace`가 `OK`
+* `Node.js`, `npm`, `git`, `uv`, `Spec Kit CLI`(1.4.0 이상), `workspace`가 `OK`
 * `team-web-standards plugin은 아직 설치 전`이라는 `WARN`은 정상입니다 (Lab 02에서 설치)
 
 ## 막혔을 때

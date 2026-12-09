@@ -34,6 +34,7 @@
 | `registry.npmjs.org` | npm |
 | `pypi.org`, `files.pythonhosted.org` | Python packages |
 | `*.github.dev`, `*.app.github.dev` | Codespaces, port forwarding |
+| `daeungo1.github.io` | 참가자 Lab guide 사이트 |
 
 ## 로컬 실행 대안
 
@@ -59,3 +60,6 @@ code workspace
 - [ ] Run A 캡처 모음과 Run B 캡처 모음 준비
 - [ ] 행사용 fork marketplace에서 `copilot plugin install` 확인
 - [ ] 화면 공유용 `hol compare` 결과 준비
+- [ ] Lab guide 사이트(https://daeungo1.github.io/msft-ghcp-ignite-lab/) 링크를 채팅에 고정
+- [ ] `hol doctor`의 Spec Kit version이 1.4.0 이상인지 확인 (오래된 specify는 팀 preset을 조용히 건너뜀)
+- [ ] 채팅의 `HOL-RESULT` 줄을 모을 `results.txt`와 `hol tally`용 terminal 준비

@@ -4,13 +4,17 @@ import { STANDARD_LABEL, TEAM_STANDARD } from './standard';
 export interface AppShellProps {
   appName: string;
   description?: string;
+  /** Short context badge in the header, such as "SAMPLE DATA" or "PROD". */
+  environment?: string;
+  /** "wide" for dashboards (1600px), "default" for forms and documents (1120px). */
+  width?: 'default' | 'wide';
   actions?: ReactNode;
   children: ReactNode;
 }
 
-export function AppShell({ appName, description, actions, children }: AppShellProps) {
+export function AppShell({ appName, description, environment, width = 'default', actions, children }: AppShellProps) {
   return (
-    <div className="ct-shell">
+    <div className={width === 'wide' ? 'ct-shell ct-shell--wide' : 'ct-shell'}>
       <a className="ct-skip-link" href="#main-content">
         본문으로 건너뛰기
       </a>
@@ -21,7 +25,15 @@ export function AppShell({ appName, description, actions, children }: AppShellPr
               {TEAM_STANDARD.organization.charAt(0)}
             </span>
             <div>
-              <p className="ct-shell__org">{TEAM_STANDARD.organization}</p>
+              <p className="ct-shell__org">
+                {TEAM_STANDARD.organization}
+                {environment ? (
+                  <>
+                    {' '}
+                    <span className="ct-shell__env">{environment}</span>
+                  </>
+                ) : null}
+              </p>
               <h1 className="ct-shell__title">{appName}</h1>
               {description ? <p className="ct-shell__description">{description}</p> : null}
             </div>

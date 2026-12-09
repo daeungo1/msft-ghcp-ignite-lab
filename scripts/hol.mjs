@@ -13,9 +13,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const LAB_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKSPACE = join(LAB_ROOT, 'workspace');
 const RUNS = join(LAB_ROOT, '.runs');
-const REFERENCE = join(LAB_ROOT, 'reference', 'team-notice');
+const REFERENCE = join(LAB_ROOT, 'reference', 'agent-governance');
+const SPEC_DIR = '001-agent-governance';
+const LAB_DATA = join(LAB_ROOT, 'lab', 'data');
 const LAB_PLUGIN = join(LAB_ROOT, 'plugins', 'team-web-standards');
-const KEEP_IN_WORKSPACE = new Set(['REQUIREMENT.md', '.git', '.vscode']);
+/** Lab inputs that stay in workspace between runs: the requirement and its CSV source data. */
+const LAB_INPUTS = ['REQUIREMENT.md', 'data'];
+const KEEP_IN_WORKSPACE = new Set([...LAB_INPUTS, '.git', '.vscode']);
+const CHECK_COUNT = 12;
+/** The team preset declares speckit_version >=1.4.0; the lab pins v1.4.9. */
+const MIN_SPEC_KIT = '1.4.0';
 const PLUGIN_NAME = 'team-web-standards';
 const isWindows = process.platform === 'win32';
 
@@ -114,6 +121,22 @@ async function loadRules(pluginRoot) {
   return import(pathToFileURL(join(pluginRoot, 'skills', 'team-check', 'scripts', 'rules.mjs')).href);
 }
 
+/** True when the first x.y.z in `text` is at least `minimum`. */
+function atLeast(text, minimum) {
+  const found = /(\d+)\.(\d+)\.(\d+)/.exec(text);
+  if (!found) {
+    return true;
+  }
+  const have = found.slice(1).map(Number);
+  const need = minimum.split('.').map(Number);
+  for (let index = 0; index < 3; index += 1) {
+    if (have[index] !== need[index]) {
+      return have[index] > need[index];
+    }
+  }
+  return true;
+}
+
 function doctor() {
   let failures = 0;
   const node = process.versions.node.split('.').map(Number);
@@ -132,7 +155,11 @@ function doctor() {
   ];
   for (const [command, args, required, label] of checks) {
     const found = version(command, args);
-    if (found) {
+    if (found && command === 'specify' && !atLeast(found, MIN_SPEC_KIT)) {
+      // Older Spec Kit skips the team preset with only a warning, so the constitution stays generic.
+      fail(`${label}: ${found} (${MIN_SPEC_KIT} 이상 필요: uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@v1.4.9)`);
+      failures += 1;
+    } else if (found) {
       ok(`${label}: ${found}`);
     } else if (required) {
       fail(`${label}: 찾을 수 없음`);
@@ -169,6 +196,9 @@ function setup() {
   mkdirSync(WORKSPACE, { recursive: true });
   if (!existsSync(join(WORKSPACE, 'REQUIREMENT.md'))) {
     cpSync(join(LAB_ROOT, 'lab', 'REQUIREMENT.md'), join(WORKSPACE, 'REQUIREMENT.md'));
+  }
+  if (!existsSync(join(WORKSPACE, 'data'))) {
+    cpSync(LAB_DATA, join(WORKSPACE, 'data'), { recursive: true });
   }
   if (!existsSync(join(WORKSPACE, '.git'))) {
     gitInit(WORKSPACE);
@@ -210,10 +240,14 @@ function park(name, force) {
     process.exitCode = 1;
     return;
   }
-  cpSync(join(WORKSPACE, 'REQUIREMENT.md'), join(destination, 'REQUIREMENT.md'));
+  for (const input of LAB_INPUTS) {
+    if (existsSync(join(WORKSPACE, input))) {
+      cpSync(join(WORKSPACE, input), join(destination, input), { recursive: true });
+    }
+  }
   gitInit(WORKSPACE);
   ok(`${entries.length}개 항목을 ${relative(LAB_ROOT, destination)}로 옮겼습니다.`);
-  ok('workspace를 처음 상태(REQUIREMENT.md만 있음)로 되돌렸습니다.');
+  ok('workspace를 처음 상태(REQUIREMENT.md, data/만 있음)로 되돌렸습니다.');
 }
 
 function init() {
@@ -243,7 +277,7 @@ function init() {
   if (text.includes('team-web-standards')) {
     ok('팀 constitution이 배치됐습니다: .specify/memory/constitution.md');
   } else {
-    fail('constitution에 팀 원칙이 없습니다. facilitator에게 알려 주세요.');
+    fail('constitution에 팀 원칙이 없습니다. Spec Kit이 team preset을 건너뛴 것입니다(오래된 specify). hol doctor로 버전을 확인하세요.');
     process.exitCode = 1;
   }
   if (skills.length > 0) {
@@ -288,31 +322,104 @@ async function compare(left, right, runTests) {
     console.log(`${String(index + 1).padStart(2, '0')}  ${mark(result.pass)}  ${mark(resultsB[index].pass)}  ${result.title}`);
   });
   const score = (results) => results.filter((result) => result.pass).length;
-  console.log(`\n점수  A ${score(resultsA)}/12   B ${score(resultsB)}/12`);
+  console.log(`\n점수  A ${score(resultsA)}/${CHECK_COUNT}   B ${score(resultsB)}/${CHECK_COUNT}`);
+  console.log('\n결과를 facilitator에게 보내려면: hol report');
+}
+
+/** One line per run that a participant pastes into the class chat; `hol tally` reads them back. */
+function resultLine(run, results) {
+  const failed = results.flatMap((result, index) => (result.pass ? [] : [String(index + 1).padStart(2, '0')]));
+  const score = results.length - failed.length;
+  return `HOL-RESULT run=${run} score=${score}/${results.length} fail=${failed.length ? failed.join(',') : '-'}`;
+}
+
+async function report(runTests) {
+  const plugin = findPlugin();
+  const { runChecks } = await loadRules(plugin.root);
+  const runs = [
+    ['A', join(RUNS, 'run-a')],
+    ['B', WORKSPACE],
+  ].filter(([, directory]) => existsSync(directory) && readdirSync(directory).some((name) => !KEEP_IN_WORKSPACE.has(name)));
+  if (runs.length === 0) {
+    warn('보고할 결과가 없습니다. Run A는 .runs/run-a, Run B는 workspace에 있어야 합니다.');
+    return;
+  }
+  console.log('아래 줄을 그대로 복사해 실습 채팅에 붙여 넣으세요.\n');
+  for (const [run, directory] of runs) {
+    console.log(resultLine(run, runChecks(directory, { runTests })));
+  }
+}
+
+function median(values) {
+  const sorted = [...values].sort((x, y) => x - y);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+/** Facilitator view: score distribution and the most common failures per run, from pasted result lines. */
+function tally(file) {
+  if (!file || !existsSync(file)) {
+    fail('사용법: hol tally <파일>   (채팅에서 HOL-RESULT 줄을 모아 저장한 텍스트 파일)');
+    process.exitCode = 1;
+    return;
+  }
+  const pattern = /HOL-RESULT run=([AB]) score=(\d+)\/(\d+) fail=([\d,-]+)/g;
+  const byRun = { A: [], B: [] };
+  for (const match of readFileSync(file, 'utf8').matchAll(pattern)) {
+    byRun[match[1]].push({ score: Number(match[2]), total: Number(match[3]), failed: match[4] === '-' ? [] : match[4].split(',') });
+  }
+  for (const run of ['A', 'B']) {
+    const rows = byRun[run];
+    if (rows.length === 0) {
+      continue;
+    }
+    const total = rows[0].total;
+    const scores = rows.map((row) => row.score);
+    const atLeast10 = scores.filter((score) => score >= 10).length;
+    console.log(`\nRun ${run}  n=${rows.length}  중앙값 ${median(scores)}/${total}  최소 ${Math.min(...scores)}  최대 ${Math.max(...scores)}  10점 이상 ${atLeast10}명 (${Math.round((atLeast10 / rows.length) * 100)}%)`);
+    for (let score = total; score >= Math.min(...scores); score -= 1) {
+      const count = scores.filter((value) => value === score).length;
+      console.log(`  ${String(score).padStart(2)} | ${'█'.repeat(count)}${count ? ` ${count}` : ''}`);
+    }
+    const failures = new Map();
+    for (const row of rows) {
+      for (const item of row.failed) {
+        failures.set(item, (failures.get(item) ?? 0) + 1);
+      }
+    }
+    const top = [...failures.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3);
+    if (top.length > 0) {
+      console.log(`  자주 실패한 항목: ${top.map(([item, count]) => `#${item} (${count}명)`).join(', ')}`);
+    }
+  }
+  if (byRun.A.length === 0 && byRun.B.length === 0) {
+    warn('HOL-RESULT 줄을 찾지 못했습니다.');
+  }
 }
 
 function checkpoint(stage) {
   if (stage === 'plan') {
-    const target = join(WORKSPACE, 'specs', '001-team-notice');
+    const target = join(WORKSPACE, 'specs', SPEC_DIR);
     mkdirSync(target, { recursive: true });
     for (const file of ['spec.md', 'plan.md']) {
-      cpSync(join(REFERENCE, 'specs', '001-team-notice', file), join(target, file));
+      cpSync(join(REFERENCE, 'specs', SPEC_DIR, file), join(target, file));
     }
-    ok('specs/001-team-notice/spec.md, plan.md를 복사했습니다. 이어서 /speckit-tasks 를 실행하세요.');
+    ok(`specs/${SPEC_DIR}/spec.md, plan.md를 복사했습니다. 이어서 /speckit-tasks 를 실행하세요.`);
     return;
   }
   if (stage === 'app') {
+    const skip = (path) => /(^|[\\/])(node_modules|\.venv|dist|__pycache__)([\\/]|$)/.test(path) || /^backend[\\/]data([\\/]|$)/.test(path);
     for (const entry of readdirSync(REFERENCE)) {
-      if (['node_modules', '.venv', 'dist'].includes(entry)) {
+      if (skip(entry)) {
         continue;
       }
       cpSync(join(REFERENCE, entry), join(WORKSPACE, entry), {
         recursive: true,
         force: true,
-        filter: (source) => !/[\\/](node_modules|\.venv|dist|__pycache__|data)([\\/]|$)/.test(relative(REFERENCE, source)),
+        filter: (source) => !skip(relative(REFERENCE, source)),
       });
     }
-    ok('완성본(reference/team-notice)을 workspace에 복사했습니다.');
+    ok(`완성본(${relative(LAB_ROOT, REFERENCE)})을 workspace에 복사했습니다.`);
     runVisible('npm', ['run', 'setup'], WORKSPACE);
     console.log('\n다음: npm run dev 로 화면을 확인하고 /team-check 를 실행하세요.');
     return;
@@ -325,11 +432,13 @@ function help() {
   console.log(`hol — GHCP Ignite Lab helper
 
   hol doctor              실습 환경 점검
-  hol setup               workspace 준비 (REQUIREMENT.md, git)
+  hol setup               workspace 준비 (REQUIREMENT.md, data/, git)
   hol park <이름>         workspace 결과를 .runs/<이름>으로 보관하고 처음 상태로 되돌림
   hol init                Spec Kit + team preset 초기화 (specify init --preset)
   hol check [폴더]        Team Check 12항목 (기본: workspace, --fast 로 테스트 실행 생략)
   hol compare [A] [B]     두 결과를 나란히 비교 (기본: .runs/run-a 와 workspace)
+  hol report              실습 채팅에 붙여 넣을 결과 한 줄 (Run A, Run B)
+  hol tally <파일>        (facilitator) 모은 결과 줄로 점수 분포와 자주 실패한 항목
   hol checkpoint plan     완성된 spec.md, plan.md로 합류
   hol checkpoint app      완성된 앱으로 합류 (구현이 늦을 때)
 `);
@@ -357,6 +466,12 @@ switch (command) {
     break;
   case 'compare':
     await compare(positional[0], positional[1], !flags.includes('--fast'));
+    break;
+  case 'report':
+    await report(!flags.includes('--fast'));
+    break;
+  case 'tally':
+    tally(positional[0]);
     break;
   case 'checkpoint':
     checkpoint(positional[0]);

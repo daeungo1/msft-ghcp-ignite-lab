@@ -61,8 +61,8 @@ Spec Kit은 preset을 먼저 설치하고 constitution을 만듭니다. 그래�
 |---|---|
 | I. Team Profile Stack | React + Vite + TypeScript, FastAPI + SQLAlchemy 2 + SQLite, 승인 package만 |
 | II. Golden Path First | 팀 starter로 시작, 팀 소유 파일은 수정 금지 |
-| III. Domain Modules and Contracts | domain 폴더 구조, 하나의 error 형식, API client 경유 |
-| IV. Contoso Design System | AppShell, UI kit, token, 상태 3종 |
+| III. Domain Modules and Contracts | domain 폴더 구조, 하나의 error 형식, API client 경유, CSV는 검증 후 적재 |
+| IV. Contoso Design System | AppShell, UI kit, token, 상태, dashboard 규칙 D1–D8 |
 | V. Test-First Acceptance | 수용 기준마다 테스트 먼저 |
 
 ## 확인
@@ -78,3 +78,4 @@ Spec Kit은 preset을 먼저 설치하고 constitution을 만듭니다. 그래�
 | Plugin 목록에 안 보임 | `chat.plugins.enabled`가 켜져 있는지 확인하고 **Developer: Reload Window** |
 | `/team-check`가 안 보임 | 새 Chat을 엽니다 (`+`) |
 | `hol init`이 plugin을 못 찾음 | lab 저장소의 같은 version을 자동으로 씁니다. 그대로 진행합니다 |
+| `Failed to install preset` 경고 | Spec Kit이 오래됐습니다. `hol doctor`의 안내 명령으로 1.4.9를 설치하고 `hol init`을 다시 실행합니다 |

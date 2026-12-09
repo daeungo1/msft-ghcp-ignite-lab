@@ -18,8 +18,8 @@ Spec Kit이 **절차**(specify → plan → tasks → implement)를 고정한다
 |---|---|---|---|
 | Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile 기본값 | 안내 (template) |
 | Skill | `team-starter` | Team Profile, golden path starter, backend/frontend 패턴 | 안내 |
-| Skill | `team-ui` | Contoso UI kit, design token, UI 상태, 접근성 | 안내 |
-| Skill | `team-design` | Overview-first 화면 골격, pattern catalog 8종, Contoso Blueprint 시각 언어, design review checklist | 안내 |
+| Skill | `team-ui` | Contoso UI kit(layout, form, dashboard widget), design token, 숫자 형식, UI 상태, 접근성 | 안내 |
+| Skill | `team-design` | Dashboard 규칙 D1–D8(Datadog 원칙 기반), overview-first 화면 골격, pattern catalog 9종, Contoso Blueprint 시각 언어, design review checklist | 안내 |
 | Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) | 강제 (script 판정) |
 | Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰. 코드를 수정하지 않음 | 검토 |
 | Hook | `preToolUse` | 위험 명령, 미승인 package, 다른 generator, 팀 소유 파일 편집 차단 | 강제 |
@@ -40,7 +40,7 @@ team-web-standards/
 │   ├── team-ui/SKILL.md
 │   ├── team-design/
 │   │   ├── SKILL.md
-│   │   └── references/{pattern-catalog.md, review-checklist.md}
+│   │   └── references/{dashboard-patterns.md, pattern-catalog.md, review-checklist.md}
 │   └── team-check/
 │       ├── SKILL.md
 │       └── scripts/{check.mjs, rules.mjs}

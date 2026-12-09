@@ -26,6 +26,7 @@ npm run dev       # API :8000 + Web :5173
 ```text
 backend/app/<domain>/     models, schemas, repository, service, routes
 backend/tests/            pytest (수용 기준마다 1개 이상)
+data/                     원천 데이터 파일(있으면). 수정하지 않고 시작할 때 SQLite에 적재
 frontend/src/app/         화면 조립 (AppShell)
 frontend/src/features/    기능별 components, model, api, 테스트
 frontend/src/shared/      Contoso UI kit, API client, design tokens (팀 소유)

@@ -1,0 +1,34 @@
+/* Agent Governance feature styles: layout details only; colors come from design tokens. */
+.gov-breaches {
+  margin: var(--ct-space-2) 0 0;
+  font-family: var(--ct-font-mono);
+  font-size: var(--ct-font-size-xs);
+  color: var(--ct-color-text-muted);
+}
+
+.gov-risk,
+.gov-agent {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+
+.gov-risk__reasons {
+  font-size: var(--ct-font-size-xs);
+  color: var(--ct-color-text-muted);
+}
+
+.gov-agent__name {
+  font-weight: var(--ct-font-weight-bold);
+}
+
+.gov-error {
+  display: grid;
+  gap: var(--ct-space-3);
+  justify-items: start;
+  margin-top: var(--ct-space-4);
+}
+
+.gov-error > .ct-status {
+  justify-self: stretch;
+}

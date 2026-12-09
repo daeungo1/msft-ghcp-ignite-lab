@@ -41,7 +41,7 @@ before(() => {
   teamProject = join(workspace, 'team');
   plainProject = join(workspace, 'plain');
   mkdirSync(join(plainProject, '.git'), { recursive: true });
-  const result = spawnSync(node, [scaffold, teamProject, '--name', 'Team Notice'], { encoding: 'utf8', env: nodeEnv });
+  const result = spawnSync(node, [scaffold, teamProject, '--name', 'Agent Governance'], { encoding: 'utf8', env: nodeEnv });
   assert.equal(result.status, 0, result.stderr);
 });
 
@@ -100,7 +100,7 @@ describe('preToolUse guard', () => {
     assert.ok(isDenied(evaluatePreToolUse(edit('frontend/src/shared/styles/tokens.css', teamProject))));
     assert.ok(isDenied(evaluatePreToolUse(edit(join(teamProject, 'frontend/src/shared/ui/standard.ts'), teamProject))));
     assert.ok(isDenied(evaluatePreToolUse(shell("sed -i 's/2f3fb8/ff0000/' frontend/src/shared/styles/tokens.css", teamProject))));
-    assert.deepEqual(evaluatePreToolUse(edit('frontend/src/features/notices/NoticePage.tsx', teamProject)), {});
+    assert.deepEqual(evaluatePreToolUse(edit('frontend/src/features/governance/GovernancePage.tsx', teamProject)), {});
     assert.deepEqual(evaluatePreToolUse(shell('cat frontend/src/shared/styles/tokens.css', teamProject)), {});
     assert.deepEqual(evaluatePreToolUse(shell(`node ${scaffold} . --sync`, teamProject)), {});
     assert.deepEqual(evaluatePreToolUse(edit('frontend/src/shared/styles/tokens.css', plainProject)), {});
@@ -156,7 +156,7 @@ describe('hooks.json commands in real shells', () => {
       const reason = JSON.parse(denied.stdout.toString('utf8')).permissionDecisionReason;
       assert.match(reason, /한글패키지, tailwindcss/);
 
-      const file = join(teamProject, 'frontend/src/features/notices/Shell.tsx');
+      const file = join(teamProject, 'frontend/src/features/governance/Shell.tsx');
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, 'export const value: any = 1;\n');
       const edited = run('postToolUse', { toolName: 'create', toolArgs: { path: file }, toolResult: { resultType: 'success' }, cwd: teamProject });
@@ -168,7 +168,7 @@ describe('hooks.json commands in real shells', () => {
 
 describe('postToolUse quick check', () => {
   it('reports standard violations in edited frontend files', () => {
-    const file = join(teamProject, 'frontend/src/features/notices/Bad.tsx');
+    const file = join(teamProject, 'frontend/src/features/governance/Bad.tsx');
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, "export const x: any = 1;\nexport const c = { color: '#ff0000' };\nexport function f() { return fetch('/api/x'); }\n");
     const output = evaluatePostToolUse({ toolName: 'create', toolArgs: { path: file }, toolResult: { resultType: 'success' }, cwd: teamProject });

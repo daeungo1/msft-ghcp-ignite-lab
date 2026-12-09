@@ -1,6 +1,6 @@
 # Pattern catalog
 
-화면 구조는 아래 pattern에서 고릅니다. 각 pattern은 **언제 쓰는가, 언제 피하는가,
+화면 구조는 아래 pattern에서 고릅니다. 지표를 비교하고 추세를 보는 화면은 P9와 [dashboard 규칙 D1–D8](dashboard-patterns.md)에서 출발합니다. 각 pattern은 **언제 쓰는가, 언제 피하는가,
 골격, 접근성, 움직임, 실패 시 모습**을 같은 틀로 정리했습니다. plan.md의 결정표에는
 후보 2–3개와 채택 이유, 뺀 이유를 적습니다.
 
@@ -14,6 +14,7 @@
 | P6 | Zoomable Hierarchy | Zoomable sunburst, icicle | 가운데에서 바깥으로, 누르면 그 영역이 펼쳐짐 |
 | P7 | Scrollytelling | Sticky graphic + steps | 읽는 순서에 맞춰 그림이 옮겨 감 |
 | P8 | Metro Map | Harry Beck 노선도 | 단계와 흐름, 갈림길과 환승 |
+| P9 | Operational Dashboard | Datadog dashboard (template variables + widget groups) | 같은 조건으로 지표, 추세, 비교, 이상, 조치를 한 화면에 |
 
 ---
 
@@ -92,7 +93,7 @@
 ## P5 · Bento Overview
 
 **쓰는 때**: 성격이 다른 지표와 영역 4–8개를 한 화면에 요약하는 dashboard.
-**피하는 때**: 지표가 3개 이하 (P1으로 충분), 모든 tile이 같은 성격 (P3 또는 표).
+**피하는 때**: 지표가 3개 이하 (P1으로 충분), 모든 tile이 같은 성격 (P3 또는 표), 추세·기준·조건 전환이 필요한 운영 화면 (P9).
 
 * CSS grid, 가장 중요한 tile 하나를 2×2로. 나머지는 1×1 또는 2×1.
 * Tile을 누르면 상세로 확대(container transform)할 수 있지만, View Transitions API가
@@ -142,6 +143,38 @@
 * 좁은 화면에서는 역 이름을 숨기고 번호만, 번호의 뜻은 아래 목록으로 제공합니다.
 
 ---
+
+## P9 · Operational Dashboard
+
+**쓰는 때**: 운영자가 매일 보는 화면. 지표 5개 이상을 같은 기간·범위로 비교하고, 추세와 기준 초과,
+조치할 항목까지 이어서 봐야 할 때 (사용량·비용·안정성·권한 dashboard).
+**피하는 때**: 입력이 중심인 화면(P2), 지표 3개 이하(P1), 이야기 순서가 중요한 설명 화면(P7).
+
+`	sx
+<AppShell appName="Agent Governance" environment="SAMPLE DATA" width="wide">
+  <DashboardCursorProvider>
+    <TemplateBar meta={periodLabel}>
+      <SegmentedControl label="기간" options={PERIOD_OPTIONS} value={days} onChange={setDays} />
+      <SelectField label="부서" options={departmentOptions} value={department} onChange={onDepartment} />
+    </TemplateBar>
+    <WidgetGroup kicker="01 · OVERVIEW" title="한눈에 보기" summary="...">
+      <QueryValue title="총 비용" span={3} value={cost} previous={previousCost} goodDirection="down" format={formatUsd} trend={dailyCost} />
+    </WidgetGroup>
+    <WidgetGroup kicker="04 · RELIABILITY" title="안정성" summary="...">
+      <Widget title="일별 오류율" subtitle="% of requests · 기준 2%" span={6}>
+        <Timeseries label="일별 오류율" x={dates} series={[errorRate]} thresholds={[{ value: 0.02, label: '기준 2%', severity: 'alert' }]} format={pct} />
+      </Widget>
+    </WidgetGroup>
+  </DashboardCursorProvider>
+</AppShell>
+`
+
+* 규칙은 [dashboard-patterns.md](dashboard-patterns.md) D1–D8을 따릅니다.
+* Backend는 widget마다 따로 부르지 않고 조건 하나에 응답 하나(GET /api/<domain>/dashboard?days=&<scope>=)로 묶어
+  모든 widget이 같은 시점의 데이터를 그리게 합니다. 필터 목록은 별도 endpoint로 한 번 받습니다.
+* 원천이 CSV 같은 파일이면 시작할 때 pp.ingest.read_csv로 검증해 SQLite에 적재하고, 집계는 SQL에서 합니다.
+* 접근성: widget은 제목으로 이름 붙은 region, 시계열은 keyboard로 날짜 이동, 표는 caption과 ria-sort.
+* 실패: 전체 실패는 template bar 아래 StatusMessage + 다시 시도, 값 하나가 없으면 그 자리만 데이터 없음.
 
 ## 공통 실패 처리
 

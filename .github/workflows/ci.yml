@@ -35,6 +35,22 @@ jobs:
       - name: Lab consistency tests
         run: node --test scripts/tests/lab.test.mjs
 
+  site:
+    name: Lab guide site builds without broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the GitHub Pages site
+        working-directory: site
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run build
+      - name: Every lab page is present
+        run: for page in index 00-setup 01-run-a 02-team-plugin 03-spec-plan-tasks 04-implement 05-verify 06-standard-change model-comparison concepts; do test -s "_site/$page.html"; done
+
   starter:
     name: Golden path starter builds and tests
     runs-on: ubuntu-latest
@@ -57,7 +73,7 @@ jobs:
           npm run build
 
   reference:
-    name: Reference Team Notice app scores 12/12
+    name: Reference Agent Governance app scores 12/12
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -68,14 +84,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install, test, build
-        working-directory: reference/team-notice
+        working-directory: reference/agent-governance
         run: |
           npm run setup
           npm run test:api
           npm run test:web
           npm run build
       - name: Team Check (strict, runs pytest and Vitest)
-        run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/team-notice --strict
+        run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/agent-governance --strict
 
   devcontainer:
     name: Codespace devcontainer is ready for Lab 00
@@ -116,10 +132,12 @@ jobs:
           node scripts/hol.mjs doctor
       - name: Run A stand-in, then hol park
         run: |
-          mkdir -p workspace/web && printf '<html><body>notice</body></html>\n' > workspace/web/index.html
+          test -f workspace/data/usage_daily.csv
+          mkdir -p workspace/web && printf '<html><body>dashboard</body></html>\n' > workspace/web/index.html
           node scripts/hol.mjs park run-a
           test -f .runs/run-a/web/index.html
-          test "$(ls -A workspace | sort | tr '\n' ' ')" = ".git REQUIREMENT.md "
+          test -f .runs/run-a/data/usage_daily.csv
+          test "$(ls -A workspace | LC_ALL=C sort | tr '\n' ' ')" = ".git REQUIREMENT.md data "
       - name: hol init installs Spec Kit with the team preset
         run: |
           node scripts/hol.mjs init
@@ -134,3 +152,9 @@ jobs:
           node scripts/hol.mjs checkpoint app
           node scripts/hol.mjs compare | tee "$RUNNER_TEMP/compare.txt"
           grep -q "B 12/12" "$RUNNER_TEMP/compare.txt"
+      - name: hol report and hol tally
+        run: |
+          node scripts/hol.mjs report --fast | tee "$RUNNER_TEMP/report.txt"
+          grep -q "HOL-RESULT run=B score=12/12 fail=-" "$RUNNER_TEMP/report.txt"
+          node scripts/hol.mjs tally "$RUNNER_TEMP/report.txt" | tee "$RUNNER_TEMP/tally.txt"
+          grep -q "Run B  n=1" "$RUNNER_TEMP/tally.txt"

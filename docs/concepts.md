@@ -105,10 +105,17 @@ Run A가 낮은 점수를 받는 이유는 품질이 나빠서가 아니라 **�
 ## Model 선택 — harness가 model 등급을 대신한다
 
 Run A는 가장 비싼 model(**GPT-6.1 Sol**)에 요구사항만 주고, Run B는 경제적 model(**MAI Code 2**
-또는 **Copilot Fusion, effort High**)에 Spec Kit과 Team Plugin을 붙입니다. 리허설에서는 Run B가
-약 1/26 비용으로 Team Check 12/12를 받았고 Run A는 1/12였습니다. 시간은 Run B가 약 2배 걸렸고,
-그 시간에 spec, plan, tasks, 테스트가 함께 만들어졌습니다. 자세한 측정은
+또는 **Copilot Fusion, effort High**)에 Spec Kit과 Team Plugin을 붙입니다.
+
+Model만 바꾼 실측에서는 경제적 model(MAI Code 2)이 같은 기능 4/4를 약 1/10 비용으로 만들었습니다
+(정가 기준 1/5). 여기에 harness를 더하면 기능뿐 아니라 **팀 표준까지** 바닥으로 깔립니다.
+리허설에서는 Run B가 약 1/30 비용으로 Team Check 12/12, Run A는 기능은 다 만들었지만 0/12였습니다.
+시간은 실행마다 다르고, Run B의 시간에는 spec, plan, tasks, 테스트가 함께 만들어집니다. 측정값과 한계는
 [model comparison](model-comparison.md)에 있습니다.
+
+30명이 같은 Lab을 하면 점수는 한 값이 아니라 **분포**로 나옵니다. Model은 확률적이라 Run B도
+모두 12/12는 아닙니다. Harness가 하는 일은 분포를 위로 모으고, 남은 FAIL에 이름과 이유를 붙여
+한 번에 고칠 수 있게 하는 것입니다.
 
 Agent와 skill 파일에는 model 이름을 고정하지 않습니다. Model availability는 plan과 조직 policy에
 따라 달라지기 때문입니다. Harness가 결정을 미리 해 두면 model이 할 일은 "결정"에서 "정해진 틀

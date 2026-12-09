@@ -10,8 +10,21 @@
 
 ### 1. 요구사항 확인
 
-`REQUIREMENT.md`를 엽니다. 팀 공지 보드의 요구사항 한 문단과 수용 기준 5개가 있습니다.
-기술 용어가 없는 것은 일부러입니다. 같은 문서를 Run B에서도 그대로 씁니다.
+`REQUIREMENT.md`를 엽니다. **Agent Governance Dashboard**의 요구사항 한 문단과 수용 기준 7개가 있습니다.
+사내 AI agent의 토큰 사용량, 비용, 부서별 예산, 일별 활성 사용자, model별 사용량, 오류율, throttling,
+권한 위험을 한 화면에서 보는 운영 dashboard입니다.
+
+`data/` 폴더의 CSV 5개가 원천 데이터입니다(가상 회사 Contoso의 60일치). `data/README.md`에 열 설명이 있습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `departments.csv` | 부서 6개, 인원, 월 AI 예산 |
+| `models.csv` | model 4개와 tier(premium, standard, economy) |
+| `agents.csv` | agent 24개, 권한(read, write, admin), 승인 상태, 마지막 검토일 |
+| `usage_daily.csv` | 날짜 × agent × model의 요청, 토큰, 비용, 오류, throttled |
+| `active_users_daily.csv` | 날짜 × 부서의 활성 사용자 |
+
+기술 용어가 없는 것은 일부러입니다. 같은 문서와 데이터를 Run B에서도 그대로 씁니다.
 
 ### 2. Copilot에게 맡기기
 
@@ -32,12 +45,13 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 |---|---|
 | 걸린 시간 | 시작부터 앱 실행까지 |
 | AI credits | Copilot CLI는 `/usage`, VS Code는 사용량 표시 |
-| Stack | Node 내장 http + 단일 HTML, Next.js, Flask, Vite + MUI ... |
+| Stack | Node 내장 http + 단일 HTML, Express + Chart.js, Flask + pandas, Next.js + Recharts ... |
+| 차트 | 직접 그린 SVG, Chart.js, Recharts, 없음 ... |
 | Port | 3000, 5000, 5173, 8080 ... |
 | 테스트 | 있음 / 없음 |
+| Dashboard 감각 | 기간·부서 필터가 모든 숫자에 적용되나, 예산 초과·기준 초과일·위험 권한이 바로 보이나 |
 
-리허설에서는 비싼 model이 8분 38초 만에 깔끔한 단일 열 화면과 테스트 21개를 만들었지만
-Team Check는 1/12였습니다 ([model comparison](../docs/model-comparison.md)).
+리허설 측정값은 [model comparison](../docs/model-comparison.md)에 있습니다.
 
 ### 4. 결과 보관
 
@@ -54,7 +68,7 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 
 * 앱이 브라우저에서 동작한다
 * 옆자리와 stack, 폴더 구조, 화면이 다르다 (facilitator가 모아서 보여 줍니다)
-* `hol park run-a` 후 Explorer에 `REQUIREMENT.md`만 남았다
+* `hol park run-a` 후 Explorer에 `REQUIREMENT.md`와 `data/`만 남았다
 
 ## 대기 중 설명 (facilitator)
 

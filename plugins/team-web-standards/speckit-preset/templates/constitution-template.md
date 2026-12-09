@@ -24,12 +24,16 @@ SQLAlchemy 2, SQLite로 만듭니다. Runtime 하한은 Node.js 22.12, Python 3.
 Backend 기능은 `backend/app/<domain>/`의 models, schemas, repository, service, routes로
 나눕니다. 모든 API 오류는 `{"error": {"code", "message"}}` 형식입니다. Frontend 기능은
 `frontend/src/features/<domain>/`에 두고 API는 `shared/api/client.ts`로만 호출합니다.
+원천 데이터 파일(CSV 등)은 수정하지 않고 시작할 때 `app.ingest.read_csv`로 검증해 SQLite에 적재하며,
+집계는 SQL로 합니다.
 
 ### IV. Contoso Design System
 
 모든 화면은 `AppShell`과 Contoso UI kit으로 조립하고 `var(--ct-*)` token만 사용합니다.
 화면 골격은 `team-design` skill의 overview-first anatomy(overview → workspace → details)를
-따르고, 화면 pattern은 catalog의 후보를 비교한 결정표로 정합니다. 데이터를 다루는 화면은
+따르고, 화면 pattern은 catalog의 후보를 비교한 결정표로 정합니다. 지표 화면은 dashboard 규칙 D1–D8
+(template bar, widget group, 비교 기준이 있는 숫자, 색 + 모양 + 단어로 표시하는 상태, 데이터 없음 ≠ 0)을 따르고,
+차트는 UI kit widget으로 그립니다. 데이터를 다루는 화면은
 loading, empty, error 상태를 표시하고, 모든 입력은 label과 연결하며, light/dark와
 reduced motion을 지원합니다.
 

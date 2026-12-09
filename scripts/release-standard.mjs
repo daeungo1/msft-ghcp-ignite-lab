@@ -5,7 +5,7 @@
 // Releases a new team-web-standards version in this repository (Lab 06 demo).
 // Usage: node scripts/release-standard.mjs <version> [--brand teal|indigo] [--root <repo>]
 // Updates every place the version lives, optionally switches the brand palette,
-// and keeps reference/team-notice in sync so the lab tests stay green.
+// and keeps reference/agent-governance in sync so the lab tests stay green.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -32,7 +32,7 @@ if (!version || (option('--brand') && !palette)) {
 
 const plugin = join(root, 'plugins/team-web-standards');
 const starter = join(plugin, 'skills/team-starter/assets/starter');
-const reference = join(root, 'reference/team-notice');
+const reference = join(root, 'reference/agent-governance');
 const semver = /\d+\.\d+\.\d+/;
 const changed = [];
 

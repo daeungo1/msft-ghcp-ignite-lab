@@ -1,0 +1,5 @@
+model_id,model_name,tier
+mai-code-2,MAI Code 2,economy
+copilot-fusion,Copilot Fusion,standard
+claude-opus-5.5,Claude Opus 5.5,premium
+gpt-6.1-sol,GPT-6.1 Sol,premium

@@ -10,16 +10,17 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { loadProfile, runChecks } from '../../plugins/team-web-standards/skills/team-check/scripts/rules.mjs';
+import { DATA_FILES, DATA_README, generateLabData } from '../generate-lab-data.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const starter = join(root, 'plugins/team-web-standards/skills/team-starter/assets/starter');
-const reference = join(root, 'reference/team-notice');
+const reference = join(root, 'reference/agent-governance');
 const RENAMES = new Map([
   ['gitignore', '.gitignore'],
   ['nvmrc', '.nvmrc'],
   ['python-version', '.python-version'],
 ]);
-// Files the Team Notice feature is expected to change after scaffolding.
+// Files the Agent Governance feature is expected to change after scaffolding.
 const FEATURE_EDITS = new Set(['README.md', 'backend/app/main.py', 'frontend/src/app/App.tsx', 'frontend/src/app/App.test.tsx']);
 
 function files(directory) {
@@ -36,13 +37,23 @@ describe('lab content', () => {
     assert.equal(read(join(root, 'workspace/REQUIREMENT.md')), read(join(root, 'lab/REQUIREMENT.md')));
   });
 
+  it('ships the generated CSV data unchanged to lab/, workspace/, and the reference app', () => {
+    const generated = { ...generateLabData(), 'README.md': DATA_README };
+    for (const name of [...DATA_FILES, 'README.md']) {
+      const expected = generated[name].replace(/\r\n/g, '\n');
+      for (const folder of ['lab/data', 'workspace/data', 'reference/agent-governance/data']) {
+        assert.equal(read(join(root, folder, name)), expected, `${folder}/${name} is stale: run node scripts/generate-lab-data.mjs`);
+      }
+    }
+  });
+
   it('keeps the reference app identical to the starter outside the feature edits', () => {
     for (const file of files(starter)) {
       const target = RENAMES.get(file) ?? file.replace(/^github\//, '.github/');
       if (FEATURE_EDITS.has(target)) {
         continue;
       }
-      const expected = read(join(starter, file)).split('__APP_NAME__').join('Team Notice').split('__PACKAGE_NAME__').join('team-notice');
+      const expected = read(join(starter, file)).split('__APP_NAME__').join('Agent Governance').split('__PACKAGE_NAME__').join('agent-governance');
       assert.equal(read(join(reference, target)), expected, `${relative(root, join(reference, target))} drifted from the starter`);
     }
   });

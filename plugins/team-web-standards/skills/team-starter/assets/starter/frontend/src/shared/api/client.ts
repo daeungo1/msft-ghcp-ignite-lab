@@ -14,6 +14,9 @@ export class ApiError extends Error {
   }
 }
 
+const NETWORK_MESSAGE = '서버에 연결할 수 없습니다. API가 실행 중인지 확인하세요.';
+const GATEWAY_STATUSES = new Set([502, 503, 504]);
+
 interface ErrorEnvelope {
   error: { code: string; message: string };
 }
@@ -39,13 +42,17 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...init?.headers },
     });
   } catch {
-    throw new ApiError('NETWORK_ERROR', '서버에 연결할 수 없습니다. API가 실행 중인지 확인하세요.', 0);
+    throw new ApiError('NETWORK_ERROR', NETWORK_MESSAGE, 0);
   }
 
   const body: unknown = response.status === 204 ? undefined : await response.json().catch(() => undefined);
   if (!response.ok) {
     if (isErrorEnvelope(body)) {
       throw new ApiError(body.error.code, body.error.message, response.status);
+    }
+    if (GATEWAY_STATUSES.has(response.status)) {
+      // The dev proxy answers 502/503/504 itself when the API is not running.
+      throw new ApiError('NETWORK_ERROR', NETWORK_MESSAGE, response.status);
     }
     throw new ApiError('HTTP_ERROR', `요청이 실패했습니다 (${response.status}).`, response.status);
   }

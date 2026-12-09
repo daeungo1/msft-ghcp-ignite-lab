@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface StatGroupProps {
-  /** Accessible name for the group, such as "공지 현황". */
+  /** Accessible name for the group, such as "사용 현황". */
   label: string;
   children: ReactNode;
 }

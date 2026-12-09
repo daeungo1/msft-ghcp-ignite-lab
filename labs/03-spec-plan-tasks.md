@@ -16,7 +16,7 @@
 /speckit-specify REQUIREMENT.md의 요구사항으로 기능 명세를 작성해줘
 ```
 
-**볼 곳 — `spec.md`**: 수용 기준 5개가 Given/When/Then으로 들어갔는가. 기술 용어가 없는가.
+**볼 곳 — `spec.md`**: 수용 기준 7개가 Given/When/Then으로 들어갔는가. 예산 100%, 검토 90일처럼 경계값이 Edge Cases에 있는가. 기술 용어가 없는가.
 Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니다.
 
 ## 2. Plan (4분)
@@ -27,9 +27,22 @@ Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니
 
 **볼 곳 — `plan.md`의 Technical Context와 Team Standard Check**
 
-* React, Vite, TypeScript, FastAPI, SQLAlchemy 2, SQLite가 이미 적혀 있습니다.
+* React, Vite, TypeScript, FastAPI, SQLAlchemy 2, SQLite가 이미 적혀 있습니다. CSV는 시작할 때
+  `app.ingest.read_csv`로 검증해 SQLite에 넣고, 차트는 팀 UI kit widget으로 그립니다(차트 library, pandas 없음).
 * **내가 고르지 않았습니다.** Team Plugin의 preset이 plan template에 팀 값을 채워 두었습니다.
 * Team Standard Check 표에서 원칙 I–V가 모두 PASS인지 봅니다.
+
+**볼 곳 — `plan.md`의 UI Design**: `team-design` skill의 dashboard 규칙(D1–D8)으로 group 표가 채워졌는가.
+
+| Group | 기대하는 모습 |
+|---|---|
+| TemplateBar | 기간 7/14/30일, 부서 선택, 비교 기간 표시 |
+| 01 · OVERVIEW | KPI 5개(총 토큰, 총 비용, 일평균 활성 사용자, 오류율, throttling) + 직전 기간 대비 |
+| 02–04 | 일별 토큰(model별 누적), 활성 사용자, model별 비용, 부서별 예산, 오류율·throttling 기준선 |
+| 05 · ACCESS | 위험한 권한이 이유와 함께 맨 위인 표 |
+
+Datadog 같은 운영 dashboard의 검증된 규칙(전역 조건, group, 비교 기준, 기준선, 색 + 모양 + 단어)이
+skill에 들어 있어서, 경제적 model도 같은 설계 언어로 계획합니다.
 
 > 사람이 승인하는 지점입니다. 팀 표준과 다른 선택이 있으면 여기서 멈추고 Copilot에게 고치게 합니다.
 
@@ -43,12 +56,12 @@ Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니
 
 * T001: 팀 golden path starter 생성 (`scaffold.mjs`)
 * 각 user story: 테스트가 구현보다 먼저
-* 마지막: `/team-check` 12/12
+* 마지막: `/team-check`로 남은 항목 확인 후 수정
 
 ## 확인
 
 * `specs/` 아래에 spec, plan, tasks 세 파일
-* plan.md에 팀 stack, tasks.md의 T001이 golden path
+* plan.md에 팀 stack과 dashboard group 표, tasks.md의 T001이 golden path
 
 ## 대기 중 설명 (facilitator)
 

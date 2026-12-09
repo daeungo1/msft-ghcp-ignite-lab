@@ -19,13 +19,14 @@ metadata:
 | 영역 | 표준 |
 |---|---|
 | Frontend | React 19, Vite 8, TypeScript 6 `strict`, Vitest 5 + Testing Library |
-| Backend | Python 3.12+, FastAPI, SQLAlchemy 2, SQLite, pytest, uv |
+| Backend | Python 3.12+, FastAPI, SQLAlchemy 2, pydantic 2, SQLite, pytest, uv |
+| 원천 데이터 | `data/`의 CSV 등 파일 → 시작할 때 `app.ingest.read_csv`로 검증 → SQLite. 집계는 SQL |
 | Runtime | Node.js 24 LTS (최소 22.12), Python 3.12 |
 | 실행 | 루트에서 `npm run dev` → Web `http://localhost:5173`, API `http://localhost:8000` (`/api` proxy) |
 | Error | `{"error": {"code": "...", "message": "..."}}` 하나의 형식 |
-| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token (light/dark). 부품은 `team-ui`, 화면 골격과 pattern은 `team-design` skill |
+| UI | `AppShell` + Contoso UI kit + `var(--ct-*)` token (light/dark). 차트는 UI kit dashboard widget. 부품은 `team-ui`, 화면 골격과 pattern(dashboard D1–D8)은 `team-design` skill |
 
-승인 패키지 밖의 framework, UI library, CSS framework, HTTP client를 추가하지 않습니다.
+승인 패키지 밖의 framework, UI library, CSS framework, HTTP client, 차트 library, pandas를 추가하지 않습니다.
 필요하면 설치하지 말고 plan의 **Open questions**에 남깁니다. Hook이 미승인 설치를 차단합니다.
 
 ## 2. Golden path로 시작
@@ -46,12 +47,13 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 
 | 경로 | 내용 |
 |---|---|
-| `backend/app/main.py` | `create_app()` factory. domain router를 여기에 `include_router` |
+| `backend/app/main.py` | `create_app(db_url, data_path)` factory. domain router를 여기에 `include_router`, `app.state.data_dir` |
 | `backend/app/db.py` | `Base`, `get_session` dependency (SQLite) |
-| `backend/app/errors.py` | `AppError`, `InvalidInputError`, `NotFoundError`, 팀 error envelope handler |
+| `backend/app/errors.py` | `AppError`, `InvalidInputError`, `NotFoundError`, `DataFileError`, 팀 error envelope handler |
+| `backend/app/ingest.py` | `read_csv(path, RowModel)`: CSV를 pydantic model로 검증. 오류는 파일 이름과 행 번호. `data_dir()` |
 | `backend/tests/conftest.py` | `client` fixture (테스트마다 별도 SQLite) |
 | `frontend/src/shared/api/client.ts` | `apiGet`, `apiPost`, `ApiError` (유일한 `fetch` 호출 위치) |
-| `frontend/src/shared/ui/` | `AppShell`, `PageHeader`, `StatGroup`, `Stat`, `SplitLayout`, `Card`, `Button`, `TextField`, `TextAreaField`, `SelectField`, `Skeleton`, `StatusMessage`, `Tag` |
+| `frontend/src/shared/ui/` | Layout(`AppShell`, `PageHeader`, `SplitLayout`, `Card`), control(`Button`, `TextField`, `TextAreaField`, `SelectField`, `SegmentedControl`), 상태(`Skeleton`, `StatusMessage`, `SeverityBadge`, `Tag`, `Stat`), dashboard(`TemplateBar`, `WidgetGroup`, `Widget`, `QueryValue`, `Timeseries`, `TopList`, `DataTable`), 숫자 helper(`formatCompact`, `formatUsd`, `formatPercent`, `formatDay`, `changeBetween`, `severityOf`) |
 | `frontend/src/shared/styles/` | `tokens.css`(light/dark, motion, type scale), `components.css`(Contoso Blueprint). 팀 소유, 수정 금지 |
 | `scripts/dev.mjs` | API와 Web을 함께 기동 |
 | `.github/copilot-instructions.md`, `.github/instructions/` | 이후 모든 요청에 붙는 팀 규칙 (backend, frontend `applyTo`) |
@@ -70,6 +72,10 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 
 * `HTTPException`을 직접 던지지 않고 `app.errors`의 예외를 사용합니다.
 * `main.py`에서 `app.include_router(<domain>_router)`로 연결합니다.
+* 원천 파일이 있으면 `schemas.py`에 행 model(snake_case, CSV 열 이름 그대로)을 두고, `service.py`의
+  `load_source_data(session, data_dir)`가 `read_csv`로 읽어 `repository.replace_all`로 적재합니다.
+  `main.py`는 시작할 때 이를 호출하고, `DataFileError`는 저장해 두었다가 API 요청에서 envelope로 돌려줍니다.
+* Dashboard API는 조건 하나에 응답 하나(`GET /api/<domain>/dashboard?days=&<scope>=`)로 모든 widget 데이터를 묶습니다.
 * 테스트는 `backend/tests/test_<domain>.py`에 수용 기준마다 하나 이상 작성합니다.
 
 ## 4. Frontend feature 패턴
@@ -83,7 +89,7 @@ starter가 이미 제공하는 것 (다시 만들지 않음):
 | `<Feature>Page.tsx` 등 | 화면. `team-design`의 page anatomy와 `team-ui`의 UI kit만 사용 |
 | `<feature>.test.tsx` | 수용 기준마다 사용자 관점 테스트. `vi.stubGlobal('fetch', ...)`로 API를 대체 |
 
-화면은 `frontend/src/app/App.tsx`에서 `<AppShell appName="..." description="...">`로 감쌉니다.
+화면은 `frontend/src/app/App.tsx`에서 `<AppShell appName="..." description="...">`로 감쌉니다. Dashboard는 `width="wide"`.
 
 ## 5. Spec Kit 단계별 적용
 

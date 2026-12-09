@@ -22,9 +22,9 @@
 
 **Language/Version**: TypeScript 6 (strict) on Node.js 24 LTS (minimum 22.12); Python 3.12+
 
-**Primary Dependencies**: React 19, Vite 8 (frontend); FastAPI, SQLAlchemy 2 (backend)
+**Primary Dependencies**: React 19, Vite 8 (frontend); FastAPI, SQLAlchemy 2, pydantic 2 (backend)
 
-**Storage**: SQLite (`backend/data/app.db`) through SQLAlchemy 2
+**Storage**: SQLite (`backend/data/app.db`) through SQLAlchemy 2. Source files (`data/*.csv`) are read-only and loaded at startup with `app.ingest.read_csv`
 
 **Testing**: pytest + FastAPI TestClient (backend); Vitest 5 + Testing Library (frontend)
 
@@ -34,7 +34,7 @@
 
 **Performance Goals**: [FEATURE: only if the spec states one, otherwise "N/A for this feature"]
 
-**Constraints**: Approved packages only; error envelope `{"error": {"code", "message"}}`; Contoso UI kit and `var(--ct-*)` tokens only
+**Constraints**: Approved packages only (no chart library, no pandas); error envelope `{"error": {"code", "message"}}`; Contoso UI kit and `var(--ct-*)` tokens only
 
 **Scale/Scope**: [FEATURE: number of screens, entities, and endpoints]
 
@@ -49,7 +49,7 @@
 | I | Team Profile Stack | React + Vite + TypeScript, FastAPI + SQLAlchemy 2 + SQLite, approved packages only | [PASS/FAIL] |
 | II | Golden Path First | Start from `team-starter` scaffold; team-owned files untouched | [PASS/FAIL] |
 | III | Domain Modules and Contracts | `backend/app/[domain]/`, `frontend/src/features/[domain]/`, error envelope, `shared/api/client.ts` | [PASS/FAIL] |
-| IV | Contoso Design System | `AppShell`, UI kit, tokens, team-design anatomy and pattern decision, loading/empty/error states | [PASS/FAIL] |
+| IV | Contoso Design System | `AppShell`, UI kit (dashboard widgets for charts), tokens, team-design anatomy or dashboard groups (D1–D8), pattern decision, loading/empty/error states | [PASS/FAIL] |
 | V | Test-First Acceptance | One pytest and one Vitest test per acceptance criterion, written first | [PASS/FAIL] |
 
 ## Project Structure
@@ -73,9 +73,11 @@ specs/[###-feature]/
 -->
 
 ```text
+data/                        # source files from the requirement (CSV, ...): read-only, loaded at startup
 backend/
 ├── app/
-│   ├── main.py              # starter: create_app(); add include_router([domain])
+│   ├── main.py              # starter: create_app(); load source data, include_router([domain])
+│   ├── ingest.py            # starter: read_csv(path, RowModel) with file/line errors
 │   ├── db.py                # starter
 │   ├── errors.py            # starter: team error envelope
 │   └── [domain]/
@@ -108,7 +110,18 @@ frontend/
 
 **First question**: [FEATURE: what must the user know first on this screen, in one sentence]
 
-**Page anatomy**: [e.g., PageHeader + StatGroup → SplitLayout(aside: form, main: list)]
+**Page anatomy**: [Workspace: PageHeader + StatGroup → SplitLayout(aside: form, main: list)
+  | Dashboard: AppShell width="wide" → TemplateBar → WidgetGroup × N (overview → trend → compare → anomaly → action)]
+
+**Dashboard groups** (dashboard only, team-design D1–D4):
+
+| Group | Widgets (span) | 답하는 질문 |
+|---|---|---|
+| TemplateBar | [period SegmentedControl, scope SelectField, meta: period · comparison period] | 어떤 조건으로 보고 있나 |
+| 01 · OVERVIEW | [QueryValue × 4–6 (span 2–3) with previous period and thresholds] | 평소와 다른가 |
+| [02 · ...] | [Timeseries (span ≥ 4) / TopList / DataTable] | [question] |
+
+**Color, thresholds, numbers** (team-design D5–D6): [entity → categorical color 1–8; warn/alert thresholds; K/M/B, `$`, `%`, `MM/DD`]
 
 **Pattern decision**:
 
@@ -121,9 +134,11 @@ frontend/
 
 | 상태 | 형태 | 문구 |
 |---|---|---|
-| Loading | Skeleton | - |
+| Loading | Skeleton (dashboard: each widget keeps its place) | - |
+| Updating | previous values stay, template bar meta shows 업데이트 중 | - |
+| No data | dashboard: broken line / `데이터 없음`, never 0 | - |
 | Empty | StatusMessage empty | [what is missing + one next action] |
-| Error | StatusMessage error | [what failed + how to recover] |
+| Error | StatusMessage error + 다시 시도 | [what failed + how to recover] |
 | Success | new item with ct-reveal | - |
 
 ## Open Questions

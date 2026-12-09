@@ -36,6 +36,13 @@ class NotFoundError(AppError):
     code = "NOT_FOUND"
 
 
+class DataFileError(AppError):
+    """A source data file is missing or has an invalid row (see app.ingest)."""
+
+    status_code = 500
+    code = "DATA_ERROR"
+
+
 def error_body(code: str, message: str) -> dict[str, dict[str, str]]:
     """Build the team error envelope."""
     return {"error": {"code": code, "message": message}}

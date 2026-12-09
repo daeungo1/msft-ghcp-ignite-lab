@@ -10,11 +10,14 @@
 | Marketplace 추가가 실패 | 조직 policy, 네트워크 | `copilot plugin install daeungo1/msft-ghcp-ignite-lab:plugins/team-web-standards` |
 | `hol init`이 lab 저장소 copy를 씀 | VS Code 설치 위치를 찾지 못함 | 동작은 같습니다. 진행합니다 |
 | `specify init` 실패 | Spec Kit 미설치 | `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.9` |
+| `hol init` 출력에 `Failed to install preset ... Continuing without the optional preset` | Spec Kit이 1.4.0보다 오래됨. preset이 조용히 빠지고 constitution이 팀 표준본이 아님 | `uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@v1.4.9` 후 `hol init` 재실행. `hol doctor`가 version을 검사합니다 |
 | (로컬 Windows) `/speckit-*` script가 `exit 9009`로 실패 | Spec Kit PowerShell script가 부르는 `python3`가 Microsoft Store 실행 별칭(stub)으로 연결됨 | **설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭**에서 `python.exe`, `python3.exe` 별칭을 끄고 새 terminal. Codespaces에서는 발생하지 않음 |
 | plan.md에 팀 stack이 없음 | preset 없이 init됨 | `hol init` 재실행 후 `/speckit-plan` 재실행 |
-| Hook 메시지가 전혀 안 보임 | 차단할 일이 없었을 수 있음 | Lab 05의 Tailwind 요청으로 확인. 그래도 없으면 plugin enabled 여부 확인 |
+| Hook 메시지가 전혀 안 보임 | 차단할 일이 없었을 수 있음 | Lab 05의 Chart.js 요청으로 확인. 그래도 없으면 plugin enabled 여부 확인 |
 | `npm run dev`에서 5173 사용 중 | Run A 서버가 남음 | Run A를 실행한 terminal에서 `Ctrl+C`, 또는 그 terminal을 닫음 |
-| 화면에 "서버에 연결할 수 없습니다" | API 기동 실패 | `npm run dev` 출력의 `[api]` 줄 확인, `npm run setup` 재실행 |
+| 화면에 "서버에 연결할 수 없습니다" | API가 Vite보다 늦게 뜸(proxy 502), 또는 API 기동 실패 | 화면의 **다시 시도**. 계속되면 `npm run dev` 출력의 `[api]` 줄 확인, `npm run setup` 재실행 |
+| 화면에 "데이터 파일이 없습니다" 또는 CSV 오류 | workspace에 `data/`가 없거나 CSV를 고침 | `data/`를 고치지 않습니다. `hol setup`으로 원본을 다시 받습니다 |
+| `hol tally`가 0명으로 나옴 | 붙여 넣은 내용에 `HOL-RESULT` 줄이 없음, 또는 줄이 중간에 잘림 | 줄 앞의 이름이나 시간은 있어도 됩니다. `HOL-RESULT run=A score=n/12` 형태가 줄에 있는지 확인 |
 | Team Check 11번 FAIL (의존성 미설치) | `node_modules` 없음 | `npm run setup` |
 | Team Check 09번 FAIL | `tokens.css` 수정 또는 plugin update | `node <team-starter>/scripts/scaffold.mjs . --sync` |
 | Team Check 12번 FAIL (미완료 task) | implement 중단 | `/speckit-implement` 재실행, 또는 남은 task를 Copilot에게 요청 |
@@ -24,7 +27,7 @@
 
 Plugin 카드나 목록에 hook이 보이지 않을 수 있습니다. 표시 여부로 판단하지 않고 동작으로 확인합니다.
 
-1. 팀 프로젝트(workspace, `hol init` 이후)에서 Chat에 `Tailwind CSS를 설치해줘`
-2. `[team-web-standards] tailwindcss은(는) ... 승인 패키지가 아닙니다` 메시지가 나오면 정상
+1. 팀 프로젝트(workspace, `hol init` 이후)에서 Chat에 `Chart.js를 설치해서 일별 토큰 차트를 다시 그려줘`
+2. `[team-web-standards] chart.js은(는) ... 승인 패키지가 아닙니다` 메시지와 UI kit `Timeseries` 안내가 나오면 정상
 3. 나오지 않으면 plugin enabled 상태, workspace trust, 조직의 hook 정책을 확인합니다.
    메시지가 없다는 이유로 통과라고 보고하지 않습니다.

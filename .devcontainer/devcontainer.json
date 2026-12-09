@@ -18,8 +18,8 @@
   },
   "forwardPorts": [5173, 8000],
   "portsAttributes": {
-    "5173": { "label": "Team Notice (web)", "onAutoForward": "notify" },
-    "8000": { "label": "Team Notice (API)", "onAutoForward": "silent" }
+    "5173": { "label": "Agent Governance (web)", "onAutoForward": "notify" },
+    "8000": { "label": "Agent Governance (API)", "onAutoForward": "silent" }
   },
   "customizations": {
     "vscode": {

@@ -10,6 +10,9 @@ applyTo: 'frontend/src/**/*.ts, frontend/src/**/*.tsx, frontend/src/**/*.css'
 * 화면은 `src/app/App.tsx`에서 `AppShell`로 감싸고 `src/shared/ui`의 UI kit만 사용합니다.
 * 입력은 `TextField`, `TextAreaField`, `SelectField`, 동작은 `Button`을 사용합니다.
 * 데이터를 불러오는 화면은 `StatusMessage`로 loading, empty, error 상태를 표시합니다.
+* 지표 화면(dashboard)은 `AppShell width="wide"` → `TemplateBar` → `WidgetGroup` × N → `Widget`/`QueryValue`로
+  구성합니다. 차트는 `Timeseries`, `TopList`, `DataTable`만 씁니다(차트 library 금지).
+* 숫자는 `formatCompact`, `formatUsd`, `formatPercent`, `formatDay`로 표시하고, 값이 없으면 0이 아니라 `null`을 넘깁니다.
 * 색, 간격, radius, font는 `var(--ct-*)` token만 씁니다. hex, `rgb()` 값을 직접 쓰지 않습니다.
 
 ## 데이터
