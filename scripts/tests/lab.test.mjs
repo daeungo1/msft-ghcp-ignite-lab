@@ -5,7 +5,7 @@
 // Run: node --test scripts/tests/
 
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -33,8 +33,11 @@ function files(directory) {
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
 describe('lab content', () => {
-  it('uses the same requirement paragraph for Run A and Run B', () => {
-    assert.equal(read(join(root, 'workspace/REQUIREMENT.md')), read(join(root, 'lab/REQUIREMENT.md')));
+  it('gives Run A and Run B the same short request, and no requirement file', () => {
+    const request = 'data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.';
+    assert.ok(read(join(root, 'labs/01-run-a.md')).includes(request), 'Lab 01 prompt');
+    assert.ok(read(join(root, 'labs/03-spec-plan-tasks.md')).includes(`/speckit-specify ${request}`), 'Lab 03 prompt');
+    assert.ok(!existsSync(join(root, 'workspace/REQUIREMENT.md')) && !existsSync(join(root, 'lab/REQUIREMENT.md')));
   });
 
   it('ships the generated CSV data unchanged to lab/, workspace/, and the reference app', () => {

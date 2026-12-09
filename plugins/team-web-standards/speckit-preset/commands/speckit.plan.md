@@ -54,8 +54,10 @@ One row per insight kind. The headline uses `headline(...)`. Ranking uses `rank(
 ## Frontend: `frontend/src/features/<domain>/`
 
 api.ts (types + fetch through `shared/api/client.ts`), use<Name>.ts (loading/ready/error + retry, shown with `StatusMessage`),
-<Name>.tsx (screen), <domain>.test.tsx. Screen order (team-design T1): `Briefing` → `WidgetGroup` of
-`QueryValue` KPIs → evidence `Widget` with `DataTable` / chart, each with an `id` the insights link to.
+<Name>.tsx (screen), <domain>.test.tsx. Screen order (team-design T1, T9): `Briefing` → `01 · OVERVIEW` `WidgetGroup`
+of `QueryValue` KPIs → `02 · BLUEPRINT` `Widget id="widget-blueprint"` with `Blueprint` (tree from `groupBlueprint`:
+all → group → item, value = cost, severity = state, note = reasons + change) → `03 · <ITEMS>` `Widget` with `DataTable`.
+Every widget has an `id` the insights link to.
 App.tsx: `AppShell width="wide"` around the screen.
 
 ## Tests (one per AC, written first)

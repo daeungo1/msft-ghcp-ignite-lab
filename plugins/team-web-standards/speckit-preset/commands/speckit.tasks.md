@@ -30,9 +30,9 @@ At most 12 tasks, one task per file or command, in this order and format
 - [ ] T005 Add service.py (states, `app.insights` builders, `rank`, `headline`) and routes.py; include the router and load the data in backend/app/main.py
 
 ## Phase 3: Frontend (tests first)
-- [ ] T006 Write failing Vitest for AC… in frontend/src/features/<domain>/<domain>.test.tsx (headline, insight, KPI, table, loading/empty/error)
+- [ ] T006 Write failing Vitest for AC… in frontend/src/features/<domain>/<domain>.test.tsx (headline, insight, KPI, blueprint, table, loading/empty/error)
 - [ ] T007 Add api.ts and use<Name>.ts in frontend/src/features/<domain>/
-- [ ] T008 Add <Name>.tsx (Briefing → KPIs → evidence widget; loading, empty, error with `StatusMessage`) and compose it in frontend/src/app/App.tsx
+- [ ] T008 Add <Name>.tsx (Briefing → KPIs → Blueprint → table; loading, empty, error with `StatusMessage`) and compose it in frontend/src/app/App.tsx
 
 ## Phase 4: Gates
 - [ ] T009 Run `npm run build`; fix until it passes

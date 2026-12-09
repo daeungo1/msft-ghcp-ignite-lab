@@ -109,7 +109,7 @@ Run A는 가장 비싼 model(**GPT-6.1 Sol**)에 요구사항만 주고, Run B�
 
 Model만 바꾼 실측에서는 경제적 model(MAI Code 2)이 같은 기능 4/4를 약 1/10 비용으로 만들었습니다
 (정가 기준 1/5). 여기에 harness를 더하면 기능뿐 아니라 **팀 표준까지** 바닥으로 깔립니다.
-리허설에서는 Run B가 약 1/20 비용으로 Team Check 12/12, Run A는 기능은 다 만들었지만 0/12였습니다.
+리허설에서는 같은 한 줄 요청에서 Run B가 약 1/19 비용으로 팀 기준 점검 12/12와 Team Check 12/12, Run A는 위험 agent는 찾았지만 팀 기준 5/12, Team Check 1/12였습니다.
 시간은 실행마다 다르고, Run B의 시간에는 spec, plan, tasks, 테스트가 함께 만들어집니다. 측정값과 한계는
 [model comparison](model-comparison.md)에 있습니다.
 

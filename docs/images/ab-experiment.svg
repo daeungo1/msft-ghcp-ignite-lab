@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
   <title id="title">같은 요구사항, 두 번의 실행</title>
-  <desc id="desc">같은 REQUIREMENT.md와 agents.csv 하나로 Run A는 비싼 model에 요구사항만, Run B는 경제적 model에 Spec Kit과 Team Plugin을 준다. Run A는 실행마다 stack과 차트 방식이 제각각이라 Team Check 점수가 낮은 쪽에 넓게 흩어지고, Run B는 Team Stack, Dashboard 규칙, API Contract, Test-First를 바닥으로 깔아 점수가 위쪽에 모인다.</desc>
+  <desc id="desc">같은 한 줄 요청과 agents.csv 하나로 Run A는 비싼 model에 요구사항만, Run B는 경제적 model에 Spec Kit과 Team Plugin을 준다. Run A는 실행마다 stack과 차트 방식이 제각각이라 Team Check 점수가 낮은 쪽에 넓게 흩어지고, Run B는 Team Stack, Dashboard 규칙, API Contract, Test-First를 바닥으로 깔아 점수가 위쪽에 모인다.</desc>
   <rect width="960" height="460" fill="#ffffff"/>
 
   <!-- Input -->
   <rect x="24" y="170" width="180" height="120" rx="12" fill="#f4f5fa" stroke="#d9dce6"/>
-  <text x="114" y="202" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f2a">REQUIREMENT.md</text>
+  <text x="114" y="202" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f2a">한 줄 요청</text>
   <text x="114" y="224" text-anchor="middle" font-size="13" fill="#545b6e">+ data/agents.csv</text>
   <text x="114" y="248" text-anchor="middle" font-size="13" fill="#545b6e">Agent Control Tower</text>
-  <text x="114" y="266" text-anchor="middle" font-size="13" fill="#545b6e">Briefing · 수용 기준 5개</text>
+  <text x="114" y="266" text-anchor="middle" font-size="13" fill="#545b6e">팀 기준은 요청에 없음</text>
 
   <path d="M204 210 C 240 210, 240 100, 276 100" fill="none" stroke="#8a90a2" stroke-width="2"/>
   <path d="M204 250 C 240 250, 240 360, 276 360" fill="none" stroke="#8a90a2" stroke-width="2"/>

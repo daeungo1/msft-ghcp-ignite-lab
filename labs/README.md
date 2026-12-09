@@ -5,15 +5,15 @@
 > 숫자만 늘어놓은 dashboard가 아니라, 맨 위 briefing이 "무슨 일이, 왜, 지금 무엇을"을 글로 먼저 말합니다.
 
 이 가이드는 브라우저 탭에서 보고, 명령은 Codespace에서 실행합니다. Copilot이 일하는
-`workspace/`에는 요구사항(`REQUIREMENT.md`)과 원천 데이터(`data/agents.csv`)만 있습니다.
+`workspace/`에는 원천 데이터(`data/agents.csv`)만 있습니다. 요구사항 문서는 없고, Run A와 Run B 모두 같은 **한 줄 요청**을 복사해 씁니다.
 가이드와 plugin source는 없습니다. Run A가 팀 표준을 미리 볼 수 없게 하기 위해서입니다.
 
 | 시간 | Lab | 하는 일 | 확인 |
 |---|---|---|---|
 | 0–5 | [00 · 준비](00-setup.md) | Codespace 열기, Copilot Chat Agent mode, `hol doctor` | doctor 모두 OK |
-| 5–15 | [01 · Run A](01-run-a.md) | Harness 없이 prompt 한 번으로 control tower 만들기 (리허설 약 7분) | 화면이 뜬다. 옆자리와 다르다 |
+| 5–15 | [01 · Run A](01-run-a.md) | Harness 없이 한 줄 요청으로 control tower 만들기 (리허설 약 4분) | 화면이 뜬다. 옆자리와 다르다 |
 | 15–20 | [02 · Team Plugin 장착](02-team-plugin.md) | Marketplace에서 plugin 설치, `hol init` (팀 preset + starter, 2~3분) | constitution에 팀 원칙 5개 |
-| 20–23 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | `/speckit-specify REQUIREMENT.md` → `/speckit-plan` → `/speckit-tasks` (리허설 1분 남짓) | plan.md에 팀 stack과 builder 표 |
+| 20–23 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | `/speckit-specify <한 줄 요청>` → `/speckit-plan` → `/speckit-tasks` (리허설 1분 남짓) | plan.md에 팀 stack과 builder 표 |
 | 23–33 | [04 · Implement](04-implement.md) | `/speckit-implement` (Run B 전체 리허설 약 10분) | tasks 체크, Team Check 12/12 |
 | 33–48 | [05 · 확인과 비교](05-verify.md) | localhost 화면, `/team-check`, `hol compare`, `hol report` | Run B 점수가 좁게 모인다 |
 | 48–60 | [06 · 표준 변경과 마무리](06-standard-change.md) | plugin version up으로 새 표준이 모든 프로젝트에 반영 | footer version 변경 |
@@ -55,11 +55,11 @@ Run B  n=30  중앙값 11/12  최소 8  최대 12  10점 이상 27명 (90%)
 | Run A | **GPT-6.1 Sol** (가장 비싼 축) | 없음 |
 | Run B | **MAI Code 2** 또는 **Copilot Fusion (effort High)** (경제적) | Spec Kit + Team Plugin |
 
-![실측 비교: Claude Opus 5.5와 MAI Code 2가 같은 기능 4/4를 만들었고 총 비용은 $0.34 대 $0.033](../docs/images/model-race-card.svg)
+![리허설 실측: Run A 5/12 · 1/12 · $0.35 · 3분 35초, Run B 12/12 · 12/12 · $0.02 · 9분 22초](../docs/images/harness-ab-card.svg)
 
 Model만 바꿔도 같은 기능을 1/10 비용으로 만들 수 있습니다(위 실측). 오늘은 여기에 harness를 더해
-**팀 표준까지** 지키는 결과가 나오는지 확인합니다. 리허설에서는 Run A(비싼 model)가 약 $0.40, 7분으로 기능 12/12, Team Check 0/12,
-Run B(경제적 model + harness)가 약 $0.02, 9분 33초로 기능 11/12, Team Check 12/12였습니다. 실측 사례와 리허설 측정값은 [model comparison](../docs/model-comparison.md)에 있습니다.
+**팀 표준까지** 지키는 결과가 나오는지 확인합니다. 리허설에서는 Run A(비싼 model)가 약 $0.35, 3분 35초로 팀 기준 점검 5/12, Team Check 1/12,
+Run B(경제적 model + harness)가 약 $0.02, 9분 22초로 팀 기준 점검 12/12, Team Check 12/12였습니다. 실측 사례와 리허설 측정값은 [model comparison](../docs/model-comparison.md)에 있습니다.
 각 Run의 시작·종료 시각과 AI credits를 적어 두면 Lab 05에서 함께 비교합니다.
 
 ## 공통 규칙

@@ -84,7 +84,7 @@ Spec Kit은 preset을 먼저 설치한 뒤 constitution을 만듭니다. 그래�
 | Spec Kit 단계 | Plugin 개입 |
 |---|---|
 | constitution | preset이 팀 constitution(원칙 5개)을 배치 |
-| specify | 팀 버전 `/speckit-specify`: spec.md 한 장(수용 기준 AC1..), 기술 선택은 plan에서만 |
+| specify | 팀 버전 `/speckit-specify`: 한 줄 요청을 `team-design`의 control tower 표준(CT1–CT6, 팀 임계값)으로 펼쳐 spec.md 한 장(AC1..), 기술 선택은 plan에서만 |
 | plan | 팀 버전 `/speckit-plan`: Technical Context, Team Standard Check, Backend, briefing builder 표(수용 기준 · 조건 · builder · widget), Frontend, 테스트 |
 | tasks | 팀 버전 `/speckit-tasks`: 11개, T001 golden path 확인 → backend → frontend → build → README → Team Check |
 | implement | 팀 버전 `/speckit-implement`, `team-starter`, `team-ui`, `team-design` skill, hook 2종, starter instructions |

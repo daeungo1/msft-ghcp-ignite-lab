@@ -18,7 +18,7 @@ const SPEC_DIR = '001-agent-control-tower';
 const LAB_DATA = join(LAB_ROOT, 'lab', 'data');
 const LAB_PLUGIN = join(LAB_ROOT, 'plugins', 'team-web-standards');
 /** Lab inputs that stay in workspace between runs: the requirement and its CSV source data. */
-const LAB_INPUTS = ['REQUIREMENT.md', 'data'];
+const LAB_INPUTS = ['data'];
 const KEEP_IN_WORKSPACE = new Set([...LAB_INPUTS, '.git', '.vscode']);
 const CHECK_COUNT = 12;
 /** The team preset declares speckit_version >=1.4.0; the lab pins v1.4.9. */
@@ -62,6 +62,10 @@ function workspaceEntries() {
 }
 
 function gitCommit(directory, message) {
+  // Never commit into a parent repository (for example a git repo in the home folder).
+  if (!existsSync(join(directory, '.git'))) {
+    run('git', ['init', '-q', '-b', 'main'], { cwd: directory });
+  }
   run('git', ['add', '-A'], { cwd: directory });
   const identity = run('git', ['config', 'user.email'], { cwd: directory }).ok
     ? []
@@ -70,7 +74,6 @@ function gitCommit(directory, message) {
 }
 
 function gitInit(directory) {
-  run('git', ['init', '-q', '-b', 'main'], { cwd: directory });
   gitCommit(directory, 'chore: start lab workspace');
 }
 
@@ -250,9 +253,6 @@ function doctor() {
 
 function setup() {
   mkdirSync(WORKSPACE, { recursive: true });
-  if (!existsSync(join(WORKSPACE, 'REQUIREMENT.md'))) {
-    cpSync(join(LAB_ROOT, 'lab', 'REQUIREMENT.md'), join(WORKSPACE, 'REQUIREMENT.md'));
-  }
   if (!existsSync(join(WORKSPACE, 'data'))) {
     cpSync(LAB_DATA, join(WORKSPACE, 'data'), { recursive: true });
   }
@@ -303,7 +303,7 @@ function park(name, force) {
   }
   gitInit(WORKSPACE);
   ok(`${entries.length}개 항목을 ${relative(LAB_ROOT, destination)}로 옮겼습니다.`);
-  ok('workspace를 처음 상태(REQUIREMENT.md, data/만 있음)로 되돌렸습니다.');
+  ok('workspace를 처음 상태(data/만 있음)로 되돌렸습니다.');
 }
 
 function init() {
@@ -518,7 +518,7 @@ function help() {
   console.log(`hol — GHCP Ignite Lab helper
 
   hol doctor              실습 환경 점검
-  hol setup               workspace 준비 (REQUIREMENT.md, data/, git)
+  hol setup               workspace 준비 (data/, git)
   hol park <이름>         workspace 결과를 .runs/<이름>으로 보관하고 처음 상태로 되돌림
   hol init                Spec Kit + team preset 초기화 (specify init --preset)
   hol check [폴더]        Team Check 12항목 (기본: workspace, --fast 로 테스트 실행 생략)

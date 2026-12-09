@@ -137,7 +137,7 @@ jobs:
           node scripts/hol.mjs park run-a
           test -f .runs/run-a/web/index.html
           test -f .runs/run-a/data/agents.csv
-          test "$(ls -A workspace | LC_ALL=C sort | tr '\n' ' ')" = ".git REQUIREMENT.md data "
+          test "$(ls -A workspace | LC_ALL=C sort | tr '\n' ' ')" = ".git data "
       - name: hol init installs Spec Kit with the team preset and the golden path
         run: |
           node scripts/hol.mjs init

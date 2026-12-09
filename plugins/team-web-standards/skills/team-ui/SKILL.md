@@ -124,6 +124,7 @@ import { ActionList, Briefing, EventStream, Timeseries, Widget, WidgetGroup } fr
 | `InsightCard` | `insight`(`{id, severity, title, detail, cause?, action?, evidence?}`), `evidenceLabel` | 제목(숫자) · 설명 · `원인` · `조치` · `근거 보기 →`. `article` |
 | `InsightBadge`, `INSIGHT_LABELS` | `severity` `alert`/`warn`/`good`/`info` | ▲ 위험 · ◆ 주의 · ✓ 개선 · ● 참고 |
 | `ActionList` | `label`, `items`(`{id, severity: 'alert'\|'warn', title, target, reason, action, evidence?}`), `emptyText`, `maxHeight` | 받은 순서(위험한 것부터) 그대로. 없으면 `정상` + `지금 조치할 일이 없습니다.` |
+| `Blueprint`, `groupBlueprint` | `root`(`{id, label, value?, severity?, note?, children?}`), `titleBlock`(`{project, sheet?, period?}`), `levels`(`['부서', 'agent']`), `formatValue`, `label`. `groupBlueprint({id, label}, leaves with group)` | team-design T9. Widget(`id="widget-blueprint"`, span 12) 안에. 가운데 = 전체, 안쪽 고리 = 그룹, 바깥 고리 = 항목 상태(색 + 모양 + 빗금). 누르면 펼침, 시트가 같은 내용을 글로. reduced motion이면 바로 바뀜 |
 | `EventStream` | `label`, `events`(`{id, date, typeLabel, title, target?, tone?}`), `emptyText`, `maxHeight` | 최신순. 날짜는 `<time>`, 종류는 tone 색 + 단어 |
 
 * `insights`는 server 응답(`app.insights.InsightRead`)을 그대로 넘깁니다. 순서를 바꾸지 않습니다.

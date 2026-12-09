@@ -5,11 +5,14 @@ import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   ActionList,
+  Blueprint,
   Briefing,
   DataTable,
   EventStream,
   QueryValue,
   SegmentedControl,
+  Skeleton,
+  groupBlueprint,
   Timeseries,
   TopList,
   Widget,
@@ -310,5 +313,41 @@ describe('control tower kit', () => {
       </Widget>,
     );
     expect(screen.getByRole('region', { name: '부서별 예산' })).toHaveAttribute('id', 'widget-budget');
+  });
+});
+
+describe('Blueprint (team-design T9)', () => {
+  const drawing = groupBlueprint({ id: 'all', label: '전체 비용' }, [
+    { id: 'a1', label: '견적 봇', value: 300, severity: 'alert', note: '예산 142.0%', group: '영업' },
+    { id: 'a2', label: '요약 봇', value: 100, severity: 'ok', group: '영업' },
+    { id: 'a3', label: '응대 봇', value: 200, severity: 'warn', group: '고객 지원' },
+  ]);
+
+  it('groups leaves, sizes groups by their children, and takes the worst state', () => {
+    expect(drawing.children?.map((group) => group.label)).toEqual(['영업', '고객 지원']);
+    render(<Blueprint root={drawing} levels={['부서', 'agent']} titleBlock={{ project: 'Test' }} formatValue={(v) => `$${v}`} />);
+    const sheet = screen.getByRole('complementary', { name: '전체 비용 상세' });
+    expect(within(sheet).getByText('$600')).toBeInTheDocument();
+    const rows = within(sheet).getAllByRole('button');
+    expect(rows[0]).toHaveTextContent('위험');
+    expect(rows[0]).toHaveTextContent('영업');
+  });
+
+  it('zooms into a group from the drawing or the sheet and back, with words for every state', async () => {
+    const user = userEvent.setup();
+    render(<Blueprint root={drawing} levels={['부서', 'agent']} titleBlock={{ project: 'Test' }} formatValue={(v) => `$${v}`} />);
+    await user.click(screen.getByRole('button', { name: /^영업 \$400/ }));
+    const sheet = screen.getByRole('complementary', { name: '영업 상세' });
+    expect(within(sheet).getByText('견적 봇')).toBeInTheDocument();
+    expect(within(sheet).getByText(/예산 142.0%/)).toBeInTheDocument();
+    await user.click(within(sheet).getByRole('button', { name: /상위 도면/ }));
+    expect(screen.getByRole('complementary', { name: '전체 비용 상세' })).toBeInTheDocument();
+  });
+});
+
+describe('Skeleton', () => {
+  it('shows what is loading as visible text', () => {
+    render(<Skeleton label="briefing 불러오는 중" />);
+    expect(screen.getByRole('status', { name: 'briefing 불러오는 중' })).toHaveTextContent('briefing 불러오는 중…');
   });
 });

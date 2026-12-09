@@ -15,7 +15,7 @@ pytest + Vitest, golden path = team-starter scaffold, 승인 패키지만 (chart
 | I Team Profile Stack | 추가 패키지 없음 | PASS |
 | II Golden Path First | team starter 위에 domain `agents`만 추가, 팀 소유 파일 수정 없음 | PASS |
 | III Domain Modules and Contracts | `backend/app/agents/`, `frontend/src/features/agents/`, error envelope, `shared/api/client.ts` | PASS |
-| IV Contoso Design System | `AppShell` → `Briefing` → `QueryValue` 4개 → `DataTable`, 문장은 `app.insights` builder | PASS |
+| IV Contoso Design System | `AppShell` → `Briefing` → `QueryValue` 4개 → `Blueprint` 도면(T9) → `DataTable`, 문장은 `app.insights` builder | PASS |
 | V Test-First Acceptance | AC마다 pytest와 Vitest를 먼저 작성 | PASS |
 
 ## Backend: `backend/app/agents/`
@@ -44,7 +44,9 @@ kpis: { totalCostUsd, prevCostUsd, totalRequests, errorRate, errorLimit, agentsO
 
 api.ts (types + `fetchOverview` through `shared/api/client.ts`), useOverview.ts (loading/ready/error + retry),
 ControlTower.tsx (screen), agents.test.tsx. 화면 순서: `Briefing` → `WidgetGroup` "핵심 지표"(`QueryValue` × 4)
-→ `WidgetGroup` "Agent별 상태"(`Widget id="widget-agents"` + `DataTable`, `SeverityBadge`). App.tsx: `AppShell width="wide"`.
+→ `WidgetGroup` "02 · BLUEPRINT 비용 도면"(`Widget id="widget-blueprint"` + `Blueprint`, tree는 `groupBlueprint`:
+전체 → 부서 → agent, value = costUsd, severity = status, note = 이유 · 변경)
+→ `WidgetGroup` "03 · AGENTS"(`Widget id="widget-agents"` + `DataTable`, `SeverityBadge`). App.tsx: `AppShell width="wide"`.
 
 ## Tests (one per AC, written first)
 
@@ -53,5 +55,6 @@ ControlTower.tsx (screen), agents.test.tsx. 화면 순서: `Briefing` → `Widge
 | AC1 | headline 문장 정확히 | headline 표시 |
 | AC2 | insight 4개 순서, 제목·설명·원인 문장 | insight 카드의 등급, 원인, 조치, 근거 링크 |
 | AC3 | KPI 값 | 카드 4개의 값과 증감 |
-| AC4 | 행 순서, 상태, 이유 | 표 순서, 상태 단어, 열 정렬 |
-| AC5 | 빈 CSV, 깨진 CSV의 envelope | loading, empty, 연결 실패와 다시 시도 |
+| AC4 | 부서 · agent 값 (같은 응답) | 도면, 부서를 누르면 시트에 agent와 이유 |
+| AC5 | 행 순서, 상태, 이유 | 표 순서, 상태 단어, 열 정렬 |
+| AC6 | 빈 CSV, 깨진 CSV의 envelope | loading, empty, 연결 실패와 다시 시도 |

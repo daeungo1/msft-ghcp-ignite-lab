@@ -8,7 +8,15 @@ description: "Team specify: write a short, testable spec.md for one feature (tea
 $ARGUMENTS
 ```
 
-The input is the feature description. If it names a file (for example `REQUIREMENT.md`), read that file.
+The input is the feature description, usually one or two sentences. If it names a file, read that file.
+
+Short requests are normal: the team standard fills in the rest.
+
+1. Read `data/README.md` (or the data files the description names) for the source columns and period.
+2. If the screen is an operations screen ("한눈에", "문제 있는", "해야 할 일", "control tower", 운영 책임자),
+   read the `team-design` skill's `references/control-tower-standard.md` and turn CT1–CT6 into the acceptance
+   criteria, in that order, keeping every threshold and rule there. Use the data's own words for the subject
+   (agent, 부서) and period.
 
 ## Do
 
@@ -23,10 +31,10 @@ The input is the feature description. If it names a file (for example `REQUIREME
    - `# Feature Specification: <title>` and one line `**Input**: <source file or "chat">`
    - `## 개요`: two or three sentences: who uses the screen and the first question it answers.
    - `## 사용자 시나리오`: 2–3 numbered scenarios, one line each.
-   - `## 수용 기준`: `AC1`, `AC2`, … one per requirement item, in the requirement's order. Each is observable and
-     testable and keeps every number from the requirement (thresholds, counts, periods).
+   - `## 수용 기준`: `AC1`, `AC2`, … one per requirement item (CT1–CT6 for a control tower), in that order. Each is
+     observable and testable and keeps every number (thresholds, counts, periods).
    - `## 데이터`: source files and the columns the feature uses.
-   - `## 범위 밖`: copy from the requirement.
+   - `## 범위 밖`: from the request, else the standard's default list.
    - `## 가정`: the defaults you chose for anything unspecified. Do not ask the user questions.
 3. Report the feature directory and the number of acceptance criteria, then stop.
 

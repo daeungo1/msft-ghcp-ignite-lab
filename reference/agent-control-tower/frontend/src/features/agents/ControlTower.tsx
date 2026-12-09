@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import {
+  Blueprint,
   Briefing,
   Button,
   DataTable,
@@ -12,9 +14,10 @@ import {
   formatInteger,
   formatPercent,
   formatUsd,
+  groupBlueprint,
 } from '../../shared/ui';
 import type { DataTableColumn, WidgetState } from '../../shared/ui';
-import type { AgentRow } from './api';
+import type { AgentRow, Overview } from './api';
 import { useOverview } from './useOverview';
 
 const COLUMNS: ReadonlyArray<DataTableColumn<AgentRow>> = [
@@ -29,9 +32,26 @@ const COLUMNS: ReadonlyArray<DataTableColumn<AgentRow>> = [
   { key: 'change', header: '최근 변경', render: (row) => row.change ?? '—' },
 ];
 
+/** Blueprint tree: all cost → departments → agents, each agent with its state and reason. */
+function costDrawing(data: Overview) {
+  return groupBlueprint(
+    { id: 'all', label: '전체 비용' },
+    data.agents.map((agent) => ({
+      id: agent.id,
+      label: agent.name,
+      value: agent.costUsd,
+      severity: agent.status,
+      note: [...agent.reasons, agent.change].filter(Boolean).join(' · ') || `예산 ${formatPercent(agent.budgetRatio)}`,
+      group: agent.department,
+    })),
+  );
+}
+
 /** Agent Control Tower: briefing (what happened, why, what to do), the four KPIs, then the agent table as evidence. */
 export function ControlTower() {
   const { state, retry } = useOverview();
+  const ready = state.status === 'ready' ? state.data : undefined;
+  const drawing = useMemo(() => (ready ? costDrawing(ready) : undefined), [ready]);
 
   if (state.status === 'error') {
     return (
@@ -85,7 +105,20 @@ export function ControlTower() {
           state={widgetState}
         />
       </WidgetGroup>
-      <WidgetGroup kicker="02 · AGENTS" title="Agent별 상태" summary="어느 agent가 왜 위험한가?">
+      <WidgetGroup kicker="02 · BLUEPRINT" title="비용 도면" summary="비용은 어느 부서의 어느 agent에 몰려 있고, 그중 위험한 곳은 어디인가?">
+        <Widget id="widget-blueprint" title="부서 → agent 비용 도면" subtitle="USD · 면적 = 이번 30일 비용 · 바깥 고리 = 상태" span={12} state={widgetState}>
+          {data && drawing ? (
+            <Blueprint
+              root={drawing}
+              levels={['부서', 'agent']}
+              formatValue={(value) => formatUsd(value)}
+              titleBlock={{ project: 'Agent Control Tower', sheet: 'CT-01', period: `${data.periodStart} – ${formatDay(data.periodEnd)}` }}
+              label="부서별, agent별 비용 도면"
+            />
+          ) : null}
+        </Widget>
+      </WidgetGroup>
+      <WidgetGroup kicker="03 · AGENTS" title="Agent별 상태" summary="어느 agent가 왜 위험한가?">
         <Widget id="widget-agents" title="Agent 목록" subtitle="위험한 agent부터 · 최근 30일" span={12} state={widgetState}>
           {data ? (
             <DataTable

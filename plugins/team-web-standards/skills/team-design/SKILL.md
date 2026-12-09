@@ -84,6 +84,7 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 └─ Briefing           00 · BRIEFING: headline 한 문장 · 수준별 개수 · InsightCard 3~5개 (control tower)
 └─ WidgetGroup 01     ACT NOW: ActionList (span 8, 위험한 것부터) + EventStream (span 4, 최신순) (control tower)
 └─ WidgetGroup 02     OVERVIEW: QueryValue 4–6개 (span 2–3), 직전 기간 대비 ▲/▼, 기준치 상태
+└─ WidgetGroup        BLUEPRINT: Blueprint 도면 (T9, 전체 → 그룹 → 항목, 옆 시트에 글)
 └─ WidgetGroup 03     추세: Timeseries (span ≥ 4, 보통 6–8) + 변경 이벤트 깃발 + 보조 widget
 └─ WidgetGroup 04     비교: TopList (큰 순서, 예산·목표 marker)
 └─ WidgetGroup 05     이상: Timeseries + 기준선 + 초과 점 + 장애·quota 깃발 + 초과 날짜 문장
@@ -103,6 +104,8 @@ Control tower가 아닌 dashboard는 Briefing과 ACT NOW를 빼고 OVERVIEW부�
 | T6 변경 이벤트 | 목록 + 차트별 깃발, 원인 문장에 날짜와 함께 | [T6](references/control-tower-patterns.md#t6--변경-이벤트) |
 | T7 Server 계산 | 규칙으로 계산(`app.insights`), 문장까지 테스트, LLM 없음 | [T7](references/control-tower-patterns.md#t7--server가-계산한다) |
 | T8 문장과 숫자 | 형용사 대신 숫자, `change_words`, `usd`, `josa` | [T8](references/control-tower-patterns.md#t8--문장과-숫자) |
+| T9 Blueprint 도면 | Overview first → zoom → details on demand. 가운데 전체, 고리 그룹·항목, 누르면 펼침, 시트에 글 | [T9](references/blueprint-pattern.md) |
+| CT1–CT6 표준 수용 기준 | 짧은 요청도 이 기준으로 spec을 펼침 (임계값 포함) | [control-tower-standard](references/control-tower-standard.md) |
 
 | Dashboard 규칙 | 한 줄 | 자세히 |
 |---|---|---|

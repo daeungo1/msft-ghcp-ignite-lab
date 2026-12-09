@@ -2,7 +2,7 @@
 
 > 같은 요구사항을 두 번 실행합니다. 비싼 model 혼자 vs 경제적 model + Team Plugin.
 
-Agent가 일하는 시간은 Run A 약 7분, Run B 약 10분입니다. 이 시간을 개념 설명과 plugin 해부에 씁니다.
+Agent가 일하는 시간은 Run A 약 4분, Run B 약 10분입니다. 이 시간을 개념 설명과 plugin 해부에 씁니다.
 별도 강의 시간을 두지 않습니다. 아래 시간은 설계 목표이며 [리허설 기록](rehearsal-log.md)으로 보정합니다.
 
 ## 한눈에 보기
@@ -26,7 +26,7 @@ Agent가 일하는 시간은 Run A 약 7분, Run B 약 10분입니다. 이 시�
 | 15분 | stack, 구조, 디자인이 실행마다 제각각 | "돌아갑니다. 다만 우리 팀 방식인지는 model이 알 수 없습니다." |
 | 22분 | plan.md에 팀 stack과 insight builder 표가 이미 있다 | "여러분이 고르지 않았습니다. 팀이 골라 두었습니다. 무엇을 판단해 어떤 문장으로 말할지도 팀 builder가 정합니다." |
 | 40분 | 30명의 Run B 분포가 위쪽에 모임 (Run A는 넓게 흩어짐) | "모두 12/12는 아닙니다. model은 확률적입니다. 대신 바닥이 올라갔고, 남은 FAIL은 이름과 이유가 있어 한 번에 고칩니다. 판정은 model이 아니라 script가 했고, CI에서도 같은 script입니다." |
-| 45분 | 실측 카드: 같은 기능 4/4를 1/10 비용으로. 여기에 harness를 더하면 팀 표준까지 | "좋은 harness가 model 등급을 대신합니다. Run A도 판단은 다 맞혔습니다(기능 12/12). 다만 우리 팀 방식으로 다시 작업해야 합니다(0/12). Run B는 약 1/20 비용으로 12/12였습니다." |
+| 45분 | 실측 카드: 같은 기능 4/4를 1/10 비용으로. 여기에 harness를 더하면 팀 표준까지 | "좋은 harness가 model 등급을 대신합니다. Run A도 위험한 agent는 찾았습니다. 하지만 팀 기준은 요청에 없었으니 5/12, 팀 stack은 1/12입니다. Run B는 같은 한 줄에서 약 1/19 비용으로 12/12였습니다." |
 | 56분 | 표준 1.1.0이 모든 프로젝트에 반영 | "표준은 문서가 아니라 version이 있는 package입니다." |
 
 ## 구간별 talk track
@@ -69,8 +69,8 @@ Agent가 일하는 시간은 Run A 약 7분, Run B 약 10분입니다. 이 시�
   중앙값, 10/12 이상 비율, 많이 남은 FAIL 상위 3개를 읽어 줍니다.
 * [model comparison](../docs/model-comparison.md)의 실측 카드(같은 기능 4/4, 1/10 비용)와 harness A/B 표를 띄웁니다.
 * Run A는 GPT-6.1 Sol(비싼 model), Run B는 MAI Code 2 또는 Copilot Fusion High(경제적 model)였다는 점을 다시 짚습니다.
-* 시간은 정직하게 말합니다. 실행마다 다릅니다(리허설: Run A 7분, Run B 9분 33초). Run B의 시간에는 spec, plan, tasks, 테스트, Team Check가 함께 들어 있습니다.
-* Harness도 실행 결과로 고칩니다. 리허설 첫 Run B는 15분이었고, preset command 두 개를 고치자 9분 33초, 첫 검사 12/12가 됐습니다.
+* 시간은 정직하게 말합니다. 실행마다 다릅니다(리허설: Run A 3분 35초, Run B 9분 22초). Run B의 시간에는 spec, plan, tasks, 테스트, Team Check가 함께 들어 있습니다.
+* Harness도 실행 결과로 고칩니다. 리허설 첫 Run B는 15분이었고, preset command를 고치고 control tower 표준과 `Blueprint`를 넣자 9분 22초, 팀 기준 12/12가 됐습니다.
 * Run A 캡처 모음과 Run B 캡처 모음을 한 화면에 띄웁니다.
 * `hol compare` 결과를 한 명 화면 공유로 보여 줍니다.
 * 시간이 있으면 "Chart.js를 설치해서 agent별 비용 차트를 그려줘" 요청으로 hook 차단을 보여 줍니다.

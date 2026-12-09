@@ -41,56 +41,75 @@
 
 ## 2. Harness를 더하면 — Agent Control Tower 리허설
 
-Lab과 똑같이 진행했습니다. `lab/REQUIREMENT.md`(수용 기준 5개)와 `data/agents.csv`(agent 20개)로
-Run A는 비싼 model에 요구사항만, Run B는 경제적 model에 Spec Kit + Team Plugin을 줬습니다.
-기능은 같은 점검표 12개로 독립 평가자가 API 출력과 화면 code를 보고 채점했습니다.
+Lab과 똑같이 진행했습니다. 요구사항 문서 없이 **같은 한 줄 요청**과 `data/agents.csv`(agent 20개)만 줬습니다.
+Run A는 비싼 model에 그 요청만, Run B는 경제적 model에 같은 요청을 `/speckit-specify`로 주고 Spec Kit + Team Plugin으로 진행했습니다.
+
+```text
+data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서
+이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
+```
+
+![리허설 실측 카드](images/harness-ab-card.svg)
 
 | 기준 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + Spec Kit + Team Plugin |
 |---|---|---|
-| **비용** (추정) | 약 $0.40 | **약 $0.02** (≤ $0.10) — **약 1/20** |
-| **기능** (점검 12개) | 12/12 | 11/12 |
-| **팀 표준 적합도** (Team Check) | 0/12 | **12/12** |
-| **Stack** | Node + Express + 직접 쓴 JavaScript (React 없음) | 팀 stack: FastAPI + SQLAlchemy 2 + SQLite, React 19 + Vite + UI kit |
-| **Briefing 문장** | model이 직접 작성 | 팀 insight builder(`limit_insight`, `rate_insight`, `saving_insight`, `headline`)가 작성 |
-| **화면** | 깔끔한 자체 디자인, dark mode 없음 | Contoso Blueprint, 위험 → 주의 → 개선 카드, `근거 보기`, dark mode |
-| **테스트** | 19개 (자체 구조) | pytest 14 + Vitest 23, 수용 기준마다 |
-| **산출물** | README | spec, plan, tasks 11개, README |
-| **소요 시간** | 7분 3초 | 9분 33초 |
+| **팀 기준 점검** (12개, control tower 표준 CT1–CT6) | 5/12 | **12/12** |
+| **Team Check** (팀 stack · 구조 · token · 테스트) | 1/12 | **12/12** |
+| **비용** (추정) | 약 $0.35 | **약 $0.02** (≤ $0.09) — **약 1/19** |
+| **소요 시간** | 3분 35초 | 9분 22초 (spec, plan, tasks 11개, 구현, 테스트, Team Check) |
+| **수용 기준** | 없음. model이 기준을 짐작 | spec.md AC1~AC6. 팀 표준 CT1–CT6이 임계값까지 채움 |
+| **Stack** | Node 내장 `http` + 직접 쓴 JavaScript | 팀 stack: FastAPI + SQLAlchemy 2 + SQLite, React 19 + Vite + UI kit |
+| **테스트** | `node:test` 16개 | pytest 16 + Vitest 29, 수용 기준마다 |
 
-* **판단은 둘 다 맞혔습니다.** 세 앱 모두 총 비용 $6,941(직전 대비 12.8% 증가), 조치할 일 3건, 그리고
-  같은 insight 4개를 같은 순서로 냈습니다: 고객 응대 봇 오류율 3.4%(11/24 gateway 장애) →
-  견적서 초안 작성기 예산 142%(11/09 batch 배포) → 인프라 변경 agent 93.1% → 코드 마이그레이션 agent 42.8% 감소(11/12 model 전환).
-* **팀 표준은 갈렸습니다.** Run A는 FastAPI도 React도 아니고, 팀 구조·token·UI kit·error 형식이 없어 0/12입니다.
-* **문장이 같아집니다.** Run B를 두 번 실행했더니 headline이 글자까지 같았습니다.
-  `최근 30일 비용 $6,941, 직전 30일보다 12.8% 증가. 지금 조치할 일 3건, 가장 급한 일: 고객 응대 봇 오류율 3.4%.`
-  문장을 model이 아니라 팀 builder가 만들기 때문입니다. Run A의 문장은 맞지만 실행마다 달라집니다.
-* **Run B의 1점은 loading 상태입니다.** UI kit의 skeleton이 화면에 글자 없이 회색 막대만 보이고,
-  `불러오는 중` 문구는 screen reader에만 갑니다. 평가자가 경계 사례로 FAIL을 줬습니다. 빈 데이터와 오류 상태는
-  문구와 `다시 시도`가 보입니다.
-* **비용은 약 1/20**입니다. Run B는 tokens를 2배 썼지만 단가가 1/40입니다.
-* **시간은 Run A가 2분 반 빠릅니다.** Run B의 9분 33초에는 spec, plan, tasks, 테스트, Team Check가 들어 있습니다.
-  `hol init`(2~3분)은 따로입니다. Run A 결과를 팀 표준으로 옮기는 시간은 측정에 넣지 않았습니다.
+팀 기준 점검은 별도 평가자가 두 앱의 API 출력과 화면 code를 같은 표로 채점했습니다.
+
+| # | 점검 | A | B |
+|---|---|---|---|
+| 1 | 맨 위 한 문장 briefing (총 비용, 변화율, 조치할 일 3건, 가장 급한 일) | FAIL: 없음 | PASS |
+| 2–4 | 위험 견적서 초안 작성기 142%, 주의 인프라 변경 agent 93.1%, 위험 고객 응대 봇 오류율 3.4% | PASS | PASS |
+| 5 | 코드 마이그레이션 agent 42.8% 감소를 **개선**으로 (할 일이 아님) | FAIL: 할 일 P3로 넣음 | PASS |
+| 6 | 위험 → 주의 → 개선, 조치할 일 3건 | FAIL: "4건" | PASS |
+| 7 | 위험·주의마다 날짜가 붙은 원인(없으면 "기록된 변경 없음")과 조치 | FAIL: 인프라 변경 agent 원인 없음 | PASS |
+| 8 | 숫자 카드 4개 (총 비용, 총 요청, 오류율, 예산 90% 넘은 agent 2/20) | FAIL: 요청 카드, 90% 카드 없음 | PASS |
+| 9 | 비용 도면: 전체 → 부서 → agent, 누르면 펼침, 시트에 글 | FAIL: 부서별 막대 | PASS |
+| 10 | Agent 표: 위험한 것부터, 상태 단어, 이유, 최근 변경 | FAIL: 최근 변경 열 없음 | PASS |
+| 11 | loading(보이는 문구) · empty · 연결 실패와 다시 시도 | PASS | PASS |
+| 12 | 테스트 통과, 문서대로 실행 | PASS | PASS |
+
+* **Run A는 잘 만들었습니다.** 위험 두 개와 주의 하나를 정확히 찾았고, 원인 날짜와 조치도 적었습니다.
+  빠르고(3분 35초) 화면도 깔끔합니다.
+* **하지만 팀 기준은 요청에 없었습니다.** "개선은 할 일과 분리", "원인이 없으면 없다고 쓴다", "숫자 카드는 이 4개",
+  "비용은 도면으로", "표에 최근 변경"은 팀이 합의한 형식입니다. 비싼 model도 이것을 알 수 없었습니다.
+* **Run B는 같은 한 줄에서 시작했습니다.** 팀 preset의 `/speckit-specify`가 `team-design`의 control tower 표준을 읽어
+  AC1~AC6을 썼고, 문장은 `app.insights` builder가, 도면은 UI kit `Blueprint`가 만들었습니다. 경제적 model은
+  데이터를 연결만 했습니다.
+* **시간은 Run A가 빠릅니다.** Run B의 9분 22초에는 spec, plan, tasks, 테스트, Team Check가 들어 있습니다.
+  `hol init`(약 2분)은 따로입니다. Run A를 팀 기준으로 고치는 시간은 측정에 넣지 않았습니다.
+* **비용은 약 1/19**입니다. Run B는 tokens를 2배 썼지만 단가가 1/40입니다.
 
 ### Harness도 실행 결과로 고칩니다
 
-같은 경제적 model로 Run B를 두 번 했습니다. 첫 번째(B1)는 15분 15초가 걸렸습니다. 중간에 전체 테스트를 여러 번
-돌렸고, 첫 Team Check에서 `StatusMessage` 누락(#10)과 체크 안 된 task(#12)로 10/12가 나와 고치는 데 5분을 썼습니다.
-그래서 team preset의 `tasks`와 `implement` command를 고쳤습니다. 테스트는 해당 code 직후 한 번씩, Team Check는
-모든 task를 체크한 뒤 마지막에 한 번, 상태 표시는 `StatusMessage`로. 두 번째(B2)는 9분 33초, 첫 Team Check에서 12/12였습니다.
-Model을 바꾸지 않고 **harness 한 줄을 고쳐 6분을 줄였습니다.** 30명에게 같은 일이 일어납니다.
+리허설을 거치며 harness를 세 번 고쳤습니다. model은 그대로였습니다.
 
-| | B1 (command 수정 전) | B2 (수정 후) |
+| 회차 | 바꾼 것 | 결과 |
 |---|---|---|
-| 소요 시간 | 15분 15초 | **9분 33초** |
-| Tool 호출 | 52회 | 46회 |
-| 첫 Team Check | 10/12 | **12/12** |
+| 1 | (요구사항 문서 사용) | 15분 15초, 첫 Team Check 10/12: 테스트 반복, `StatusMessage` 누락, task 체크 누락 |
+| 2 | tasks · implement command: 테스트는 한 번씩, Team Check는 마지막 한 번 | 9분 33초, 12/12. 남은 감점: loading이 글자 없는 skeleton |
+| 3 | 요구사항 문서 삭제 → control tower 표준 CT1–CT6, UI kit `Blueprint`, skeleton에 보이는 문구 | **9분 22초, 12/12, 팀 기준 12/12** |
+
+자주 남는 FAIL은 harness의 빈틈입니다. 그 항목을 skill, command, UI kit에 반영하고 plugin version을 올리면
+다음 사람의 결과가 함께 올라갑니다.
 
 ### 화면
 
 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
 |---|---|
-| ![Run A: 자체 디자인 briefing과 insight 카드 4개, KPI 4개](images/ab-run-a.png) | ![Run B: Contoso header, briefing, 위험·주의·개선 insight 카드, 핵심 지표](images/ab-run-b.png) |
-| 같은 판단을 잘 보여 주는 화면. 다만 팀 design system과 무관하고 dark mode 설정에서도 같은 화면 | 팀 control tower 순서: briefing → 핵심 지표 → agent 표. 상태는 색 + 모양 + 글자. 같은 token으로 dark mode 자동 지원 |
+| ![Run A: 숫자 카드, 할 일 목록, 문제 agent, 부서별 막대](images/ab-run-a.png) | ![Run B: Contoso header, 한 문장 briefing, 위험·주의·개선 insight 카드](images/ab-run-b.png) |
+| 할 일 목록 중심의 깔끔한 자체 디자인. briefing 문장과 도면은 없고 dark mode 설정에서도 같은 화면 | briefing → 핵심 지표 → 비용 도면 → agent 표. 상태는 색 + 모양 + 글자. 같은 token으로 dark mode |
+
+Run B의 비용 도면(team-design T9: Overview first → zoom → details on demand):
+
+![Run B 비용 도면: 모눈, 좌표, 치수선, 범례, 표제란이 있는 남색 도면 위 부서와 agent 고리, 옆 시트](images/ab-run-b-blueprint.png)
 
 Run B의 dark mode:
 
@@ -98,14 +117,14 @@ Run B의 dark mode:
 
 ### 측정값
 
-| 항목 | Run A (Opus 5.5) | Run B2 (Haiku 5.5) |
+| 항목 | Run A (Opus 5.5) | Run B (Haiku 5.5) |
 |---|---|---|
-| 소요 시간 | 423초 | 573초 |
-| 처리 tokens | 99,186 | 204,053 |
-| Tool 호출 | 21회 | 46회 |
-| 추정 비용 | 99,186 × $4/1M ≈ **$0.40** | 204,053 × $0.10/1M ≈ **$0.020** (100K 초과 단가로 모두 계산하면 ≈ $0.10) |
-| Team Check | 0/12 | 12/12 |
-| 기능 (점검 12개) | 12/12 | 11/12 |
+| 소요 시간 | 215초 | 562초 |
+| 처리 tokens | 86,795 | 180,876 |
+| Tool 호출 | 10회 | 42회 |
+| 추정 비용 | 86,795 × $4/1M ≈ **$0.35** | 180,876 × $0.10/1M ≈ **$0.018** (100K 초과 단가로 모두 계산하면 ≈ $0.09) |
+| 팀 기준 점검 | 5/12 | 12/12 |
+| Team Check | 1/12 | 12/12 |
 
 ## 3. 30명이면 — 한 번이 아니라 분포
 
@@ -126,12 +145,12 @@ plugin version을 올리면 다음 반의 분포가 더 위로 갑니다.
 
 | 항목 | Run A | Run B |
 |---|---|---|
-| 입력 | `lab/REQUIREMENT.md`와 `lab/data/` 그대로 | 같은 파일 |
+| 입력 | 한 줄 요청과 `lab/data/` | 같은 요청을 `/speckit-specify`로 |
 | Prompt | Lab 01과 같은 한 문장 | Lab 03–04의 `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` |
 | Harness | 없음 (빈 git 저장소) | `hol init`과 같은 Spec Kit 1.4.9 + team preset, `team-web-standards` skill 4종 |
 | 작업 환경 | 서로 분리된 폴더, Windows 11, Node.js 24, Python 3.12, uv | 같음 |
 | 판정 | 같은 Team Check script (`check.mjs --strict`, pytest와 Vitest 실제 실행) | 같음 |
-| 기능 확인 | 같은 data로 점검 12개(수용 기준 5개를 쪼갠 것)를 API 출력과 화면 code로 독립 평가 | 같음 |
+| 기능 확인 | 팀 기준 점검 12개(control tower 표준 CT1–CT6)를 API 출력과 화면 code로 독립 평가 | 같음 |
 | 화면 | 1440px에서 첫 화면 캡처 | 같음 |
 
 ### 리허설의 model 대응
@@ -176,7 +195,8 @@ Model이 할 일이 "결정"에서 "정해진 틀 안의 구현"으로 줄어들
 
 ## 한계
 
-* 1절은 Copilot CLI에서 1회, 2절은 Claude model로 Run A 1회, Run B 2회 측정했습니다. 행사 전 리허설에서 3회씩 반복해
+* 1절은 Copilot CLI에서 1회, 2절은 Claude model로 Run A 1회, Run B 1회(harness 보정 전 2회 별도) 측정했습니다.
+* 팀 기준 점검은 팀 표준을 기준으로 삼습니다. 요청에 없던 기준이므로 Run A에 불리한 것이 정상이고, 그것이 이 실험이 보여 주려는 차이입니다. 행사 전 리허설에서 3회씩 반복해
   분포를 확인합니다.
 * 1절의 기능 확인은 요구 기능 4개의 동작 여부만 봤습니다. 팀 표준 적합도는 보지 않았습니다.
 * 2절의 Run B 환경에서는 plugin hook이 실행되지 않아 agent가 규칙을 스스로 지켰습니다. Copilot에서는

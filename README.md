@@ -14,7 +14,7 @@ briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면�
 
 **▶ 참가자용 Lab guide: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>** (타이머, 진행 체크, 명령 복사)
 
-![같은 REQUIREMENT.md와 data/로 Run A는 실행마다 stack과 화면이 제각각이고, Run B는 팀 공통 Spec을 바닥으로 깔고 시작한다](docs/images/ab-experiment.svg)
+![같은 한 줄 요청과 data/로 Run A는 실행마다 stack과 화면이 제각각이고, Run B는 팀 공통 Spec을 바닥으로 깔고 시작한다](docs/images/ab-experiment.svg)
 
 ## 무엇을 경험하나
 
@@ -32,30 +32,43 @@ briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면�
 
 ## 비싼 model vs 잘 만든 harness
 
-먼저 model만 바꾼 실측입니다. 같은 prompt를 Copilot CLI에서 두 model로 동시에 실행했습니다.
-
-![실측 비교: Claude Opus 5.5와 MAI Code 2가 같은 기능 4/4를 만들었고 비용은 $0.34 대 $0.033](docs/images/model-race-card.svg)
-
-이 Lab은 여기에 **harness**를 더합니다. Run A는 가장 비싼 model(GPT-6.1 Sol)에 요구사항만,
+같은 **한 줄 요청**과 `data/agents.csv`로 두 번 만들었습니다. Run A는 가장 비싼 model(GPT-6.1 Sol)에 요청만,
 Run B는 경제적 model(MAI Code 2 또는 Copilot Fusion High)에 Spec Kit + Team Plugin을 줍니다.
-리허설 측정값입니다(Claude Opus 5.5와 Haiku 5.5로 대신 측정, [측정 방법과 한계](docs/model-comparison.md)).
+리허설 측정값입니다(Claude Opus 5.5와 Haiku 5.5로 대신 측정, 1회씩, [측정 방법과 한계](docs/model-comparison.md)).
+
+![리허설 실측: Run A는 3분 35초, 약 $0.35, 팀 기준 점검 5/12, Team Check 1/12. Run B는 9분 22초, 약 $0.02, 팀 기준 점검 12/12, Team Check 12/12](docs/images/harness-ab-card.svg)
+
+```text
+data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서
+이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
+```
 
 | 기준 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
 |---|---|---|
-| 비용 (추정) | 약 $0.40 | **약 $0.02 (약 1/20)** |
-| 기능 (점검 12개) | 12/12 | 11/12 (loading이 글자 없는 skeleton) |
-| Team Check (팀 표준) | 0/12 | **12/12** |
-| 걸린 시간 | 7분 3초 (prompt 한 번) | 9분 33초 (spec, plan, tasks 11개, 구현, 테스트, Team Check 포함) |
-| Stack | Node + Express + 직접 쓴 JavaScript | 팀 stack: FastAPI + SQLAlchemy + SQLite, React + UI kit |
-| Briefing 문장 | 실행마다 model이 새로 씀 | 팀 insight builder가 씀. Run B 두 번의 headline이 글자까지 같음 |
-| 화면 | 깔끔한 자체 디자인, dark mode 없음 | Contoso Blueprint, 위험 → 주의 → 개선 카드, dark mode |
+| 팀 기준 점검 12개 (control tower 표준 CT1–CT6) | 5/12 | **12/12** |
+| Team Check (팀 stack, 구조, token, 테스트) | 1/12 | **12/12** |
+| 비용 (추정) | 약 $0.35 | **약 $0.02 (약 1/19)** |
+| 걸린 시간 | 3분 35초 (prompt 한 번) | 9분 22초 (spec, plan, tasks 11개, 구현, 테스트, Team Check 포함) |
+| 수용 기준 | model이 짐작 (요청에 기준 없음) | 한 줄 요청이 팀 표준으로 AC1~AC6, 팀 임계값까지 펼쳐짐 |
+| Briefing | 없음. 할 일 목록에 개선 사례까지 섞여 "4건" | `최근 30일 비용 $6,941, 직전 30일보다 12.8% 증가. 지금 조치할 일 3건, 가장 급한 일: 고객 응대 봇 오류율 3.4%.` |
+| 비용 구조 | 부서별 막대 | **비용 도면**: 전체 → 부서 → agent, 누르면 펼침, 옆 시트에 글 |
+| Stack | Node 내장 http + 직접 쓴 JavaScript | 팀 stack: FastAPI + SQLAlchemy + SQLite, React + UI kit |
 
-Run A가 못 만든 것이 아닙니다. 둘 다 같은 숫자와 같은 판단(위험 2, 주의 1, 개선 1)을 냈습니다.
-차이는 **우리 팀 방식인가**, 그리고 **30명이 해도 같은 모양인가**입니다.
+Run A가 못 만든 것이 아닙니다. 위험 agent 두 개와 주의 하나는 정확히 찾았고, 화면도 깔끔합니다.
+다만 **팀이 정한 기준과 형식**(한 문장 briefing, 개선은 할 일과 분리, 원인이 없으면 "기록된 변경 없음",
+숫자 카드 4개, 비용 도면, 표의 최근 변경 열)은 요청에 없었으니 알 수 없었습니다. Run B는 같은 한 줄에서
+Spec Kit이 팀 표준을 읽어 수용 기준을 펼쳤고, Team Plugin의 starter, insight builder, UI kit `Blueprint`로
+경제적 model이 그 화면을 그대로 만들었습니다.
 
 | Run A · 비싼 model, harness 없음 | Run B · 경제적 model + harness |
 |---|---|
-| ![Run A 화면: 자체 디자인 briefing과 insight 카드 4개, dark mode 없음](docs/images/ab-run-a.png) | ![Run B 화면: Contoso header, briefing, 위험·주의·개선 insight 카드, 핵심 지표 4개](docs/images/ab-run-b.png) |
+| ![Run A 화면: 숫자 카드, 할 일 목록, 문제 agent, 부서별 막대](docs/images/ab-run-a.png) | ![Run B 화면: Contoso header, 한 문장 briefing, 위험·주의·개선 insight 카드](docs/images/ab-run-b.png) |
+
+Run B의 비용 도면(team-design T9, Overview first → zoom → details on demand). 부서를 누르면 그 부서가 가운데로 펼쳐집니다.
+
+![Run B 비용 도면: 남색 도면 위 가운데 전체 비용, 안쪽 고리 부서, 바깥 고리 agent 상태, 좌표, 치수선, 범례, 표제란, 옆 시트](docs/images/ab-run-b-blueprint.png)
+
+Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model comparison](docs/model-comparison.md#1-model만-바꾸면--copilot-cli-실측)에 있습니다.
 
 ## 시작하기
 
@@ -66,7 +79,7 @@ Run A가 못 만든 것이 아닙니다. 둘 다 같은 숫자와 같은 판단(
 | 시간 | Lab | 하는 일 |
 |---|---|---|
 | 0–5 | [00 · 준비](labs/00-setup.md) | Codespace, Copilot Chat Agent mode, `hol doctor` |
-| 5–15 | [01 · Run A](labs/01-run-a.md) | Harness 없이 `REQUIREMENT.md`와 `data/`로 control tower 만들기 |
+| 5–15 | [01 · Run A](labs/01-run-a.md) | Harness 없이 한 줄 요청과 `data/`로 control tower 만들기 |
 | 15–20 | [02 · Team Plugin 장착](labs/02-team-plugin.md) | Marketplace에서 plugin 설치, `hol init` (팀 preset + starter) |
 | 20–23 | [03 · Specify, Plan, Tasks](labs/03-spec-plan-tasks.md) | `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` |
 | 23–33 | [04 · Implement](labs/04-implement.md) | `/speckit-implement` (약 10분), plugin 해부 |
@@ -122,8 +135,8 @@ site/                         Pages build script (labs/ + docs/ → _site/)
 facilitator/                  진행표, 사전 점검, 리허설 기록, 표준 변경 시연, troubleshooting
 plugins/team-web-standards/   Team Plugin (marketplace source)
 .github/plugin/marketplace.json  marketplace: ghcp-ignite-lab
-workspace/                    Copilot이 일하는 폴더 (REQUIREMENT.md + data/)
-lab/                          Run A, Run B 공통 입력 (REQUIREMENT.md, data/agents.csv)
+workspace/                    Copilot이 일하는 폴더 (data/만)
+lab/                          Run A, Run B 공통 입력 (data/agents.csv)
 reference/agent-control-tower/  완성본 (checkpoint, CI 기준)
 scripts/hol.mjs               실습 도우미 (doctor, park, init, check, compare, report, tally, checkpoint)
 scripts/generate-lab-data.mjs 실습 CSV 생성기 (seed 고정, 결정적)

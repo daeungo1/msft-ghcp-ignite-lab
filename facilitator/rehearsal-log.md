@@ -26,7 +26,8 @@ Run A(GPT-6.1 Sol)와 Run B(MAI Code 2 또는 Copilot Fusion High)를 각각 **3
 | 회차 | Model | 소요(분) | 비용 | Stack | 차트 | Port | 테스트 | Team Check | 메모 |
 |---|---|---|---|---|---|---|---|---|---|
 | A0 (2026-12-09, 이전 시나리오: CSV 5개) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 26.2 | ≈ $0.90 | Node 내장 http + React 19 + Vite | Recharts | 8787 | Vitest 47 | 0/12 | 기능 7/7, 자체 디자인, dark mode 없음 |
-| A1′ (2026-12-10, CSV 1개) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 7.1 | ≈ $0.40 | Node + Express + 직접 쓴 JS | 없음 | 8301 | 19 | 0/12 | 기능 12/12, dark mode 없음 |
+| A1′ (2026-12-10, REQUIREMENT.md) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 7.1 | ≈ $0.40 | Node + Express + 직접 쓴 JS | 없음 | 8301 | 19 | 0/12 | 기능 12/12, dark mode 없음 |
+| A2′ (2026-12-10, 한 줄 요청) | Claude Opus 5.5 (GPT-6.1 Sol 대역) | 3.6 | ≈ $0.35 | Node 내장 http + 직접 쓴 JS | 없음(막대) | 8301 | node:test 16 | 1/12 | 팀 기준 점검 5/12: briefing 문장 없음, 개선을 할 일로, 카드 구성, 도면 없음, 최근 변경 열 없음 |
 | A1 | GPT-6.1 Sol | | | | | | | /12 | |
 | A2 | GPT-6.1 Sol | | | | | | | /12 | |
 | A3 | GPT-6.1 Sol | | | | | | | /12 | |
@@ -37,12 +38,13 @@ Run A(GPT-6.1 Sol)와 Run B(MAI Code 2 또는 Copilot Fusion High)를 각각 **3
 |---|---|---|---|---|---|---|---|
 | B0 (2026-12-09, 이전 시나리오: CSV 5개) | Claude Haiku 5.5 (MAI Code 2 / Fusion 대역) | 20.8 | ≈ $0.03 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 7/7, tasks 52개, pytest 32 + Vitest 24, dark mode |
 | B1′ (2026-12-10, CSV 1개) | Claude Haiku 5.5 | 15.3 | ≈ $0.02 | (hook 미실행 환경) | 10/12 | 12/12 | 기능 12/12. #10 StatusMessage 누락, #12 task 체크 누락. 전체 테스트를 여러 번 반복 |
-| B2′ (2026-12-10, CSV 1개, command 보정 후) | Claude Haiku 5.5 | 9.6 | ≈ $0.02 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 11/12(loading skeleton에 보이는 글자 없음), tasks 11개, pytest 14 + Vitest 23 |
+| B2′ (2026-12-10, REQUIREMENT.md, command 보정 후) | Claude Haiku 5.5 | 9.6 | ≈ $0.02 | (hook 미실행 환경) | 12/12 | 12/12 | 기능 11/12(loading skeleton에 보이는 글자 없음), tasks 11개, pytest 14 + Vitest 23 |
+| B3′ (2026-12-10, 한 줄 요청, CT 표준 + Blueprint) | Claude Haiku 5.5 | 9.4 | ≈ $0.02 | (hook 미실행 환경) | 12/12 | 12/12 | 팀 기준 점검 12/12, AC1~AC6, tasks 11개, pytest 16 + Vitest 29 |
 | B1 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 | B2 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 | B3 | MAI Code 2 또는 Fusion High | | | | /12 | /12 | |
 
-A1′, B2′의 측정 방법과 화면은 [model comparison](../docs/model-comparison.md)에 있습니다.
+A2′, B3′의 측정 방법과 화면은 [model comparison](../docs/model-comparison.md)에 있습니다.
 
 ## Run B가 끝까지 가지 못한 원인과 보정 (2026-12-09)
 
@@ -77,3 +79,11 @@ Control Tower 시나리오의 첫 Run B 4회(B1–B4)를 기록에서 다시 읽
 | Spec Kit 산출물이 많음 | research, data-model, contracts, quickstart, tasks 52개 | 팀 버전 `/speckit-specify`·`plan`·`tasks`·`implement`(preset command override). 파일 하나씩, tasks 11개. spec·plan·tasks 1분 남짓 |
 | Starter 준비가 Run B 시간에 들어감 | scaffold와 npm install이 구현 중에 실행됨 | `hol init`이 starter와 의존성까지 준비(2~3분, Lab 02) |
 | 같은 테스트를 여러 번 반복, 마지막 Team Check 실패 후 재시도 | B1′ 15분 중 9분이 검증 반복 | tasks: 테스트는 해당 code 직후 한 번, 모든 task 체크 뒤 Team Check 한 번. implement: 상태 표시는 `StatusMessage`. B2′ 9분 33초 |
+
+## 요구사항 문서를 없애고 팀 표준으로 펼치기 (2026-12-10)
+
+| 원인 | 증거 | 보정 |
+|---|---|---|
+| 요구사항 문서가 팀 기준을 다 적어 줌 | REQUIREMENT.md에 임계값과 화면 구성이 있어 Run A도 기능 12/12. harness의 차이가 Team Check에만 보임 | 문서를 없애고 두 Run 모두 같은 한 줄 요청. 팀 기준은 `team-design`의 control tower 표준(CT1–CT6)에만 둠. Run A 팀 기준 5/12, Run B 12/12 |
+| Prompt 한 줄로는 나오기 어려운 화면이 없음 | 두 Run의 화면 구성이 비슷 | UI kit `Blueprint`(team-design T9: overview → zoom → details, 모눈 · 좌표 · 치수선 · 표제란 · 시트). Model은 `groupBlueprint`에 데이터만 넘김 |
+| `hol init`이 workspace git 없이 실행되면 상위 git 저장소에 commit을 시도 | 리허설 PC의 홈 폴더 git에서 `git add -A`가 멈춤(중단, index 변경 없음) | `gitCommit`이 workspace에 `.git`이 없으면 먼저 `git init` |

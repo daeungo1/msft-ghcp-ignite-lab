@@ -1,6 +1,5 @@
 # Lab working folder (its own git repository) and parked runs
 workspace/*
-!workspace/REQUIREMENT.md
 !workspace/data/
 .runs/
 

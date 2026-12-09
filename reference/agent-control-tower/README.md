@@ -29,7 +29,8 @@ npm run dev       # API :8000 + Web :5173
 |---|---|
 | Briefing | 최근 30일 요약 한 문장(총 비용, 직전 30일 대비, 조치할 일 건수) + insight 4개(위험 → 주의 → 개선). 각 insight는 숫자, 원인(그 agent의 변경 내용과 날짜), 조치, 근거 링크 |
 | 01 · 핵심 지표 | 총 비용(직전 30일 대비), 총 요청, 전체 오류율(기준 2%), 예산 90%를 넘은 agent 수 |
-| 02 · Agent별 상태 | agent 20개, 위험한 agent부터. 상태(색 + 모양 + 단어)와 이유(예산 사용률, 오류율), 최근 변경 |
+| 02 · 비용 도면 | `Blueprint`(team-design T9): 가운데 전체 비용 → 안쪽 고리 부서 → 바깥 고리 agent(면적 = 비용, 상태 = 색 + 모양 + 빗금). 부서를 누르면 펼쳐지고 옆 시트가 agent별 비용, 비율, 이유를 글로 보여 줌 |
+| 03 · Agent별 상태 | agent 20개, 위험한 agent부터. 상태(색 + 모양 + 단어)와 이유(예산 사용률, 오류율), 최근 변경 |
 
 Briefing 문장은 server(`backend/app/agents/service.py`)가 팀 insight builder(`app.insights`)로 만듭니다.
 LLM을 부르지 않으므로 같은 데이터면 같은 문장이 나오고, 테스트가 문장을 정확히 확인합니다.

@@ -4,15 +4,15 @@
 - [x] T001 Check the team starter is in place (`.team/standard.json`, `backend/app/insights.py`, `frontend/node_modules`)
 
 ## Phase 2: Backend (tests first)
-- [x] T002 Write failing pytest for AC1–AC5 in backend/tests/test_agents.py (exact headline and insight sentences)
+- [x] T002 Write failing pytest for AC1–AC6 in backend/tests/test_agents.py (exact headline and insight sentences)
 - [x] T003 Add models.py and schemas.py in backend/app/agents/
 - [x] T004 Add repository.py (load with read_csv, SQL totals) in backend/app/agents/
 - [x] T005 Add service.py (states, `app.insights` builders, `rank`, `headline`) and routes.py; include the router and load the data in backend/app/main.py
 
 ## Phase 3: Frontend (tests first)
-- [x] T006 Write failing Vitest for AC1–AC5 in frontend/src/features/agents/agents.test.tsx
+- [x] T006 Write failing Vitest for AC1–AC6 in frontend/src/features/agents/agents.test.tsx
 - [x] T007 Add api.ts and useOverview.ts in frontend/src/features/agents/
-- [x] T008 Add ControlTower.tsx (Briefing → KPIs → agent table; loading, empty, error with `StatusMessage`) and compose it in frontend/src/app/App.tsx
+- [x] T008 Add ControlTower.tsx (Briefing → KPIs → Blueprint → agent table; loading, empty, error with `StatusMessage`) and compose it in frontend/src/app/App.tsx
 
 ## Phase 4: Gates
 - [x] T009 Run `npm run build`; fix until it passes

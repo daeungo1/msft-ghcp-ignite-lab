@@ -27,7 +27,8 @@ Copilot이 일하는 동안 할 일은 두 가지입니다.
 | 앱 골격, UI kit, 의존성이 이미 있음 (`hol init`이 만들어 둠) | `team-starter` skill의 golden path | 부품 |
 | CSV를 검증해 SQLite에 적재 | starter의 `app.ingest.read_csv` | 부품 |
 | Insight 문장을 server에서 계산(`limit_insight`, `rate_insight`, `saving_insight`, `headline`, `rank`) | starter의 `app.insights` | 부품 |
-| Briefing → 핵심 지표 → agent 표 순서, 근거 링크, 상태는 색 + 모양 + 단어 | `team-design`, `team-ui` skill | 안내 |
+| Briefing → 핵심 지표 → 비용 도면 → agent 표 순서, 근거 링크, 상태는 색 + 모양 + 단어 | `team-design`, `team-ui` skill | 안내 |
+| 비용 도면: 가운데 전체 → 부서 → agent, 누르면 펼침, 옆 시트에 글 (모눈, 좌표, 치수선, 표제란까지) | UI kit `Blueprint` (team-design T9). Model은 `groupBlueprint`에 데이터만 넘깁니다 | 부품 |
 | `npm create vite`, `npm install chart.js`, `pip install pandas` 시도 | `preToolUse` hook이 차단 | 강제 |
 | 편집 직후 `any`, raw color, 직접 `fetch` 발견 | `postToolUse` hook이 알림 | 강제 |
 | 테스트 → 코드 → build → Team Check 순서 | 팀 preset의 tasks, implement command | 절차 |
@@ -41,9 +42,10 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 3. `skills/team-starter/` — Team Profile과 golden path starter
 4. `skills/team-starter/assets/starter/backend/app/insights.py` — 경제적 model이 처음부터 만들 필요 없는 판단 부품.
    model은 숫자만 넘기고, 문장은 builder가 팀 방식으로 만듭니다
-5. `skills/team-ui/`, `skills/team-design/` — 모든 화면이 같은 Design System과 control tower 규칙(T1–T8)을 갖는 이유
-6. `com.github.copilot/hooks/` — 새는 것을 잡는 script
-7. `skills/team-check/` — 판정은 model이 아니라 script
+5. `skills/team-design/references/control-tower-standard.md` — 한 줄 요청이 AC1~AC6으로 펼쳐진 이유. 팀 임계값(예산 90%·100%, 오류율 2%, 절감 30%)은 여기 있습니다
+6. `skills/team-design/references/blueprint-pattern.md`와 UI kit `Blueprint.tsx` — "Overview first, zoom, details on demand". 후보 비교, 구조, 움직임, 접근성까지 팀이 한 번 정해 둔 도면 패턴입니다. prompt 한 줄로는 나오기 어려운 화면을 30명이 똑같이 얻습니다
+7. `com.github.copilot/hooks/` — 새는 것을 잡는 script
+8. `skills/team-check/` — 판정은 model이 아니라 script
 
 ## 확인
 

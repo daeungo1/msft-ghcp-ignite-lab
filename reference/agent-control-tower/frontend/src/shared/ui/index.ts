@@ -46,6 +46,8 @@ export { DashboardCursorProvider, useSyncedCursor } from './cursor';
 // Control tower: briefing, actions, change events (team-design T1–T8)
 export { Briefing, InsightBadge, InsightCard, INSIGHT_LABELS } from './Briefing';
 export type { BriefingProps, Insight, InsightBadgeProps, InsightCardProps, InsightSeverity } from './Briefing';
+export { Blueprint, groupBlueprint } from './Blueprint';
+export type { BlueprintNode, BlueprintProps, BlueprintTitleBlock } from './Blueprint';
 export { ActionList } from './ActionList';
 export type { ActionItem, ActionListProps } from './ActionList';
 export { EventStream } from './EventStream';

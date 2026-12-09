@@ -12,14 +12,16 @@
 
 ## 1. Specify
 
-새 Chat(`+`)을 열고 입력합니다. Run A와 **같은 요구사항**입니다.
+새 Chat(`+`)을 열고 입력합니다. Run A와 **같은 요청 문장**입니다.
 
 ```text
-/speckit-specify REQUIREMENT.md
+/speckit-specify data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
 ```
 
-**볼 곳 — `spec.md`의 수용 기준**: AC1~AC5가 요구사항 순서대로 있고, 숫자(예산 90%·100%, 오류율 2%, 절감 30%)가
-그대로 들어 있는가. 기술 용어는 없습니다. Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니다.
+**볼 곳 — `spec.md`의 수용 기준**: 한 줄 요청이 AC1~AC6으로 펼쳐졌는가. 팀 preset의 specify가 `team-design`
+skill의 **control tower 표준(CT1–CT6)** 을 읽어, 요청에 없던 팀 기준(예산 > 90% 주의, > 100% 위험, 오류율 > 2% 위험,
+비용 30% 이상 감소 = 개선), briefing 문장 형식, 비용 도면, 상태 표시를 수용 기준으로 넣습니다.
+Run A는 이 기준을 스스로 짐작해야 했습니다. 기술 용어는 없습니다. Constitution이 "기술 선택은 plan에서만"이라고 정했기 때문입니다.
 
 ## 2. Plan
 

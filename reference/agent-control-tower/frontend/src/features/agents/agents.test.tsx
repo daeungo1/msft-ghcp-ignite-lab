@@ -102,7 +102,19 @@ describe('Agent Control Tower', () => {
     expect(screen.getByRole('region', { name: '예산 90% 넘은 agent' })).toHaveTextContent('2 / 20');
   });
 
-  it('AC4: lists risky agents first with their state and reason, and sorts by a column', async () => {
+  it('AC4: draws the cost blueprint (all → department → agent) and opens a department', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(overview)));
+    const user = userEvent.setup();
+    render(<ControlTower />);
+    const drawing = await screen.findByRole('region', { name: '부서 → agent 비용 도면' });
+    const whole = await within(drawing).findByRole('complementary', { name: '전체 비용 상세' });
+    await user.click(within(whole).getByRole('button', { name: /영업/ }));
+    const sheet = within(drawing).getByRole('complementary', { name: '영업 상세' });
+    expect(within(sheet).getByText('고객 응대 봇')).toBeInTheDocument();
+    expect(within(sheet).getByText(/오류율 3.4% · 11\/24 Copilot Fusion gateway 장애/)).toBeInTheDocument();
+  });
+
+  it('AC5: lists risky agents first with their state and reason, and sorts by a column', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(overview)));
     render(<ControlTower />);
 
@@ -118,7 +130,7 @@ describe('Agent Control Tower', () => {
     expect(within(sorted[0] as HTMLElement).getAllByRole('cell')[1]).toHaveTextContent('CRM 정리 봇');
   });
 
-  it('AC5: shows loading, empty, and connection-error states, and retries', async () => {
+  it('AC6: shows loading, empty, and connection-error states, and retries', async () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => undefined)));
     const { unmount } = render(<ControlTower />);
     expect(screen.getByText('불러오는 중')).toBeInTheDocument();

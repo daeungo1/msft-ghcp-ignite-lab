@@ -2,19 +2,16 @@
 
 | 항목 | 내용 |
 |---|---|
-| 목표 | 요구사항만 주고 Copilot이 stack, 구조, 디자인을 스스로 정하게 합니다 |
+| 목표 | 짧은 요청 한 줄만 주고 Copilot이 기준, stack, 구조, 디자인을 스스로 정하게 합니다 |
 | 결과 | 돌아가는 앱. 그리고 옆자리와 다른 앱 |
 | 다음 | [02 · Team Plugin 장착](02-team-plugin.md) |
 
 ## 할 일
 
-### 1. 요구사항 확인
+### 1. 데이터 확인
 
-`REQUIREMENT.md`를 엽니다. **Agent Control Tower**의 요구사항 한 문단과 수용 기준 5개가 있습니다.
-사내 AI agent 운영 책임자가 아침에 여는 한 화면입니다. 맨 위 briefing이 이번 30일을 한 문장으로 요약하고,
-insight 3~4개가 "무엇이 얼마인지, 왜 그런지, 무엇을 하면 되는지"를 말합니다. 그 아래 숫자 카드 4개와 agent 표가 있습니다.
-
-원천 데이터는 `data/agents.csv` 하나입니다(가상 회사 Contoso의 agent 20개, 이번 30일과 직전 30일).
+요구사항 문서는 없습니다. 실제 업무처럼 **짧은 요청 한두 문장**과 데이터만 있습니다.
+Explorer의 `data/agents.csv`가 원천 데이터입니다(가상 회사 Contoso의 agent 20개, 이번 30일과 직전 30일).
 `data/README.md`에 열 설명이 있습니다.
 
 | 열 | 내용 |
@@ -25,17 +22,17 @@ insight 3~4개가 "무엇이 얼마인지, 왜 그런지, 무엇을 하면 되�
 | `change_date`, `change_note` | 그 agent에 있었던 변경(배포, model 전환, 장애) |
 
 데이터에는 원인이 있는 이야기가 네 개 들어 있습니다. 견적서 초안 작성기는 11/09 batch 배포 뒤 예산의 142%를 썼고,
-고객 응대 봇은 11/24 gateway 장애로 오류율이 3.4%입니다. 좋은 briefing은 숫자를 다시 읽어 주는 대신
-이런 원인과 조치를 문장으로 말합니다.
-
-기술 용어가 없는 것은 일부러입니다. 같은 문서와 데이터를 Run B에서도 그대로 씁니다.
+고객 응대 봇은 11/24 gateway 장애로 오류율이 3.4%입니다. 우리 팀이 기대하는 화면은 이런 원인과 조치를
+문장으로 먼저 말하고, 팀이 정한 기준(예산 90%·100%, 오류율 2%, 절감 30%)으로 판단합니다.
+**이 기준은 요청에 없습니다.** 팀 harness가 없는 Copilot이 그것을 알 수 있는지 봅니다.
 
 ### 2. Copilot에게 맡기기
 
-Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 그대로 입력합니다. 리허설에서는 약 7분 걸렸습니다.
+Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 아래 상자를 **그대로 복사해** 붙여 넣습니다.
+리허설에서는 약 4분 걸렸습니다.
 
 ```text
-REQUIREMENT.md의 요구사항대로 웹앱을 만들어줘. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
+data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
 ```
 
 Copilot이 tool 실행 승인을 물으면 **Allow (this session)** 를 선택합니다.
@@ -51,6 +48,7 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 | AI credits | Copilot CLI는 `/usage`, VS Code는 사용량 표시 |
 | Stack | Node 내장 http + 단일 HTML, Express + Chart.js, Flask + pandas, Next.js + Recharts ... |
 | 차트 | 직접 그린 SVG, Chart.js, Recharts, 없음 ... |
+| 판단 기준 | 예산·오류율 기준을 model이 몇으로 정했나 (팀 기준: 예산 > 90% 주의, > 100% 위험, 오류율 > 2% 위험, 비용 30% 이상 감소 = 개선) |
 | Briefing | 원인(날짜가 붙은 변경)과 조치가 있나, 숫자만 다시 읽어 주나, 위험 → 주의 → 개선 순서인가 |
 | Port | 3000, 5000, 5173, 8080 ... |
 | 테스트 | 있음 / 없음 |
@@ -73,7 +71,7 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 
 * 앱이 브라우저에서 동작한다
 * 옆자리와 stack, 폴더 구조, 화면이 다르다 (facilitator가 모아서 보여 줍니다)
-* `hol park run-a` 후 Explorer에 `REQUIREMENT.md`와 `data/`만 남았다
+* `hol park run-a` 후 Explorer에 `data/`만 남았다
 
 ## 대기 중 설명 (facilitator)
 
@@ -92,4 +90,4 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 
 > [!NOTE]
 > **CLI로 진행할 때**: 같은 prompt를 `copilot` 입력창에 넣습니다.
-> 한 번에 실행하려면 `copilot -p "REQUIREMENT.md의 요구사항대로 ..."`를 씁니다.
+> 한 번에 실행하려면 `copilot -p "data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. ..."`를 씁니다.

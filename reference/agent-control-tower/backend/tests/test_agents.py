@@ -1,4 +1,4 @@
-"""Acceptance tests for the agent control tower (spec 001, AC1–AC5) against data/agents.csv."""
+"""Acceptance tests for the agent control tower (spec 001, AC1–AC6) against data/agents.csv."""
 
 from __future__ import annotations
 
