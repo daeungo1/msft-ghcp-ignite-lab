@@ -11,7 +11,7 @@ trap 'rm -rf "$WARM"' EXIT
 
 echo "==> Warm caches with the team starter"
 node "$LAB_ROOT/plugins/team-web-standards/skills/team-starter/scripts/scaffold.mjs" "$WARM" --name "Cache Warmup"
-npm --prefix "$WARM/frontend" install --no-audit --no-fund
+(cd "$WARM/frontend" && npm install --no-audit --no-fund)
 uv sync --directory "$WARM/backend"
 
 echo "==> Workspace"

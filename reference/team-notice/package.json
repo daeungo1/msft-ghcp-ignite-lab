@@ -7,7 +7,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "setup": "npm --prefix frontend install && uv sync --directory backend",
+    "setup": "cd frontend && npm install && cd .. && uv sync --directory backend",
     "dev": "node scripts/dev.mjs",
     "test": "npm run test:api && npm run test:web",
     "test:api": "uv run --directory backend pytest -q",
