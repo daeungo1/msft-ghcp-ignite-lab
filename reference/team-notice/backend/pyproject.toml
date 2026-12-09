@@ -1,0 +1,20 @@
+[project]
+name = "team-notice-api"
+version = "0.1.0"
+description = "Team Notice API (team-web-standards 1.0.0)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "sqlalchemy>=2.0.36",
+  "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.27",
+  "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

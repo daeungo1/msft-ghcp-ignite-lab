@@ -1,0 +1,112 @@
+---
+title: team-web-standards
+description: Spec Kit 기반 개발에 Contoso 팀 tech stack, golden path, 품질 기준을 얹는 GitHub Copilot Team Plugin
+---
+
+# team-web-standards
+
+Spec Kit이 **절차**(specify → plan → tasks → implement)를 고정한다면, 이 plugin은
+**팀 표준**(무엇으로, 어떤 구조로, 어떤 기준으로 만드는가)을 고정합니다. 누가 요청해도
+같은 stack, 같은 구조, 같은 화면, 같은 품질 기준의 결과가 나오게 하는 것이 목적입니다.
+
+> Contoso는 예시 팀입니다. 고객 팀에 맞게 바꾸는 방법은 [Make it yours](#make-it-yours)를 보세요.
+
+## 구성
+
+| 유형 | 이름 | 역할 | 성격 |
+|---|---|---|---|
+| Spec Kit preset | `speckit-preset/` | 팀 constitution 배치, plan/tasks template에 Team Profile 기본값 | 안내 (template) |
+| Skill | `team-starter` | Team Profile, golden path starter, backend/frontend 패턴 | 안내 |
+| Skill | `team-ui` | Contoso UI kit, design token, UI 상태, 접근성 | 안내 |
+| Skill | `team-check` | 12항목 적합도 검사 script (`/team-check`) | 강제 (script 판정) |
+| Agent | `team-reviewer` | 표준과 명세 기준 독립 리뷰. 코드를 수정하지 않음 | 검토 |
+| Hook | `preToolUse` | 위험 명령, 미승인 package, 다른 generator, 팀 소유 파일 편집 차단 | 강제 |
+| Hook | `postToolUse` | 편집 직후 빠른 표준 검사 결과를 agent에게 전달 | 강제 (피드백) |
+| Starter instructions | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | golden path로 생성한 프로젝트에 지속 규칙 배치 | 안내 |
+
+```text
+team-web-standards/
+├── plugin.json                         # Agent Plugins 1.0 manifest
+├── speckit-preset/                     # Spec Kit preset (constitution, plan, tasks template)
+├── skills/
+│   ├── team-starter/
+│   │   ├── SKILL.md
+│   │   ├── references/team-profile.md  # 사람이 읽는 Team Profile
+│   │   ├── references/team-profile.json# hook과 check가 읽는 정책 데이터
+│   │   ├── assets/starter/             # golden path (backend, frontend, instructions)
+│   │   └── scripts/scaffold.mjs        # starter 생성, --sync
+│   ├── team-ui/SKILL.md
+│   └── team-check/
+│       ├── SKILL.md
+│       └── scripts/{check.mjs, rules.mjs}
+├── com.github.copilot/
+│   ├── agents/team-reviewer.agent.md
+│   └── hooks/{hooks.json, guard.mjs, post-edit.mjs, policy.mjs, hook-io.mjs, README.md}
+└── tests/plugin.test.mjs
+```
+
+## 설치
+
+### Copilot CLI
+
+```bash
+copilot plugin marketplace add daeungo1/msft-ghcp-ignite-lab
+copilot plugin install team-web-standards@ghcp-ignite-lab
+copilot plugin list
+```
+
+CLI로 설치한 plugin은 VS Code Copilot Chat에서도 자동으로 인식됩니다.
+
+### VS Code
+
+1. Command Palette → **Chat: Open Customizations** → **Plugins** → **Browse**
+2. Source 메뉴 → **Configure Marketplaces** → **Add Marketplace** → `daeungo1/msft-ghcp-ignite-lab`
+3. `team-web-standards` → **Install**
+4. 목록에 보이지 않으면 **Developer: Reload Window**
+
+설정 `chat.plugins.enabled`가 `true`여야 합니다.
+
+## Spec Kit과 함께 쓰기
+
+```bash
+specify init --here --force --integration copilot --preset <plugin 경로>/speckit-preset
+```
+
+Spec Kit은 preset을 먼저 설치한 뒤 constitution을 만듭니다. 그래서 `/speckit-constitution`을
+따로 실행하지 않아도 `.specify/memory/constitution.md`에 팀 원칙이 놓이고,
+`/speckit-plan`과 `/speckit-tasks`는 팀 template에서 시작합니다.
+
+| Spec Kit 단계 | Plugin 개입 |
+|---|---|
+| constitution | preset이 팀 constitution(원칙 5개)을 배치 |
+| specify | constitution: 기술 선택은 plan에서만 |
+| plan | plan template의 Technical Context, Team Standard Check, 구조 |
+| tasks | tasks template: T001 golden path → 테스트 → 구현 → `/team-check` |
+| implement | `team-starter`, `team-ui` skill, hook 2종, starter instructions |
+| verify | `/team-check` 12항목, `team-reviewer` agent |
+
+## Team Check
+
+```bash
+node <plugin 경로>/skills/team-check/scripts/check.mjs .          # 12항목, 테스트 실행 포함
+node <plugin 경로>/skills/team-check/scripts/check.mjs . --fast   # 정적 검사만
+node <plugin 경로>/skills/team-check/scripts/check.mjs . --strict # CI gate
+```
+
+## Make it yours
+
+고객 팀 표준으로 바꿀 때 손대는 곳은 세 곳입니다.
+
+1. `skills/team-starter/references/team-profile.json`과 `team-profile.md`: stack, 승인 package, port, 팀 소유 파일
+2. `skills/team-starter/assets/starter/`: 팀 golden path (예: Spring Boot + React, .NET + Blazor)
+3. `speckit-preset/templates/`: constitution 원칙, plan의 Technical Context
+
+`team-check/scripts/rules.mjs`의 12항목은 stack에 맞게 판정 기준을 조정합니다.
+version을 올리고 marketplace에 push하면 팀 전체가 `copilot plugin update`로 같은 표준을 받습니다.
+
+## 검증
+
+```bash
+node --test plugins/team-web-standards/tests/
+python scripts/validate-marketplace.py
+```

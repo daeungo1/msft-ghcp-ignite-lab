@@ -1,0 +1,276 @@
+/* team-web-standards 1.0.0 — Contoso UI kit styles. Team-owned; uses design tokens only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ct-color-bg);
+  color: var(--ct-color-text);
+  font-family: var(--ct-font-family);
+  font-size: var(--ct-font-size-md);
+  line-height: var(--ct-line-height);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ct-focus-ring);
+}
+
+.ct-skip-link {
+  position: absolute;
+  left: var(--ct-space-4);
+  top: calc(-1 * var(--ct-space-7));
+  padding: var(--ct-space-2) var(--ct-space-3);
+  background: var(--ct-color-surface);
+  border-radius: var(--ct-radius-sm);
+  z-index: 10;
+}
+
+.ct-skip-link:focus {
+  top: var(--ct-space-2);
+}
+
+/* AppShell */
+.ct-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-shell__header {
+  background: var(--ct-color-brand);
+  color: var(--ct-color-text-inverse);
+}
+
+.ct-shell__bar {
+  max-width: var(--ct-content-width);
+  margin: 0 auto;
+  padding: var(--ct-space-5) var(--ct-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ct-space-4);
+}
+
+.ct-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-space-3);
+}
+
+.ct-shell__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ct-radius-sm);
+  background: var(--ct-color-surface);
+  color: var(--ct-color-brand);
+  display: grid;
+  place-items: center;
+  font-weight: var(--ct-font-weight-bold);
+  font-size: var(--ct-font-size-lg);
+}
+
+.ct-shell__org {
+  margin: 0;
+  font-size: var(--ct-font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.ct-shell__title {
+  margin: 0;
+  font-size: var(--ct-font-size-xl);
+  line-height: 1.2;
+}
+
+.ct-shell__description {
+  margin: var(--ct-space-1) 0 0;
+  font-size: var(--ct-font-size-sm);
+  opacity: 0.9;
+}
+
+.ct-shell__main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ct-content-width);
+  margin: 0 auto;
+  padding: var(--ct-space-5) var(--ct-space-4) var(--ct-space-7);
+  display: grid;
+  gap: var(--ct-space-4);
+  align-content: start;
+}
+
+.ct-shell__footer {
+  border-top: 1px solid var(--ct-color-border);
+  background: var(--ct-color-surface);
+  color: var(--ct-color-text-muted);
+  font-size: var(--ct-font-size-sm);
+}
+
+.ct-shell__footer-bar {
+  max-width: var(--ct-content-width);
+  margin: 0 auto;
+  padding: var(--ct-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ct-space-3);
+}
+
+/* Badge and Tag */
+.ct-badge,
+.ct-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ct-radius-pill);
+  font-size: var(--ct-font-size-xs);
+  font-weight: var(--ct-font-weight-bold);
+  padding: 2px var(--ct-space-3);
+}
+
+.ct-badge {
+  background: var(--ct-color-brand-soft);
+  color: var(--ct-color-brand-strong);
+}
+
+.ct-tag {
+  background: var(--ct-color-accent-soft);
+  color: var(--ct-color-accent);
+}
+
+/* Card */
+.ct-card {
+  background: var(--ct-color-surface);
+  border: 1px solid var(--ct-color-border);
+  border-radius: var(--ct-radius-md);
+  box-shadow: var(--ct-shadow-card);
+  padding: var(--ct-space-5);
+}
+
+.ct-card__title {
+  margin: 0 0 var(--ct-space-3);
+  font-size: var(--ct-font-size-lg);
+}
+
+/* Button */
+.ct-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ct-space-2);
+  min-height: 40px;
+  padding: var(--ct-space-2) var(--ct-space-4);
+  border-radius: var(--ct-radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: var(--ct-font-weight-bold);
+  cursor: pointer;
+}
+
+.ct-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ct-button--primary {
+  background: var(--ct-color-brand);
+  color: var(--ct-color-text-inverse);
+}
+
+.ct-button--primary:hover:not(:disabled) {
+  background: var(--ct-color-brand-strong);
+}
+
+.ct-button--secondary {
+  background: var(--ct-color-surface);
+  border-color: var(--ct-color-border);
+  color: var(--ct-color-text);
+}
+
+.ct-button--ghost {
+  background: transparent;
+  color: var(--ct-color-brand);
+}
+
+.ct-button[aria-pressed="true"] {
+  background: var(--ct-color-brand-soft);
+  border-color: var(--ct-color-brand);
+  color: var(--ct-color-brand-strong);
+}
+
+/* Fields */
+.ct-field {
+  display: grid;
+  gap: var(--ct-space-1);
+}
+
+.ct-field__label {
+  font-size: var(--ct-font-size-sm);
+  font-weight: var(--ct-font-weight-bold);
+}
+
+.ct-field__control {
+  width: 100%;
+  font: inherit;
+  color: var(--ct-color-text);
+  background: var(--ct-color-surface);
+  border: 1px solid var(--ct-color-border);
+  border-radius: var(--ct-radius-sm);
+  padding: var(--ct-space-2) var(--ct-space-3);
+}
+
+.ct-field__control[aria-invalid="true"] {
+  border-color: var(--ct-color-danger);
+}
+
+textarea.ct-field__control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.ct-field__hint {
+  font-size: var(--ct-font-size-xs);
+  color: var(--ct-color-text-muted);
+}
+
+.ct-field__error {
+  font-size: var(--ct-font-size-xs);
+  color: var(--ct-color-danger);
+}
+
+/* StatusMessage */
+.ct-status {
+  border-radius: var(--ct-radius-md);
+  padding: var(--ct-space-4);
+  background: var(--ct-color-surface);
+  border: 1px dashed var(--ct-color-border);
+  color: var(--ct-color-text-muted);
+  text-align: center;
+}
+
+.ct-status--error {
+  border-style: solid;
+  border-color: var(--ct-color-danger);
+  background: var(--ct-color-danger-soft);
+  color: var(--ct-color-danger);
+}
+
+.ct-status--success {
+  border-style: solid;
+  border-color: var(--ct-color-success);
+  background: var(--ct-color-success-soft);
+  color: var(--ct-color-success);
+}
+
+.ct-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

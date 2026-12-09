@@ -1,0 +1,48 @@
+/*
+ * team-web-standards 1.0.0 — Contoso design tokens
+ * Owner: Contoso Design System team. Do not edit in application repositories.
+ * Request changes through a pull request to the team-web-standards plugin.
+ */
+:root {
+  --ct-color-brand: #2f3fb8;
+  --ct-color-brand-strong: #1f2a87;
+  --ct-color-brand-soft: #e8eafc;
+  --ct-color-accent: #0f7d6e;
+  --ct-color-accent-soft: #e3f5f2;
+  --ct-color-bg: #f4f5fa;
+  --ct-color-surface: #ffffff;
+  --ct-color-border: #d9dce6;
+  --ct-color-text: #1b1f2a;
+  --ct-color-text-muted: #545b6e;
+  --ct-color-text-inverse: #ffffff;
+  --ct-color-danger: #b42318;
+  --ct-color-danger-soft: #fdecea;
+  --ct-color-success: #127a3e;
+  --ct-color-success-soft: #e7f6ec;
+  --ct-color-focus: #f5a524;
+
+  --ct-font-family: "Segoe UI", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --ct-font-size-xs: 0.75rem;
+  --ct-font-size-sm: 0.875rem;
+  --ct-font-size-md: 1rem;
+  --ct-font-size-lg: 1.25rem;
+  --ct-font-size-xl: 1.75rem;
+  --ct-font-weight-regular: 400;
+  --ct-font-weight-bold: 600;
+  --ct-line-height: 1.6;
+
+  --ct-space-1: 4px;
+  --ct-space-2: 8px;
+  --ct-space-3: 12px;
+  --ct-space-4: 16px;
+  --ct-space-5: 24px;
+  --ct-space-6: 32px;
+  --ct-space-7: 48px;
+
+  --ct-radius-sm: 6px;
+  --ct-radius-md: 12px;
+  --ct-radius-pill: 999px;
+  --ct-shadow-card: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 12px rgb(16 24 40 / 6%);
+  --ct-focus-ring: 0 0 0 3px var(--ct-color-focus);
+  --ct-content-width: 960px;
+}

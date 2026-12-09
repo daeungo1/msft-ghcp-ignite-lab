@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SPEC_KIT_REF: v1.4.9
+
+jobs:
+  plugin:
+    name: Plugin and lab tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate marketplace, plugin, and preset
+        run: python scripts/validate-marketplace.py
+      - name: Plugin self-tests (hooks, scaffold, Team Check)
+        run: node --test plugins/team-web-standards/tests/plugin.test.mjs
+      - name: Lab consistency tests
+        run: node --test scripts/tests/lab.test.mjs
+
+  starter:
+    name: Golden path starter builds and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Scaffold a fresh starter
+        run: node plugins/team-web-standards/skills/team-starter/scripts/scaffold.mjs "$RUNNER_TEMP/starter" --name "CI Starter"
+      - name: Install, test, build
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          npm run setup
+          npm run test:api
+          npm run test:web
+          npm run build
+
+  reference:
+    name: Reference Team Notice app scores 12/12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install, test, build
+        working-directory: reference/team-notice
+        run: |
+          npm run setup
+          npm run test:api
+          npm run test:web
+          npm run build
+      - name: Team Check (strict, runs pytest and Vitest)
+        run: node plugins/team-web-standards/skills/team-check/scripts/check.mjs reference/team-notice --strict
+
+  lab-flow:
+    name: Lab commands with Spec Kit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install Spec Kit
+        run: uv tool install specify-cli --from "git+https://github.com/github/spec-kit.git@${SPEC_KIT_REF}"
+      - name: hol setup and doctor
+        run: |
+          node scripts/hol.mjs setup
+          node scripts/hol.mjs doctor
+      - name: Run A stand-in, then hol park
+        run: |
+          mkdir -p workspace/web && printf '<html><body>notice</body></html>\n' > workspace/web/index.html
+          node scripts/hol.mjs park run-a
+          test -f .runs/run-a/web/index.html
+          test "$(ls -A workspace | sort | tr '\n' ' ')" = ".git REQUIREMENT.md "
+      - name: hol init installs Spec Kit with the team preset
+        run: |
+          node scripts/hol.mjs init
+          grep -q "team-web-standards" workspace/.specify/memory/constitution.md
+          test -f workspace/.github/skills/speckit-specify/SKILL.md
+          cd workspace
+          specify preset list
+          specify preset resolve plan-template | tee "$RUNNER_TEMP/plan-resolve.txt"
+          grep -q "team-web-standards" "$RUNNER_TEMP/plan-resolve.txt"
+      - name: hol checkpoint app, then compare Run A and Run B
+        run: |
+          node scripts/hol.mjs checkpoint app
+          node scripts/hol.mjs compare | tee "$RUNNER_TEMP/compare.txt"
+          grep -q "B 12/12" "$RUNNER_TEMP/compare.txt"

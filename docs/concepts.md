@@ -1,0 +1,107 @@
+# Concepts — Spec Kit × Team Plugin
+
+## 한 문장
+
+**Spec Kit은 무엇을 만들지를, Team Plugin은 어떻게 만들지를 고정합니다.**
+둘을 합치면 누가 요청해도 같은 stack, 같은 구조, 같은 화면, 같은 품질 기준의 결과가 나옵니다.
+
+![Spec Kit 단계마다 Team Plugin이 개입하는 지점과 안내·강제·조직 3단 통제](images/harness-layers.svg)
+
+## 왜 Harness가 필요한가
+
+요즘 model은 요구사항만 받아도 돌아가는 앱을 만듭니다. 문제는 결과가 **사람마다, 실행마다**
+다르다는 점입니다. Next.js, Express, Flask, 단일 HTML이 섞이고 port, 폴더 구조, 오류 형식,
+디자인이 제각각입니다. 각각은 합리적인 선택이지만 **우리 팀 표준**은 아닙니다. Model은 우리
+팀 표준을 알 수 없습니다.
+
+Harness는 model에게 팀 표준을 주고(안내), 표준을 벗어나는 행동을 막고(강제), 결과를 같은
+기준으로 판정(검증)하는 장치입니다.
+
+## 세 layer
+
+| Layer | Owner | 담당 | 이 lab에서 |
+|---|---|---|---|
+| Spec Kit core | `github/spec-kit` | 개발 절차: constitution → specify → plan → tasks → implement | `specify init --integration copilot` |
+| Team Plugin | 팀 Platform/Architecture 그룹 | 팀 표준: stack, 구조, UI, 품질 기준, guardrail | `team-web-standards` |
+| Project | 각 저장소 | domain 요구사항, 수용 기준, 코드 | `workspace/` |
+
+세 layer를 분리하면 Spec Kit update, 팀 표준 release, 프로젝트 변경을 서로 독립적으로
+관리할 수 있습니다. Team Plugin은 Spec Kit을 fork하지 않고 공식 확장 지점인 **preset**으로
+template만 바꿉니다.
+
+## 3단 통제
+
+### 1단 안내
+
+Model이 읽고 따르기를 기대하는 장치입니다. 대부분의 수렴이 여기서 일어나지만 가끔 샙니다.
+
+| 장치 | 위치 | 역할 |
+|---|---|---|
+| Spec Kit preset | `speckit-preset/` | constitution 배치, plan/tasks template에 팀 기본값 |
+| Skills | `skills/team-starter`, `skills/team-ui` | Team Profile, golden path, UI 규칙 |
+| Instructions | starter의 `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | 파일 경로별 지속 규칙 (`applyTo`) |
+| Agent | `team-reviewer` | 독립 context의 리뷰 |
+
+### 2단 강제
+
+Script가 같은 입력에 같은 판정을 냅니다. 안내가 샌 것을 잡습니다.
+
+| 장치 | 시점 | 동작 |
+|---|---|---|
+| `preToolUse` hook | tool 실행 전 | 위험 명령, 미승인 package, 다른 generator, 팀 소유 파일 편집 차단 |
+| `postToolUse` hook | 파일 편집 후 | `any`, raw color, 직접 `fetch`, `HTTPException`을 agent에게 즉시 알림 |
+| Team Check | 완료 시, CI | 12항목 점수. `--strict`로 CI gate |
+
+### 3단 조직 통제
+
+누가 어떤 표준을 쓰는지 조직 차원에서 정합니다. 60분 lab에서는 설명만 합니다.
+
+| 장치 | 내용 |
+|---|---|
+| Marketplace | 조직 저장소 하나가 승인된 plugin 목록 |
+| Plugin version | 표준 변경은 version up → `copilot plugin update` |
+| 저장소 기본값 | 프로젝트의 `.github/copilot/settings.json`에 `extraKnownMarketplaces`, `enabledPlugins` |
+| Enterprise policy | Copilot policy, managed settings로 plugin과 marketplace 허용 범위 관리 |
+
+프로젝트 저장소에 팀 plugin을 기본으로 켜는 예입니다.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ghcp-ignite-lab": { "source": { "source": "github", "repo": "daeungo1/msft-ghcp-ignite-lab" } }
+  },
+  "enabledPlugins": {
+    "team-web-standards@ghcp-ignite-lab": true
+  }
+}
+```
+
+> 필드 형식은 client version에 따라 바뀔 수 있습니다. 적용 전
+> [VS Code agent plugins](https://code.visualstudio.com/docs/copilot/customization/agent-plugins)
+> 문서를 확인하세요.
+
+## Team Check 12항목
+
+| # | 항목 | 판정 |
+|---|---|---|
+| 01 | Frontend stack | React, Vite, TypeScript strict, `any`·`innerHTML`·`eval`·secret 없음 |
+| 02 | Backend stack | FastAPI, SQLAlchemy, SQLite |
+| 03 | Runtime 하한 | Node.js 22+, Python 3.12+, `.nvmrc` |
+| 04 | 승인 패키지 | npm, Python 의존성이 승인 목록 안 |
+| 05 | Domain 구조 | `backend/app/<domain>/`, `frontend/src/features/<domain>/` |
+| 06 | Port와 기동 | 5173, 8000, 루트 `npm run dev` |
+| 07 | Error 형식 | `{"error": {"code", "message"}}`, `HTTPException` 직접 사용 없음 |
+| 08 | API client | `shared/api/client.ts` 밖에서 `fetch` 없음 |
+| 09 | Design token | `tokens.css` = 팀 배포본, raw color 없음 |
+| 10 | UI 표준 | AppShell, StatusMessage, 접근성 기본 |
+| 11 | 테스트 | 기능 테스트 존재, pytest·Vitest 통과 |
+| 12 | Spec 추적성 | spec, plan, tasks, 미완료 task 0, README |
+
+Run A가 낮은 점수를 받는 이유는 품질이 나빠서가 아니라 **팀 표준을 알 수 없었기 때문**입니다.
+비교 기준을 "우리 팀 표준에 맞는가"로 두면 대비가 실행마다 안정적으로 재현됩니다.
+
+## Model 선택
+
+Run A와 Run B는 같은 model을 씁니다. 기본은 **Copilot Fusion Standard**, 사용할 수 없으면
+**Auto**입니다. Agent와 skill 파일에는 model 이름을 고정하지 않습니다. Model availability는
+plan과 조직 policy에 따라 달라지기 때문입니다.
