@@ -1,6 +1,6 @@
 {
   "name": "GHCP Ignite Lab — Team Harness",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:4-24-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
     "ghcr.io/devcontainers/features/github-cli:1": {}
