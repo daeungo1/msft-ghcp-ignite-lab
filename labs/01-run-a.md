@@ -1,3 +1,7 @@
+---
+description: 하네스 없이 Agent Control Tower를 만들고 Run A 결과를 보관합니다.
+---
+
 # 01 · Run A — Harness 없이 만들기 (5–15분)
 
 | 항목 | 내용 |
@@ -32,7 +36,7 @@ Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Age
 리허설에서는 약 4분 걸렸습니다.
 
 ```text
-data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
+data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
 ```
 
 Copilot이 tool 실행 승인을 물으면 **Allow (this session)** 를 선택합니다.
@@ -64,8 +68,8 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 hol park run-a
 ```
 
-Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하기 위해서입니다.
-결과는 `.runs/run-a/`에 남고 Lab 05에서 비교합니다.
+Run A의 코드와 실제로 사용한 데이터는 `.runs/run-a/`에 보관합니다. Run B는
+원본 CSV로 다시 준비한 workspace에서 시작하고, 두 결과는 Lab 05에서 비교합니다.
 
 ## 확인
 
@@ -85,8 +89,8 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 | 증상 | 조치 |
 |---|---|
 | 12분이 지나도 끝나지 않음 | 그대로 두고 `hol park run-a`로 보관합니다. 미완성도 비교 대상입니다 |
-| `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다 |
-| 실수로 두 번 보관 | `hol park run-a --force` |
+| `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다. 복구 경로가 출력되면 먼저 그 폴더를 확인합니다 |
+| `run-a` 보관본이 이미 있음 | 기존 결과를 남기려면 다른 이름으로 보관합니다. 덮어쓰려는 경우에만 `hol park run-a --force`를 사용합니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: 같은 prompt를 `copilot` 입력창에 넣습니다.

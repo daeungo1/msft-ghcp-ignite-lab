@@ -1,3 +1,7 @@
+---
+description: 하네스 유무에 따른 데모 결과와 비용을 같은 기준으로 기록합니다.
+---
+
 # 리허설 기록
 
 60분 설계의 시간과 점수는 가정입니다. 행사 전 리허설로 실측해 진행표와 가이드를 보정합니다.
@@ -7,8 +11,8 @@ Run A(GPT-6.1 Sol)와 Run B(MAI Code 2 또는 Copilot Fusion High)를 각각 **3
 ## 측정 방법
 
 1. 새 codespace에서 Lab 00–05를 진행합니다.
-2. Run A 완료 후 `hol park run-a-<n>`, Run B 완료 후 `hol compare .runs/run-a-<n> .`
-3. `hol report --fast`가 출력한 `HOL-RESULT` 줄을 `results.txt`에 모읍니다.
+2. Run A 완료 후 `hol park run-a`, Run B 완료 후 `hol compare`를 실행합니다.
+3. `hol report`가 출력한 `HOL-RESULT` 줄을 `results.txt`에 모읍니다. `mode=static` 결과는 실제 테스트를 포함한 점수와 별도로 봅니다.
 4. 각 구간의 시작·종료 시각, 사용한 AI credits(Copilot CLI는 `/usage`)를 아래 표에 적습니다.
 5. 회차가 쌓이면 `hol tally results.txt`로 분포를 봅니다. 행사 당일 30명 결과도 같은 명령으로 봅니다.
 

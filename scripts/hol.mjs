@@ -5,7 +5,7 @@
 // hol: GHCP Ignite Lab helper. Run `hol help` for commands.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,10 +17,9 @@ const REFERENCE = join(LAB_ROOT, 'reference', 'agent-control-tower');
 const SPEC_DIR = '001-agent-control-tower';
 const LAB_DATA = join(LAB_ROOT, 'lab', 'data');
 const LAB_PLUGIN = join(LAB_ROOT, 'plugins', 'team-web-standards');
-/** Lab inputs that stay in workspace between runs: the requirement and its CSV source data. */
+/** Lab inputs restored from the original fixture between runs. */
 const LAB_INPUTS = ['data'];
 const KEEP_IN_WORKSPACE = new Set([...LAB_INPUTS, '.git', '.vscode']);
-const CHECK_COUNT = 12;
 /** The team preset declares speckit_version >=1.4.0; the lab pins v1.4.9. */
 const MIN_SPEC_KIT = '1.4.0';
 const PLUGIN_NAME = 'team-web-standards';
@@ -265,7 +264,7 @@ function setup() {
 }
 
 function park(name, force) {
-  if (!name || !/^[\w.-]+$/.test(name)) {
+  if (!name || !/^\w+(?:[.-][\w-]+)*$/.test(name)) {
     fail('사용법: hol park <이름>   예: hol park run-a');
     process.exitCode = 1;
     return;
@@ -276,34 +275,73 @@ function park(name, force) {
     return;
   }
   const destination = join(RUNS, name);
-  if (existsSync(destination)) {
-    if (!force) {
-      fail(`${relative(LAB_ROOT, destination)}이 이미 있습니다. 덮어쓰려면 hol park ${name} --force`);
-      process.exitCode = 1;
-      return;
-    }
-    rmSync(destination, { recursive: true, force: true });
-  }
-  mkdirSync(destination, { recursive: true });
-  try {
-    for (const entry of [...entries, '.git']) {
-      if (existsSync(join(WORKSPACE, entry))) {
-        renameSync(join(WORKSPACE, entry), join(destination, entry));
-      }
-    }
-  } catch (error) {
-    fail(`옮기지 못했습니다: ${error.message}. 실행 중인 dev server(Ctrl+C)를 멈춘 뒤 다시 실행하세요.`);
+  if (existsSync(destination) && !force) {
+    fail(`${relative(LAB_ROOT, destination)}이 이미 있습니다. 기존 결과를 남기려면 다른 이름을 쓰세요.`);
     process.exitCode = 1;
     return;
   }
-  for (const input of LAB_INPUTS) {
-    if (existsSync(join(WORKSPACE, input))) {
-      cpSync(join(WORKSPACE, input), join(destination, input), { recursive: true });
+
+  let staging;
+  let keepStaging = false;
+  const moves = [];
+  function move(from, to) {
+    renameSync(from, to);
+    moves.push([from, to]);
+  }
+  try {
+    mkdirSync(RUNS, { recursive: true });
+    if (!lstatSync(RUNS).isDirectory()) {
+      throw new Error('.runs는 실제 디렉터리여야 합니다.');
+    }
+    staging = mkdtempSync(join(RUNS, '.park-'));
+    const archived = join(staging, 'archive');
+    const next = join(staging, 'next-workspace');
+    mkdirSync(archived);
+    mkdirSync(next);
+    cpSync(LAB_DATA, join(next, 'data'), { recursive: true });
+    if (!existsSync(join(next, 'data', 'agents.csv'))) {
+      throw new Error('lab/data/agents.csv가 없습니다.');
+    }
+    gitInit(next);
+    if (!existsSync(join(next, '.git')) || !run('git', ['rev-parse', '--verify', 'HEAD'], { cwd: next }).ok) {
+      throw new Error('새 workspace의 Git 초기화에 실패했습니다.');
+    }
+    for (const entry of [...entries, ...LAB_INPUTS, '.git']) {
+      const source = join(WORKSPACE, entry);
+      if (existsSync(source)) move(source, join(archived, entry));
+    }
+    for (const entry of readdirSync(next)) {
+      move(join(next, entry), join(WORKSPACE, entry));
+    }
+    if (existsSync(destination)) {
+      if (!force) throw new Error(`${relative(LAB_ROOT, destination)}이 이미 있습니다.`);
+      move(destination, join(staging, 'previous'));
+    }
+    move(archived, destination);
+  } catch (error) {
+    for (const [from, to] of moves.reverse()) {
+      try {
+        renameSync(to, from);
+      } catch (restoreError) {
+        keepStaging = true;
+        fail(`복구하지 못했습니다: ${restoreError.message}`);
+      }
+    }
+    fail(`보관하지 못했습니다: ${error.message}`);
+    if (keepStaging) fail(`다시 실행하기 전에 복구할 파일을 확인하세요: ${staging}`);
+    process.exitCode = 1;
+    return;
+  } finally {
+    if (staging && !keepStaging) {
+      try {
+        rmSync(staging, { recursive: true, force: true });
+      } catch (error) {
+        warn(`임시 보관 폴더를 정리하지 못했습니다: ${error.message}`);
+      }
     }
   }
-  gitInit(WORKSPACE);
   ok(`${entries.length}개 항목을 ${relative(LAB_ROOT, destination)}로 옮겼습니다.`);
-  ok('workspace를 처음 상태(data/만 있음)로 되돌렸습니다.');
+  ok('workspace를 원본 data/로 초기화했습니다.');
 }
 
 function init() {
@@ -383,6 +421,17 @@ async function check(target, extra) {
   process.exitCode = result.status ?? 1;
 }
 
+function scoreChecks(runChecks, directory, runTests) {
+  const rows = runChecks(directory, { runTests }).map((result, index) => ({
+    number: String(index + 1).padStart(2, '0'),
+    title: result.title,
+    status: !runTests && result.id === 'tests' ? 'SKIP' : result.pass ? 'PASS' : 'FAIL',
+  }));
+  const failed = rows.filter((row) => row.status === 'FAIL').map((row) => row.number);
+  const passed = rows.filter((row) => row.status === 'PASS').length;
+  return { rows, failed, score: `${passed}/${passed + failed.length}`, mode: runTests ? 'verified' : 'static' };
+}
+
 async function compare(left, right, runTests) {
   const plugin = findPlugin();
   const { runChecks, loadProfile } = await loadRules(plugin.root);
@@ -396,27 +445,24 @@ async function compare(left, right, runTests) {
     }
   }
   const profile = loadProfile();
-  const resultsA = runChecks(a, { runTests });
-  const resultsB = runChecks(b, { runTests });
+  const resultsA = scoreChecks(runChecks, a, runTests);
+  const resultsB = scoreChecks(runChecks, b, runTests);
   const nameA = relative(LAB_ROOT, a) || a;
   const nameB = relative(LAB_ROOT, b) || b;
-  const mark = (pass) => (pass ? color('32', 'PASS') : color('31', 'FAIL'));
-  console.log(`Team Check 비교 — ${profile.name} ${profile.version}\n`);
+  const mark = (status) => color({ PASS: '32', FAIL: '31', SKIP: '33' }[status], status);
+  console.log(`Team Check 비교 — ${profile.name} ${profile.version} (mode=${resultsA.mode})\n`);
   console.log(`      A: ${nameA}\n      B: ${nameB}\n`);
   console.log(' #   A     B     항목');
-  resultsA.forEach((result, index) => {
-    console.log(`${String(index + 1).padStart(2, '0')}  ${mark(result.pass)}  ${mark(resultsB[index].pass)}  ${result.title}`);
+  resultsA.rows.forEach((row, index) => {
+    console.log(`${row.number}  ${mark(row.status)}  ${mark(resultsB.rows[index].status)}  ${row.title}`);
   });
-  const score = (results) => results.filter((result) => result.pass).length;
-  console.log(`\n점수  A ${score(resultsA)}/${CHECK_COUNT}   B ${score(resultsB)}/${CHECK_COUNT}`);
-  console.log('\n결과를 facilitator에게 보내려면: hol report');
+  console.log(`\n점수  A ${resultsA.score}   B ${resultsB.score}`);
+  console.log(`\n결과를 facilitator에게 보내려면: hol report${runTests ? '' : ' --fast'}`);
 }
 
 /** One line per run that a participant pastes into the class chat; `hol tally` reads them back. */
-function resultLine(run, results) {
-  const failed = results.flatMap((result, index) => (result.pass ? [] : [String(index + 1).padStart(2, '0')]));
-  const score = results.length - failed.length;
-  return `HOL-RESULT run=${run} score=${score}/${results.length} fail=${failed.length ? failed.join(',') : '-'}`;
+function resultLine(run, { failed, score, mode }) {
+  return `HOL-RESULT run=${run} score=${score} fail=${failed.length ? failed.join(',') : '-'} mode=${mode}`;
 }
 
 async function report(runTests) {
@@ -432,7 +478,7 @@ async function report(runTests) {
   }
   console.log('아래 줄을 그대로 복사해 실습 채팅에 붙여 넣으세요.\n');
   for (const [run, directory] of runs) {
-    console.log(resultLine(run, runChecks(directory, { runTests })));
+    console.log(resultLine(run, scoreChecks(runChecks, directory, runTests)));
   }
 }
 
@@ -449,20 +495,19 @@ function tally(file) {
     process.exitCode = 1;
     return;
   }
-  const pattern = /HOL-RESULT run=([AB]) score=(\d+)\/(\d+) fail=([\d,-]+)/g;
-  const byRun = { A: [], B: [] };
-  for (const match of readFileSync(file, 'utf8').matchAll(pattern)) {
-    byRun[match[1]].push({ score: Number(match[2]), total: Number(match[3]), failed: match[4] === '-' ? [] : match[4].split(',') });
+  const pattern = /HOL-RESULT run=([AB]) score=(\d+)\/(\d+) fail=([\d,-]+)(?: mode=(verified|static)\b|(?! mode=))/g;
+  const groups = new Map();
+  for (const [, run, score, max, failList, mode = 'legacy'] of readFileSync(file, 'utf8').matchAll(pattern)) {
+    const key = `${run}:${mode}:${max}`;
+    const group = groups.get(key) ?? { run, mode, total: Number(max), rows: [] };
+    group.rows.push({ score: Number(score), failed: failList === '-' ? [] : failList.split(',') });
+    groups.set(key, group);
   }
-  for (const run of ['A', 'B']) {
-    const rows = byRun[run];
-    if (rows.length === 0) {
-      continue;
-    }
-    const total = rows[0].total;
+  for (const key of [...groups.keys()].sort()) {
+    const { run, mode, total, rows } = groups.get(key);
     const scores = rows.map((row) => row.score);
     const atLeast10 = scores.filter((score) => score >= 10).length;
-    console.log(`\nRun ${run}  n=${rows.length}  중앙값 ${median(scores)}/${total}  최소 ${Math.min(...scores)}  최대 ${Math.max(...scores)}  10점 이상 ${atLeast10}명 (${Math.round((atLeast10 / rows.length) * 100)}%)`);
+    console.log(`\nRun ${run}  n=${rows.length}  중앙값 ${median(scores)}/${total}  최소 ${Math.min(...scores)}  최대 ${Math.max(...scores)}  10점 이상 ${atLeast10}명 (${Math.round((atLeast10 / rows.length) * 100)}%)  mode=${mode}`);
     for (let score = total; score >= Math.min(...scores); score -= 1) {
       const count = scores.filter((value) => value === score).length;
       console.log(`  ${String(score).padStart(2)} | ${'█'.repeat(count)}${count ? ` ${count}` : ''}`);
@@ -478,7 +523,7 @@ function tally(file) {
       console.log(`  자주 실패한 항목: ${top.map(([item, count]) => `#${item} (${count}명)`).join(', ')}`);
     }
   }
-  if (byRun.A.length === 0 && byRun.B.length === 0) {
+  if (groups.size === 0) {
     warn('HOL-RESULT 줄을 찾지 못했습니다.');
   }
 }
@@ -524,6 +569,7 @@ function help() {
   hol check [폴더]        Team Check 12항목 (기본: workspace, --fast 로 테스트 실행 생략)
   hol compare [A] [B]     두 결과를 나란히 비교 (기본: .runs/run-a 와 workspace)
   hol report              실습 채팅에 붙여 넣을 결과 한 줄 (Run A, Run B)
+                          compare/report의 --fast는 테스트 항목을 점수에서 제외
   hol tally <파일>        (facilitator) 모은 결과 줄로 점수 분포와 자주 실패한 항목
   hol checkpoint plan     완성된 spec.md, plan.md로 합류
   hol checkpoint app      완성된 앱으로 합류 (구현이 늦을 때)

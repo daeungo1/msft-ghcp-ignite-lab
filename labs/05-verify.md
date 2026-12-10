@@ -1,3 +1,7 @@
+---
+description: Agent Control Tower 화면과 Team Check 점수를 확인하고 두 Run을 비교합니다.
+---
+
 # 05 · 확인과 비교 (33–48분)
 
 | 항목 | 내용 |
@@ -66,13 +70,16 @@ Run A가 못 만든 것이 아닙니다. **우리 팀 표준을 알 수 없었�
 이어서 결과 한 줄을 만들어 실습 채팅에 붙여 넣습니다.
 
 ```bash
-hol report --fast
+hol report
 ```
 
 ```text
-HOL-RESULT run=A score=2/12 fail=01,02,03,05,06,07,08,09,10,12
-HOL-RESULT run=B score=11/12 fail=11
+HOL-RESULT run=A score=2/12 fail=01,02,03,05,06,07,08,09,10,12 mode=verified
+HOL-RESULT run=B score=11/12 fail=11 mode=verified
 ```
+
+기본 비교와 제출은 같은 방식으로 채점합니다. 시간이 부족하면 두 명령 모두에 `--fast`를
+붙입니다. 이 경우 11번 테스트 항목은 점수에서 빠지고, `mode=static` 결과는 따로 집계됩니다.
 
 Facilitator가 모아서 `hol tally`로 반 전체 분포를 보여 줍니다
 ([labs/README](README.md#30명이-함께-볼-결과)).
@@ -110,7 +117,8 @@ Chat의 agent picker에서 **team-reviewer**를 고르고 `리뷰해줘`를 입�
 
 ## 확인
 
-* briefing의 원인과 조치, 근거 보기 이동, 기간·부서 전환, 조치 목록이 화면에서 동작한다
+* briefing에서 원인과 조치를 확인하고, 근거 보기로 agent 표에 이동한다
+* 비용 도면에서 부서를 펼친 뒤 전체 보기로 돌아온다
 * `hol check` 점수와 FAIL 항목의 이유를 안다
 * `hol report` 한 줄을 채팅에 보냈다
 
