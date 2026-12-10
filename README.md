@@ -1,5 +1,5 @@
 ---
-description: GitHub Copilot으로 팀 개발 표준을 적용하고, 작업에 맞는 모델과 추론 강도를 선택해 결과·시간·사용량을 검증하는 60분 실습 워크숍입니다.
+description: GitHub Copilot으로 구현 전에 계획을 검토하고, 반복되는 리뷰 지적을 팀 규칙과 자동 검사로 옮기며, 작업에 맞는 모델을 고르는 60분 실습입니다.
 ---
 
 # GHCP Ignite Lab — Team Harness 60분
@@ -7,34 +7,32 @@ description: GitHub Copilot으로 팀 개발 표준을 적용하고, 작업에 �
 [![CI](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1)
 
-> **GitHub Copilot으로 우리 팀 방식대로 개발하고, 작업에 맞는 모델을 고르는 60분 실습입니다.**
+> **Copilot이 만든 코드, PR을 열기 전에 무엇을 확인할까요?**
 
-**Agent Control Tower**를 만들며, Copilot에 기능을 요청하는 데서 끝내지 않고 **팀 표준을
-전달하고 결과를 검증하는 개발 흐름**을 익힙니다. Spec Kit으로 요구사항을 명세·계획·작업으로
-나누고, Team Plugin으로 팀의 기술 스택·UI·테스트 기준을 적용합니다. 반복해서 어긋나는 기준은
-개별 결과만 고치는 대신 팀의 시작 코드, 규칙 또는 자동 검사에 반영할 수 있습니다.
+앱이 잘 돌아가도 팀의 API 오류 형식을 따르지 않거나, 테스트가 빠져 있으면 리뷰에서 다시 손봐야
+합니다. 이 60분 실습에서는 **Agent Control Tower**를 만들면서 코드가 쌓이기 전에 계획을 검토하고,
+매번 설명하는 팀 규칙은 시작 코드와 자동 검사로 옮기는 방법을 익힙니다.
 
-같은 요청과 CSV로 두 번 만들어 보는 것은 이 흐름을 체험하기 위한 방법입니다. Run A는 Copilot의
-기본 기능과 **GPT-6.1 Terra/High**, Run B는 **Copilot Fusion/High와 팀 하네스**(시작 코드·규칙·검사)를
-사용합니다. **실제 기능, 개발 표준 준수, 시간, AI credits**를 나누어 보고 다음 작업에 어떤
-모델과 추론 강도(effort)를 쓸지 판단합니다.
+같은 요청과 CSV로 두 앱을 직접 만듭니다. Run A는 **GPT-6.1 Terra/High**가 구현 방식을 고르고,
+Run B는 **Copilot Fusion/High**가 Spec Kit의 계획과 Team Plugin의 기준을 따라 구현합니다.
+두 앱을 직접 열어 보고 테스트, 표준 준수, 시간, AI credits를 비교해 다음 작업에 쓸 모델과
+추론 강도(effort)를 판단합니다.
 
 **▶ 참가자용 Lab guide: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>** (타이머, 진행 체크, 명령 복사)
 
 ![같은 한 줄 요청과 data/로 Run A는 실행마다 stack과 화면이 제각각이고, Run B는 팀 공통 Spec을 바닥으로 깔고 시작한다](docs/images/ab-experiment.svg)
 
-## 무엇을 경험하나
+## 실무에 가져갈 것
 
-| 시점 | 참가자가 보는 것 |
+| 개발 중 마주치는 상황 | 실습에서 해 보는 방법 |
 |---|---|
-| Run A 확인 | 하네스 없이 만든 앱도 동작한다. 스택, 구조, 브리핑 방식은 모델이 정한다 |
-| 계획 확인 | plan.md에 우리 팀 스택과 insight builder 표(수용 기준 · 조건 · builder · 근거 widget)가 있다 |
-| 구현 확인 | 같은 팀 기준으로 만든 결과물을 직접 열어 보고 `hol compare` 점수를 비교한다 |
-| 표준 변경 시연 | 플러그인 버전이 바뀌면 개발 표준 준수 검사에서 차이를 확인한다 |
+| Copilot이 의도와 다른 방향으로 구현한다 | Spec Kit으로 명세·계획·작업을 나누고, 코드가 생기기 전에 기술 선택과 테스트할 조건을 검토합니다. |
+| 리뷰에서 같은 폴더 구조·오류 형식·UI 규칙을 반복해서 설명한다 | Team Plugin으로 기준과 재사용할 시작 코드를 제공하고, 자동으로 판정할 수 있는 항목은 검사에 맡깁니다. |
+| 실행은 되는데 무엇을 더 확인할지 모르겠다 | 브라우저에서는 기능을, 테스트에서는 기대 동작을, `hol compare`에서는 팀 규칙을 확인합니다. |
+| 모델을 바꿀 만큼 차이가 있는지 판단하기 어렵다 | 동작과 표준을 충족했는지 먼저 보고, 실행 시간과 AI credits까지 비교합니다. |
 
-> Team Plugin의 목적은 결과를 똑같이 만드는 것이 아닙니다. 팀이 합의한 품질 기준을
-> 모든 결과물의 **바닥(floor)** 으로 만드는 것입니다. 결과는 실행마다 다릅니다.
-> 검사에서 통과하지 못한 항목과 이유를 확인하고 수정할 수 있습니다.
+팀 하네스는 **Copilot이 공통으로 쓰는 시작 코드·규칙·검사**입니다. 모든 결과를 똑같이 만드는 대신,
+사람이 제품 요구사항과 설계에 더 집중할 수 있도록 반복 가능한 기준을 분리합니다.
 
 ## Codespaces 리허설 실측
 
