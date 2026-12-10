@@ -29,8 +29,9 @@ $ARGUMENTS
 7. When a gate fails, fix the code, not the test expectation, and run only that gate again.
 8. Finish with a report: each command you ran and its result line (passed counts, build, Team Check score).
 
-Use `AppShell` with the plan's `navigation` links. Keep the briefing and main canvas neutral; reserve the Blueprint
-visual treatment for the cost drawing. Verify all navigation links lead to real sections.
+Use `AppShell` with the plan's `navigation` links. Put the KPI group in the `Briefing` component's `overview` slot
+so the KPI row precedes the insight cards, without duplicating the cards. Use the starter's layout and neutral surfaces;
+reserve the Blueprint visual treatment for the cost drawing. Verify the navigation targets and visible section order.
 
 ## Do not
 

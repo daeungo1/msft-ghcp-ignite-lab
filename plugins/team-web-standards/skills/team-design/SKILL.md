@@ -94,6 +94,8 @@ AppShell width="wide" environment="SAMPLE DATA"   (navigation: 개요, 비용 �
 운영 화면은 `AppShell`의 `navigation`으로 현재 페이지의 섹션에 연결합니다. 넓은 화면에서는
 왼쪽 메뉴, 좁은 화면에서는 상단 링크로 보입니다. 헤더와 브리핑은 중립 배경을 사용하고
 강한 색과 도면 스타일은 상태 표시와 비용 도면에만 사용합니다.
+Agent Control Tower 실습에서는 `Briefing`의 `overview` 슬롯으로 한 문장 요약 바로 다음에
+KPI 4개를 놓고, 그 뒤에 우선순위 카드와 상세 위젯을 둡니다. 동일한 조치를 두 번 표시하지 않습니다.
 
 근거가 되는 widget에는 `id`(`widget-budget` 등)를 주고 insight와 조치가 그 id로 이동합니다.
 Control tower가 아닌 dashboard는 Briefing과 ACT NOW를 빼고 OVERVIEW부터 시작합니다.

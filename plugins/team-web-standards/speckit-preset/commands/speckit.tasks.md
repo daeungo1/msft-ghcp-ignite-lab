@@ -32,7 +32,7 @@ At most 12 tasks, one task per file or command, in this order and format
 ## Phase 3: Frontend (tests first)
 - [ ] T006 Write failing Vitest for AC… in frontend/src/features/<domain>/<domain>.test.tsx (headline, insight, KPI, blueprint, table, loading/empty/error)
 - [ ] T007 Add api.ts and use<Name>.ts in frontend/src/features/<domain>/
-- [ ] T008 Add <Name>.tsx (Briefing → KPIs → Blueprint → table; loading, empty, error with `StatusMessage`) and compose it in frontend/src/app/App.tsx
+- [ ] T008 Add <Name>.tsx (briefing headline → KPI overview slot → ranked insights → Blueprint → table; loading, empty, error with `StatusMessage`) and compose it with workspace navigation in frontend/src/app/App.tsx
 
 ## Phase 4: Gates
 - [ ] T009 Run `npm run build`; fix until it passes

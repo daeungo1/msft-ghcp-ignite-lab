@@ -120,7 +120,7 @@ import { ActionList, Briefing, EventStream, Timeseries, Widget, WidgetGroup } fr
 
 | Component | Props | 규칙 |
 |---|---|---|
-| `Briefing` | `headline`, `meta`, `insights`, `state`, `message`, `emptyText`, `kicker`(`00 · BRIEFING`), `title`(`오늘의 briefing`) | TemplateBar 바로 아래. headline 한 문장 → 수준별 개수 → `InsightCard` 목록(4·5개면 2 + 2·3 배치) |
+| `Briefing` | `headline`, `overview`(선택: 지표 그룹), `meta`, `insights`, `state`, `message`, `emptyText`, `kicker`, `title` | 요약 → `overview` KPI → 우선순위 카드. KPI를 전달하면 중립 배경과 간결한 카드 레이아웃을 적용합니다. |
 | `InsightCard` | `insight`(`{id, severity, title, detail, cause?, action?, evidence?}`), `evidenceLabel` | 제목(숫자) · 설명 · `원인` · `조치` · `근거 보기 →`. `article` |
 | `InsightBadge`, `INSIGHT_LABELS` | `severity` `alert`/`warn`/`good`/`info` | ▲ 위험 · ◆ 주의 · ✓ 개선 · ● 참고 |
 | `ActionList` | `label`, `items`(`{id, severity: 'alert'\|'warn', title, target, reason, action, evidence?}`), `emptyText`, `maxHeight` | 받은 순서(위험한 것부터) 그대로. 없으면 `정상` + `지금 조치할 일이 없습니다.` |

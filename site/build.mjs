@@ -92,6 +92,11 @@ function render(markdown, source, assets) {
         }
         return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${html}</h${depth}>\n`;
       },
+      strong({ tokens }) {
+        const html = this.parser.parseInline(tokens);
+        const badge = html.startsWith('입력할 곳:') ? 'input-label' : html.startsWith('예상 결과:') ? 'result-label' : '';
+        return badge ? `<strong class="${badge}">${html}</strong>` : `<strong>${html}</strong>`;
+      },
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
         const target = resolveLink(href, source, assets);
@@ -122,6 +127,17 @@ function render(markdown, source, assets) {
     /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/g,
     (_, kind) => `<blockquote class="callout callout--${kind.toLowerCase()}"><p class="callout__title">${kind}</p><p>`,
   );
+  if (bySource.get(source)?.lab) {
+    html = html.replace(
+      /<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g,
+      (section, id, heading, content) => {
+        if (id === '확인') return `<section class="step-result">${section}</section>`;
+        if (!/^(?:막혔을-때|추가-설명|지금-일어나는-일|대기-중-설명)/.test(id)) return section;
+        const label = heading.replace(/^<a[^>]*>#<\/a>/, '');
+        return `<details class="step-extra" id="${id}"><summary>${label}</summary>${content}</details>`;
+      },
+    );
+  }
   return { html, headings, ids, links };
 }
 

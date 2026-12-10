@@ -55,6 +55,20 @@
       checks[key] = box.checked;
       store.set(`hol-check:${page}`, checks);
       updateProgress();
+
+      function revealLinkedDetails() {
+        const hash = location.hash.slice(1);
+        if (!hash) return;
+        const target = [...document.querySelectorAll('details.step-extra[id], details.step-extra [id]')]
+          .find((element) => element.id === hash || encodeURIComponent(element.id) === hash);
+        const details = target?.closest('details.step-extra');
+        if (details) {
+          details.open = true;
+          target.scrollIntoView();
+        }
+      }
+      window.addEventListener('hashchange', revealLinkedDetails);
+      if (location.hash) revealLinkedDetails();
     });
     boxes.push(box);
   }
