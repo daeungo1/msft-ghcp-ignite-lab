@@ -86,20 +86,16 @@ a { color: var(--brand); }
 .theme-toggle, .timer button { white-space: nowrap; font: 600 13px var(--mono); color: var(--header-ink); background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 5px 10px; cursor: pointer; min-height: 32px; }
 .timer { display: flex; align-items: center; gap: 8px; font-family: var(--mono); }
 .timer__clock { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
-.timer__lab { font-size: 12px; opacity: 0.85; min-width: 11ch; }
 .timer[data-state='running'] .timer__toggle { background: rgba(255, 255, 255, 0.12); }
-.timer[data-late='true'] .timer__clock { color: #ffb4a8; }
 
 /* Frame */
 .frame { display: grid; grid-template-columns: 272px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
 .side { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow: auto; padding: 24px 12px 24px 20px; border-right: 1px solid var(--border); }
 .side__progress { margin: 0 0 12px; font: 600 12px var(--mono); color: var(--muted); }
 .side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.side a { display: grid; grid-template-columns: 1fr auto 16px; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.35; }
+.side a { display: grid; grid-template-columns: 1fr 16px; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.35; }
 .side a:hover { background: var(--surface-2); }
 .side a[aria-current='page'] { background: var(--brand); color: var(--brand-ink); font-weight: 700; }
-.side a[data-now='true']:not([aria-current='page']) { box-shadow: inset 3px 0 0 var(--warn); }
-.nav__time { font: 11px var(--mono); opacity: 0.7; }
 .nav__done { color: var(--ok); font-weight: 700; visibility: hidden; }
 .side a[data-done='true'] .nav__done { visibility: visible; }
 .side a[aria-current='page'] .nav__done { color: inherit; }
@@ -159,9 +155,7 @@ h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   .frame { grid-template-columns: 1fr; }
   .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
   .side ol { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
-  .nav__time { display: none; }
   .doc { padding: 20px 16px 40px; }
-  .timer__lab { display: none; }
   .top__org { display: none; }
 }
 

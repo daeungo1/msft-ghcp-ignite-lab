@@ -1,3 +1,7 @@
+---
+description: Spec Kit과 Team Plugin이 실습에서 어떤 기준을 설정하고 검사하는지 설명합니다.
+---
+
 # Concepts — Spec Kit × Team Plugin
 
 ## 한 문장
@@ -102,16 +106,16 @@ Script가 같은 입력에 같은 판정을 냅니다. 안내가 샌 것을 잡�
 Run A가 낮은 점수를 받는 이유는 품질이 나빠서가 아니라 **팀 표준을 알 수 없었기 때문**입니다.
 비교 기준을 "우리 팀 표준에 맞는가"로 두면 대비가 실행마다 안정적으로 재현됩니다.
 
-## Model 선택 — harness가 model 등급을 대신한다
+## 모델 선택과 하네스의 역할
 
-Run A는 가장 비싼 model(**GPT-6.1 Sol**)에 요구사항만 주고, Run B는 경제적 model(**MAI Code 2**
-또는 **Copilot Fusion, effort High**)에 Spec Kit과 Team Plugin을 붙입니다.
+Run A는 **GPT-6.1 Terra / High**에 요구사항만 주고, Run B는 **Copilot Fusion(Auto) / High**에
+Spec Kit과 Team Plugin을 붙입니다. Fusion을 쓸 수 없을 때는 **MAI Code 2**를 대안으로 씁니다.
 
 Model만 바꾼 실측에서는 경제적 model(MAI Code 2)이 같은 기능 4/4를 약 1/10 비용으로 만들었습니다
 (정가 기준 1/5). 여기에 harness를 더하면 기능뿐 아니라 **팀 표준까지** 바닥으로 깔립니다.
-리허설에서는 같은 한 줄 요청에서 Run B가 약 1/19 비용으로 팀 기준 점검 12/12와 Team Check 12/12, Run A는 위험 agent는 찾았지만 팀 기준 5/12, Team Check 1/12였습니다.
-시간은 실행마다 다르고, Run B의 시간에는 spec, plan, tasks, 테스트가 함께 만들어집니다. 측정값과 한계는
-[model comparison](model-comparison.md)에 있습니다.
+2026-12-10 Codespaces 실측 1회에서 Team Check는 A 1/12, B 12/12였고, 사용량은 각각
+16.51과 8.95 AI credits였습니다. 양쪽 모두 앱이 동작했습니다. 모델과 하네스를 함께 바꿨으며
+측정값과 한계는 [model comparison](model-comparison.md#2-codespaces-실측-terra-vs-fusion)에 있습니다.
 
 30명이 같은 Lab을 하면 점수는 한 값이 아니라 **분포**로 나옵니다. Model은 확률적이라 Run B도
 모두 12/12는 아닙니다. Harness가 하는 일은 분포를 위로 모으고, 남은 FAIL에 이름과 이유를 붙여
@@ -119,4 +123,4 @@ Model만 바꾼 실측에서는 경제적 model(MAI Code 2)이 같은 기능 4/4
 
 Agent와 skill 파일에는 model 이름을 고정하지 않습니다. Model availability는 plan과 조직 policy에
 따라 달라지기 때문입니다. Harness가 결정을 미리 해 두면 model이 할 일은 "결정"에서 "정해진 틀
-안의 구현"으로 줄어들고, 그만큼 작은 model로도 팀 수준의 결과가 나옵니다.
+안의 구현"으로 줄어듭니다.

@@ -29,6 +29,9 @@ $ARGUMENTS
 7. When a gate fails, fix the code, not the test expectation, and run only that gate again.
 8. Finish with a report: each command you ran and its result line (passed counts, build, Team Check score).
 
+Use `AppShell` with the plan's `navigation` links. Keep the briefing and main canvas neutral; reserve the Blueprint
+visual treatment for the cost drawing. Verify all navigation links lead to real sections.
+
 ## Do not
 
 - Install packages outside the team profile, or add a chart library.

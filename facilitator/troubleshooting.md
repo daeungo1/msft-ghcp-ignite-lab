@@ -1,3 +1,7 @@
+---
+description: Codespaces 실습 중 작업 폴더, 앱 실행과 Team Check 문제를 해결합니다.
+---
+
 # Troubleshooting
 
 | 증상 | 원인 | 조치 |
@@ -14,14 +18,15 @@
 | (로컬 Windows) `/speckit-*` script가 `exit 9009`로 실패 | Spec Kit PowerShell script가 부르는 `python3`가 Microsoft Store 실행 별칭(stub)으로 연결됨 | **설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭**에서 `python.exe`, `python3.exe` 별칭을 끄고 새 terminal. Codespaces에서는 발생하지 않음 |
 | plan.md에 팀 stack이 없음 | preset 없이 init됨 | `hol init` 재실행 후 `/speckit-plan` 재실행 |
 | Hook 메시지가 전혀 안 보임 | 차단할 일이 없었을 수 있음 | Lab 05의 Chart.js 요청으로 확인. 그래도 없으면 plugin enabled 여부 확인 |
-| `npm run dev`에서 5173 사용 중 | Run A 서버가 남음 | Run A를 실행한 terminal에서 `Ctrl+C`, 또는 그 terminal을 닫음 |
+| `npm`이 루트 `package.json`을 못 찾음 | 앱 폴더가 아닌 저장소 루트에서 실행 | [Lab 05: 두 앱을 다시 열기](../labs/05-verify.md#두-앱을-다시-열기)에서 현재 폴더에 맞는 명령을 선택 |
+| 웹 포트가 사용 중 | 앞서 실행한 앱과 포트가 겹침 | 먼저 실행한 앱의 터미널에서 `Ctrl+C`. Run A 포트는 생성된 README를 확인 |
 | 화면에 "서버에 연결할 수 없습니다" | API가 Vite보다 늦게 뜸(proxy 502), 또는 API 기동 실패 | 화면의 **다시 시도**. 계속되면 `npm run dev` 출력의 `[api]` 줄 확인, `npm run setup` 재실행 |
 | 화면에 "데이터 파일이 없습니다" 또는 CSV 오류 | workspace에 `data/`가 없거나 CSV를 고침 | `data/`를 고치지 않습니다. `hol setup`으로 원본을 다시 받습니다 |
 | `hol tally`가 0명으로 나옴 | 붙여 넣은 내용에 `HOL-RESULT` 줄이 없음, 또는 줄이 중간에 잘림 | 줄 앞의 이름이나 시간은 있어도 됩니다. `HOL-RESULT run=A score=n/12` 형태가 줄에 있는지 확인 |
 | Team Check 11번 FAIL (의존성 미설치) | `node_modules` 없음 | `npm run setup` |
 | Team Check 09번 FAIL | `tokens.css` 수정 또는 plugin update | `node <team-starter>/scripts/scaffold.mjs . --sync` |
 | Team Check 12번 FAIL (미완료 task) | implement 중단 | `/speckit-implement` 재실행, 또는 남은 task를 Copilot에게 요청 |
-| 45분까지 구현 미완료 | 시간 부족 | `hol checkpoint app` |
+| 목표 시간을 지나도 구현이 진행 중 | 모델 실행 시간이 예상보다 길어짐 | 완료까지 기다립니다. 관람 모드용 `hol checkpoint app` 결과는 실측과 구분합니다 |
 
 ## Hook이 실제로 로딩됐는지 확인
 

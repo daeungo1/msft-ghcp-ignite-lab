@@ -58,7 +58,9 @@ api.ts (types + fetch through `shared/api/client.ts`), use<Name>.ts (loading/rea
 of `QueryValue` KPIs → `02 · BLUEPRINT` `Widget id="widget-blueprint"` with `Blueprint` (tree from `groupBlueprint`:
 all → group → item, value = cost, severity = state, note = reasons + change) → `03 · <ITEMS>` `Widget` with `DataTable`.
 Every widget has an `id` the insights link to.
-App.tsx: `AppShell width="wide"` around the screen.
+App.tsx: `AppShell width="wide"` with `navigation` links for 개요 (`#main-content`), 비용 분석
+(`#widget-blueprint`), and Agent 현황 (the agent table widget ID). Use section links, not new routes.
+The kit supplies a neutral workspace header, desktop sidebar, and compact navigation on narrow screens.
 
 ## Tests (one per AC, written first)
 

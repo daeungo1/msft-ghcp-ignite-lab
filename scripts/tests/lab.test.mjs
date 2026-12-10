@@ -5,7 +5,9 @@
 // Run: node --test scripts/tests/
 
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -32,12 +34,106 @@ function files(directory) {
 
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
+function tempLab(test) {
+  const directory = mkdtempSync(join(tmpdir(), 'ignite-hol-'));
+  test.after(() => rmSync(directory, { recursive: true, force: true }));
+  function write(file, text) {
+    const target = join(directory, file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, text);
+  }
+  mkdirSync(join(directory, 'scripts'));
+  copyFileSync(join(root, 'scripts', 'hol.mjs'), join(directory, 'scripts', 'hol.mjs'));
+  function hol(...args) {
+    return spawnSync(process.execPath, [join(directory, 'scripts', 'hol.mjs'), ...args], {
+      cwd: directory,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        TEAM_WEB_STANDARDS_PLUGIN: join(root, 'plugins', 'team-web-standards'),
+        GIT_AUTHOR_NAME: 'Lab Test',
+        GIT_AUTHOR_EMAIL: 'lab-test@example.com',
+        GIT_COMMITTER_NAME: 'Lab Test',
+        GIT_COMMITTER_EMAIL: 'lab-test@example.com',
+        NO_COLOR: '1',
+      },
+    });
+  }
+  return { directory, hol, write };
+}
+
 describe('lab content', () => {
   it('gives Run A and Run B the same short request, and no requirement file', () => {
-    const request = 'data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.';
-    assert.ok(read(join(root, 'labs/01-run-a.md')).includes(request), 'Lab 01 prompt');
-    assert.ok(read(join(root, 'labs/03-spec-plan-tasks.md')).includes(`/speckit-specify ${request}`), 'Lab 03 prompt');
+    const prompt = (file) => read(join(root, 'labs', file)).match(/^```text\n([\s\S]*?)\n```$/m)?.[1];
+    const runA = prompt('01-run-a.md');
+    assert.ok(runA?.startsWith('data/agents.csv'), 'Lab 01 prompt');
+    assert.equal(prompt('03-spec-plan-tasks.md'), `/speckit-specify ${runA}`);
     assert.ok(!existsSync(join(root, 'workspace/REQUIREMENT.md')) && !existsSync(join(root, 'lab/REQUIREMENT.md')));
+  });
+
+  describe('hol park', () => {
+    it('preserves Run A data in the archive and starts Run B with the lab CSV', (test) => {
+      const lab = tempLab(test);
+      lab.write('lab/data/agents.csv', 'original\n');
+      lab.write('workspace/data/agents.csv', 'changed in Run A\n');
+      lab.write('workspace/README.md', 'Run A\n');
+      const result = lab.hol('park', 'run-a');
+      assert.equal(result.status, 0, result.stdout + result.stderr);
+      assert.equal(read(join(lab.directory, '.runs/run-a/README.md')), 'Run A\n');
+      assert.equal(read(join(lab.directory, '.runs/run-a/data/agents.csv')), 'changed in Run A\n');
+      assert.equal(read(join(lab.directory, 'workspace/data/agents.csv')), 'original\n');
+      assert.deepEqual(readdirSync(join(lab.directory, 'workspace')).sort(), ['.git', 'data']);
+    });
+
+    it('leaves the existing archive and workspace intact when fresh input cannot be prepared', (test) => {
+      const lab = tempLab(test);
+      lab.write('.runs/run-a/README.md', 'old archive\n');
+      lab.write('workspace/README.md', 'work in progress\n');
+      const result = lab.hol('park', 'run-a', '--force');
+      assert.equal(result.status, 1, result.stdout + result.stderr);
+      assert.equal(read(join(lab.directory, '.runs/run-a/README.md')), 'old archive\n');
+      assert.equal(read(join(lab.directory, 'workspace/README.md')), 'work in progress\n');
+      assert.deepEqual(readdirSync(join(lab.directory, '.runs')), ['run-a']);
+    });
+
+    it('rejects a non-portable archive name before moving workspace files', (test) => {
+      const lab = tempLab(test);
+      lab.write('lab/data/agents.csv', 'original\n');
+      lab.write('workspace/README.md', 'Run A\n');
+      assert.equal(lab.hol('park', 'run-a.').status, 1);
+      assert.equal(read(join(lab.directory, 'workspace/README.md')), 'Run A\n');
+    });
+  });
+
+  describe('hol scoring', () => {
+    it('does not count unexecuted tests as passed in fast compare or report', (test) => {
+      const lab = tempLab(test);
+      lab.write('.runs/run-a/README.md', 'Run A\n');
+      lab.write('workspace/backend/tests/test_agents.py', '# Backend test\n');
+      lab.write('workspace/frontend/src/features/agents.test.tsx', '// Frontend test\n');
+      const compare = lab.hol('compare', '--fast');
+      assert.equal(compare.status, 0, compare.stderr);
+      assert.match(compare.stdout, /11\s+SKIP\s+SKIP/);
+      assert.match(compare.stdout, /B 0\/11/);
+      const report = lab.hol('report', '--fast');
+      assert.equal(report.status, 0, report.stderr);
+      assert.match(report.stdout, /HOL-RESULT run=B score=0\/11 fail=01,02,03,04,05,06,07,08,09,10,12 mode=static/);
+      assert.match(lab.hol('report').stdout, /HOL-RESULT run=B score=0\/12 fail=01,02,03,04,05,06,07,08,09,10,11,12 mode=verified/);
+    });
+
+    it('keeps scores from different validation modes out of the same distribution', (test) => {
+      const lab = tempLab(test);
+      lab.write('results.txt', [
+        'HOL-RESULT run=B score=11/12 fail=11 mode=verified',
+        'HOL-RESULT run=B score=11/11 fail=- mode=static',
+        'HOL-RESULT run=B score=12/12 fail=-',
+      ].join('\n'));
+      const result = lab.hol('tally', 'results.txt');
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /Run B  n=1  중앙값 11\/12.*mode=verified/);
+      assert.match(result.stdout, /Run B  n=1  중앙값 11\/11.*mode=static/);
+      assert.match(result.stdout, /Run B  n=1  중앙값 12\/12.*mode=legacy/);
+    });
   });
 
   it('ships the generated CSV data unchanged to lab/, workspace/, and the reference app', () => {

@@ -89,7 +89,7 @@ import { ActionList, Briefing, EventStream, Timeseries, Widget, WidgetGroup } fr
 
 | Component | 사용 규칙 |
 |---|---|
-| `AppShell` | `appName`(h1), `description`, `environment`(header badge), `width`(`"default"` 1120px / `"wide"` 1600px), `actions` |
+| `AppShell` | `appName`(h1), `description`, `environment`(header badge), `width`(`"default"` 1120px / `"wide"` 1600px), `actions`, `navigation`(선택: `{label, href}` 섹션 링크) |
 | `PageHeader` | workspace 첫 영역. `kicker`(`01 · AREA`), `title`, `summary`, `actions`, `aside`(지표) |
 | `StatGroup`, `Stat` | workspace 지표 2–4개. 모르는 값은 `—` |
 | `SplitLayout` | `aside`(입력·필터) + `children`(결과). 1024px 이상 2열, aside sticky |

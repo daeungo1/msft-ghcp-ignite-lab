@@ -1,3 +1,7 @@
+---
+description: 팀 표준으로 구성된 에이전트 운영 대시보드의 실행과 검증 방법입니다.
+---
+
 # Agent Control Tower
 
 > Contoso **team-web-standards 1.0.0** golden path로 만든 웹앱입니다.
@@ -11,6 +15,9 @@ npm run dev       # API :8000 + Web :5173
 
 브라우저에서 <http://localhost:5173>을 엽니다. API는 시작할 때 `data/agents.csv`를 검증해 SQLite에 적재합니다.
 다른 데이터 폴더를 쓰려면 `TEAM_APP_DATA` 환경 변수에 경로를 넣습니다.
+
+넓은 화면의 왼쪽 메뉴에서 **개요**, **비용 분석**, **Agent 현황**으로 이동할 수 있습니다.
+좁은 화면에서는 같은 링크가 헤더 아래에 표시됩니다.
 
 ## 검증
 

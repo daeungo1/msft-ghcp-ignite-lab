@@ -79,7 +79,7 @@ AppShell            brand bar (h1 = app 이름), skip link, footer의 표준 bad
 ## 4. Control tower와 dashboard anatomy
 
 ```text
-AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
+AppShell width="wide" environment="SAMPLE DATA"   (navigation: 개요, 비용 분석, Agent 현황)
 └─ TemplateBar        sticky. 기간 SegmentedControl · 범위 SelectField · meta(기간 · 비교 기간)
 └─ Briefing           00 · BRIEFING: headline 한 문장 · 수준별 개수 · InsightCard 3~5개 (control tower)
 └─ WidgetGroup 01     ACT NOW: ActionList (span 8, 위험한 것부터) + EventStream (span 4, 최신순) (control tower)
@@ -90,6 +90,10 @@ AppShell width="wide" environment="SAMPLE DATA"   (1600px, 환경 badge)
 └─ WidgetGroup 05     이상: Timeseries + 기준선 + 초과 점 + 장애·quota 깃발 + 초과 날짜 문장
 └─ WidgetGroup 06     권한·목록: DataTable (조치할 행이 맨 위, 행 severity, 이유)
 ```
+
+운영 화면은 `AppShell`의 `navigation`으로 현재 페이지의 섹션에 연결합니다. 넓은 화면에서는
+왼쪽 메뉴, 좁은 화면에서는 상단 링크로 보입니다. 헤더와 브리핑은 중립 배경을 사용하고
+강한 색과 도면 스타일은 상태 표시와 비용 도면에만 사용합니다.
 
 근거가 되는 widget에는 `id`(`widget-budget` 등)를 주고 insight와 조치가 그 id로 이동합니다.
 Control tower가 아닌 dashboard는 Briefing과 ACT NOW를 빼고 OVERVIEW부터 시작합니다.

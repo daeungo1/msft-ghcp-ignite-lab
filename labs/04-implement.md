@@ -1,4 +1,8 @@
-# 04 · Implement (23–33분)
+---
+description: Run B의 작업 목록을 구현하고 테스트와 Team Check를 확인합니다.
+---
+
+# 04 · Implement
 
 | 항목 | 내용 |
 |---|---|
@@ -7,6 +11,9 @@
 | 다음 | [05 · 확인과 비교](05-verify.md) |
 
 ## 할 일
+
+**입력할 곳: Lab 03에서 이어 온 Copilot Chat · `workspace`.** 아래 명령을 붙여 넣으면
+Copilot이 방금 만든 작업 목록을 읽고 테스트와 코드를 작성합니다. Terminal에 입력하지 않습니다.
 
 ```text
 /speckit-implement
@@ -59,7 +66,7 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 |---|---|
 | Copilot이 중간에 멈춤 | `계속 진행해줘`라고 입력합니다 |
 | Team Check가 12/12가 아님 | `/team-check 결과의 FAIL 항목을 고쳐줘`라고 입력합니다 |
-| 33분까지 끝나지 않음 | `hol checkpoint app`으로 완성본에 합류하고 Lab 05로 갑니다 |
+| 목표 시간보다 오래 걸림 | 시간만으로 실행을 중단하지 않습니다. 관람 모드가 필요할 때만 `hol checkpoint app`을 쓰고 자체 생성 결과와 구분합니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: `/speckit-implement`를 입력합니다. Hook은 CLI에서도 같은 script로 실행됩니다.

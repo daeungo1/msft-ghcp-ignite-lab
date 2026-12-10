@@ -69,7 +69,7 @@
     for (const link of document.querySelectorAll('.side a[data-page]')) {
       const isDone = store.get(`hol-done:${link.dataset.page}`, false);
       link.dataset.done = String(Boolean(isDone));
-      if (isDone && link.dataset.start !== undefined) {
+      if (isDone && link.hasAttribute('data-lab')) {
         count += 1;
       }
     }
@@ -103,17 +103,10 @@
     pre.append(button);
   }
 
-  /* 60-minute timer: elapsed time and the lab slot it falls in, kept across pages. */
+  /* Optional elapsed timer, kept across pages. */
   const timer = document.querySelector('.timer');
   const clock = timer.querySelector('.timer__clock');
-  const labName = timer.querySelector('.timer__lab');
   const toggle = timer.querySelector('.timer__toggle');
-  const slots = [...document.querySelectorAll('.side a[data-start]')].map((link) => ({
-    link,
-    start: Number(link.dataset.start),
-    end: Number(link.dataset.end),
-    name: link.querySelector('.nav__label').textContent,
-  }));
   const state = () => store.get('hol-timer', { startedAt: null, pausedAt: null, offset: 0 });
 
   function elapsedMs(current) {
@@ -132,13 +125,6 @@
     const running = Boolean(current.startedAt && !current.pausedAt);
     timer.dataset.state = running ? 'running' : 'paused';
     toggle.textContent = running ? '일시정지' : current.startedAt || current.offset ? '계속' : '시작';
-    const slot = slots.find((item) => minutes >= item.start && minutes < item.end);
-    for (const item of slots) {
-      item.link.dataset.now = String(item === slot && (running || ms > 0));
-    }
-    labName.textContent = ms === 0 ? '시작 전' : slot ? slot.name : '마무리';
-    const here = slots.find((item) => item.link.dataset.page === page);
-    timer.dataset.late = String(Boolean(here && minutes >= here.end && running));
   }
 
   toggle.addEventListener('click', () => {

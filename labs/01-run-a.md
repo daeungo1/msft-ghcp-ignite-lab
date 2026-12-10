@@ -1,4 +1,8 @@
-# 01 · Run A — Harness 없이 만들기 (5–15분)
+---
+description: 하네스 없이 Agent Control Tower를 만들고 Run A 결과를 보관합니다.
+---
+
+# 01 · Run A: 하네스 없이 만들기
 
 | 항목 | 내용 |
 |---|---|
@@ -28,19 +32,28 @@ Explorer의 `data/agents.csv`가 원천 데이터입니다(가상 회사 Contoso
 
 ### 2. Copilot에게 맡기기
 
-Model이 **GPT-6.1 Sol**인지 확인하고 시작 시각을 적은 뒤 Chat(Agent mode)에 아래 상자를 **그대로 복사해** 붙여 넣습니다.
-리허설에서는 약 4분 걸렸습니다.
+**입력할 곳: `workspace`를 연 VS Code의 Copilot Chat → Agent.** 모델이
+**GPT-6.1 Terra / High**인지 확인한 뒤 아래 문장을 붙여 넣고 Enter를 누릅니다.
+같은 문장을 Run B에도 써서 입력 차이를 없앱니다. 실행은 목표 시간이 지나도 끊지 않습니다.
 
 ```text
-data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야. 로컬에서 실행해 브라우저로 확인할 수 있어야 해.
+data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
 ```
 
 Copilot이 tool 실행 승인을 물으면 **Allow (this session)** 를 선택합니다.
 
 ### 3. 화면 확인
 
-Copilot이 알려 준 명령으로 앱을 실행하고 브라우저에서 엽니다. Codespace는 port를 자동으로
-forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가지를 메모합니다.
+**입력할 곳: Terminal · `workspace`.** Copilot 답변과 생성된 `README.md` 또는
+`package.json`에서 실행 명령과 포트를 확인합니다.
+Run A는 스택을 고정하지 않아 `npm run dev`나 `5173`을 가정하면 안 됩니다. 이번 리허설에서는
+저장소 루트에서 `(cd workspace && npm start)`로 실행했고 웹 포트는 **3000**이었습니다.
+
+**Ports** 탭에서 해당 포트의 **Open in Browser**를 누릅니다. 포트가 없으면 **Forward a Port**로
+출력된 포트를 추가하고 공개 범위는 **Private**으로 유지하세요. 데이터가 표시되면 화면을 캡처하고
+다음 항목을 기록합니다. [보관한 앱 다시 열기](05-verify.md#두-앱을-다시-열기)를 참고하세요.
+
+![Terra High 리허설 화면: 30일 비용, 에이전트 20개, 확인할 항목 3건](../docs/images/terra-run-a.png)
 
 | 메모할 것 | 예 |
 |---|---|
@@ -58,14 +71,17 @@ forward하고 알림을 띄웁니다. 화면을 캡처해 두고 아래 세 가�
 
 ### 4. 결과 보관
 
-실행 중인 서버를 `Ctrl+C`로 멈춘 뒤 결과를 workspace 밖으로 옮깁니다.
+1. **앱 서버를 실행한 Terminal**을 클릭하고 `Ctrl+C`를 누릅니다. 셸 프롬프트가 다시
+   보이면 서버가 멈춘 것입니다. Copilot Chat에는 입력하지 않습니다.
+2. **같은 Terminal · `workspace`**에서 아래 명령을 붙여 넣고 Enter를 누릅니다.
 
 ```bash
 hol park run-a
 ```
 
-Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하기 위해서입니다.
-결과는 `.runs/run-a/`에 남고 Lab 05에서 비교합니다.
+Run A의 코드와 실제로 사용한 데이터는 `.runs/run-a/`에 보관합니다. Run B는
+원본 CSV로 다시 준비한 workspace에서 시작하고, 두 결과는 Lab 05에서 비교합니다.
+`workspace를 원본 data/로 초기화했습니다`가 보이면 Lab 02로 갑니다.
 
 ## 확인
 
@@ -84,9 +100,10 @@ Run B의 Copilot이 Run A 코드를 "기존 stack"으로 착각하지 않게 하
 
 | 증상 | 조치 |
 |---|---|
-| 12분이 지나도 끝나지 않음 | 그대로 두고 `hol park run-a`로 보관합니다. 미완성도 비교 대상입니다 |
-| `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다 |
-| 실수로 두 번 보관 | `hol park run-a --force` |
+| 목표 시간보다 오래 걸림 | 실행을 끊지 말고 완료 메시지를 기다립니다. 일시적 오류로 멈춘 경우 같은 세션에서 계속합니다 |
+| `npm`이 루트 `package.json`을 찾지 못함 | `pwd`가 저장소 루트라면 `cd workspace` 후 생성된 앱의 실행 명령을 사용합니다 |
+| `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다. 복구 경로가 출력되면 먼저 그 폴더를 확인합니다 |
+| `run-a` 보관본이 이미 있음 | 기존 결과를 남기려면 다른 이름으로 보관합니다. 덮어쓰려는 경우에만 `hol park run-a --force`를 사용합니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: 같은 prompt를 `copilot` 입력창에 넣습니다.

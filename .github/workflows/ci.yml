@@ -108,6 +108,7 @@ jobs:
             test "$(basename "$PWD")" = "workspace"
             ls -A
             echo "PATH=$PATH"
+            test -x /usr/sbin/sshd
             command -v hol uv specify copilot
             hol doctor
             specify --version
@@ -153,9 +154,9 @@ jobs:
           node scripts/hol.mjs checkpoint app
           node scripts/hol.mjs compare | tee "$RUNNER_TEMP/compare.txt"
           grep -q "B 12/12" "$RUNNER_TEMP/compare.txt"
-      - name: hol report and hol tally
+      - name: Fast report excludes unexecuted tests from the score
         run: |
           node scripts/hol.mjs report --fast | tee "$RUNNER_TEMP/report.txt"
-          grep -q "HOL-RESULT run=B score=12/12 fail=-" "$RUNNER_TEMP/report.txt"
+          grep -q "HOL-RESULT run=B score=11/11 fail=- mode=static" "$RUNNER_TEMP/report.txt"
           node scripts/hol.mjs tally "$RUNNER_TEMP/report.txt" | tee "$RUNNER_TEMP/tally.txt"
-          grep -q "Run B  n=1" "$RUNNER_TEMP/tally.txt"
+          grep -q "Run B  n=1.*mode=static" "$RUNNER_TEMP/tally.txt"
