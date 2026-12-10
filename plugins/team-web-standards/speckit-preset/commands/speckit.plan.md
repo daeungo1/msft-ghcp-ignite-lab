@@ -54,8 +54,9 @@ One row per insight kind. The headline uses `headline(...)`. Ranking uses `rank(
 ## Frontend: `frontend/src/features/<domain>/`
 
 api.ts (types + fetch through `shared/api/client.ts`), use<Name>.ts (loading/ready/error + retry, shown with `StatusMessage`),
-<Name>.tsx (screen), <domain>.test.tsx. Screen order (team-design T1, T9): `Briefing` → `01 · OVERVIEW` `WidgetGroup`
-of `QueryValue` KPIs → `02 · BLUEPRINT` `Widget id="widget-blueprint"` with `Blueprint` (tree from `groupBlueprint`:
+<Name>.tsx (screen), <domain>.test.tsx. Use `Briefing title="운영 개요"`: one short server headline, then its `overview`
+slot with a `WidgetGroup` of four `QueryValue` KPIs, then the ranked insight cards. Do not repeat the same cards in a separate action list.
+Follow with `02 · BLUEPRINT` `Widget id="widget-blueprint"` with `Blueprint` (tree from `groupBlueprint`:
 all → group → item, value = cost, severity = state, note = reasons + change) → `03 · <ITEMS>` `Widget` with `DataTable`.
 Every widget has an `id` the insights link to.
 App.tsx: `AppShell width="wide"` with `navigation` links for 개요 (`#main-content`), 비용 분석

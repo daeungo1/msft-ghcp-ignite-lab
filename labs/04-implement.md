@@ -4,13 +4,7 @@ description: Run B의 작업 목록을 구현하고 테스트와 Team Check를 �
 
 # 04 · Implement
 
-| 항목 | 내용 |
-|---|---|
-| 목표 | tasks.md 순서대로 구현합니다. Team Plugin의 starter, skill, hook이 일하는 것을 봅니다 |
-| 결과 | `backend/app/agents/`, `frontend/src/features/agents/`, 테스트, 체크된 tasks, Team Check 12/12 |
-| 다음 | [05 · 확인과 비교](05-verify.md) |
-
-## 할 일
+## 진행할 것
 
 **입력할 곳: Lab 03에서 이어 온 Copilot Chat · `workspace`.** 아래 명령을 붙여 넣으면
 Copilot이 방금 만든 작업 목록을 읽고 테스트와 코드를 작성합니다. Terminal에 입력하지 않습니다.
@@ -19,13 +13,15 @@ Copilot이 방금 만든 작업 목록을 읽고 테스트와 코드를 작성�
 /speckit-implement
 ```
 
-Copilot이 일하는 동안 할 일은 두 가지입니다.
+Copilot이 끝날 때까지 기다립니다. 진행 중에는 `tasks.md`의 체크박스가 바뀌는지 볼 수 있습니다.
 
-1. `tasks.md`의 체크박스가 위에서부터 `[x]`로 바뀌는지 봅니다.
-2. Chat에 `[team-web-standards]`로 시작하는 메시지가 보이면 손을 듭니다.
-   Hook이 무언가를 막거나 알려 준 순간입니다.
+> [!NOTE]
+> **의미:** Copilot이 스택과 화면 규칙을 새로 고르지 않고, 앞에서 만든 계획과 팀 UI 부품으로 구현합니다.
 
-마지막 task가 Team Check입니다. Copilot이 `hol check`를 실행해 12/12가 될 때까지 고칩니다.
+## 확인
+
+* `tasks.md`에 미완료 작업이 없습니다.
+* 완료 메시지에서 테스트와 Team Check 결과를 확인하고 [Lab 05](05-verify.md)로 갑니다.
 
 ## 지금 일어나는 일
 
@@ -53,12 +49,6 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 6. `skills/team-design/references/blueprint-pattern.md`와 UI kit `Blueprint.tsx` — "Overview first, zoom, details on demand". 후보 비교, 구조, 움직임, 접근성까지 팀이 한 번 정해 둔 도면 패턴입니다. prompt 한 줄로는 나오기 어려운 화면을 30명이 똑같이 얻습니다
 7. `com.github.copilot/hooks/` — 새는 것을 잡는 script
 8. `skills/team-check/` — 판정은 model이 아니라 script
-
-## 확인
-
-* `tasks.md`가 모두 `[x]`
-* `backend/app/agents/`와 `frontend/src/features/agents/`가 생겼다
-* Copilot의 마지막 보고에 `점수: 12/12`
 
 ## 막혔을 때
 

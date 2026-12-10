@@ -1453,24 +1453,23 @@ textarea.ct-field__control {
 
 /* Wide screens: the two most important insights get half a row each when there are 4 or 5 (2 + 3, 2 + 2). */
 @media (min-width: 1024px) {
-  .ct-briefing__insights {
+  .ct-briefing:not(.ct-briefing--overview) .ct-briefing__insights {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .ct-briefing__insights > li {
+  .ct-briefing:not(.ct-briefing--overview) .ct-briefing__insights > li {
     grid-column: span 2;
   }
 
-  .ct-briefing__insights > li:only-child {
+  .ct-briefing:not(.ct-briefing--overview) .ct-briefing__insights > li:only-child {
     grid-column: span 6;
   }
 
-  .ct-briefing__insights > li:first-child:nth-last-child(2),
-  .ct-briefing__insights > li:first-child:nth-last-child(2) ~ li,
-  .ct-briefing__insights > li:first-child:nth-last-child(4),
-  .ct-briefing__insights > li:first-child:nth-last-child(4) ~ li,
-  .ct-briefing__insights > li:first-child:nth-last-child(5),
-  .ct-briefing__insights > li:first-child:nth-last-child(5) + li {
+  .ct-briefing:not(.ct-briefing--overview) .ct-briefing__insights > li:is(
+    :first-child:nth-last-child(2), :first-child:nth-last-child(2) ~ li,
+    :first-child:nth-last-child(4), :first-child:nth-last-child(4) ~ li,
+    :first-child:nth-last-child(5), :first-child:nth-last-child(5) + li
+  ) {
     grid-column: span 3;
   }
 }
@@ -1482,6 +1481,45 @@ textarea.ct-field__control {
 
 .ct-briefing__empty {
   margin: 0;
+  color: var(--ct-color-text-muted);
+}
+
+.ct-briefing--overview {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--ct-color-bg);
+}
+
+.ct-shell--workspace .ct-briefing--overview {
+  background: var(--ct-color-bg);
+}
+
+.ct-briefing--overview .ct-briefing__title {
+  font-size: var(--ct-font-size-2xl);
+}
+
+.ct-briefing--overview .ct-briefing__headline {
+  max-width: none;
+  font-size: var(--ct-font-size-md);
+  font-weight: var(--ct-font-weight-regular);
+  line-height: var(--ct-line-height);
+  color: var(--ct-color-text-muted);
+}
+
+.ct-briefing--overview .ct-briefing__insights {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.ct-briefing--overview .ct-insight {
+  border: 1px solid var(--ct-color-border);
+  border-radius: var(--ct-radius-md);
+  padding: var(--ct-space-3);
+}
+
+.ct-briefing--overview .ct-insight__detail,
+.ct-briefing--overview .ct-insight__facts {
   color: var(--ct-color-text-muted);
 }
 

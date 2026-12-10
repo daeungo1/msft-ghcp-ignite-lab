@@ -74,6 +74,16 @@ Run A는 자체 스택에서 동작했고 팀 기준 검사 04(승인된 패키�
 
 ![Codespace 실측 비교: Team Check A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](images/codespace-ab-comparison.svg)
 
+### 기업형 화면 패턴 적용 후 Run B 재실행
+
+새 Codespace에서 개선한 팀 플러그인 원본을 로컬로 로드한 뒤 **Copilot Fusion/High**로 다시
+생성했습니다. 네 단계의 CLI 세션을 별도로 실행해 합산한 결과는 **458초, 9.15 AI credits**였습니다.
+작업 11개, pytest 15개, Vitest 28개, 빌드, Team Check 12/12가 통과했습니다. 브라우저에서
+왼쪽 메뉴, 첫 화면의 KPI·우선순위 카드, 비용 상세, Agent 20개와 모바일 배치를 확인했습니다.
+모델이 라우팅한 세션과 UI 규칙이 달라진 별도 실행이며, 위와 합산하지 않았습니다.
+
+![다시 생성한 Run B의 운영 개요](images/fusion-enterprise-overview.png)
+
 ## 이전 실험: Claude 대역으로 실행한 하네스 리허설
 
 현재 Codespaces 실측 전의 결과입니다. 요구사항 문서 없이 **같은 한 줄 요청**과 `data/agents.csv`(agent 20개)만 줬습니다.

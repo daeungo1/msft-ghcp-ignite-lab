@@ -100,6 +100,10 @@ describe('Agent Control Tower', () => {
     expect(screen.getByRole('region', { name: '총 요청' })).toHaveTextContent('233.2K');
     expect(screen.getByRole('region', { name: '전체 오류율' })).toHaveTextContent('1.19%');
     expect(screen.getByRole('region', { name: '예산 90% 넘은 agent' })).toHaveTextContent('2 / 20');
+    const headline = screen.getByText(overview.briefing.headline);
+    const insight = screen.getByRole('article', { name: '고객 응대 봇 오류율 3.4%' });
+    expect(headline.compareDocumentPosition(cost) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cost.compareDocumentPosition(insight) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('AC4: draws the cost blueprint (all → department → agent) and opens a department', async () => {

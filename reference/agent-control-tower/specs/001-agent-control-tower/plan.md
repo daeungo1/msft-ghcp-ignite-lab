@@ -43,7 +43,7 @@ kpis: { totalCostUsd, prevCostUsd, totalRequests, errorRate, errorLimit, agentsO
 ## Frontend: `frontend/src/features/agents/`
 
 api.ts (types + `fetchOverview` through `shared/api/client.ts`), useOverview.ts (loading/ready/error + retry),
-ControlTower.tsx (screen), agents.test.tsx. 화면 순서: `Briefing` → `WidgetGroup` "핵심 지표"(`QueryValue` × 4)
+ControlTower.tsx (screen), agents.test.tsx. 화면 순서: `Briefing` 요약 → `overview` 슬롯의 "핵심 지표"(`QueryValue` × 4) → 우선순위 카드
 → `WidgetGroup` "02 · BLUEPRINT 비용 도면"(`Widget id="widget-blueprint"` + `Blueprint`, tree는 `groupBlueprint`:
 전체 → 부서 → agent, value = costUsd, severity = status, note = 이유 · 변경)
 → `WidgetGroup` "03 · AGENTS"(`Widget id="widget-agents"` + `DataTable`, `SeverityBadge`). App.tsx: `AppShell width="wide"`.

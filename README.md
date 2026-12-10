@@ -68,8 +68,16 @@ Run B의 비용 도면(team-design T9, Overview first → zoom → details on de
 
 ![영업 부서를 선택한 Run B 비용 도면과 에이전트 상세 시트](docs/images/fusion-run-b-blueprint.png)
 
-최신 Run B 팀 패턴은 기본 화면을 단정하게 유지하고, 왼쪽 메뉴로 개요·비용 분석·Agent 현황에
-이동할 수 있게 합니다. [검증한 레퍼런스 화면](labs/05-verify.md#1-화면-확인)은 위 실측과 구분했습니다.
+### 팀 패턴을 개선한 Run B 재실행
+
+팀 UI를 개선한 뒤 새 Codespace에서 **Copilot Fusion/High + 하네스**로 Run B를 다시 만들었습니다.
+왼쪽 메뉴를 유지하고, 첫 화면은 **운영 개요 → 핵심 지표 4개 → 우선순위 카드**가 한눈에
+보이도록 정리했습니다. 비용 도면은 **비용 분석**으로 이동하면 볼 수 있습니다.
+
+![다시 생성한 Run B: 왼쪽 메뉴, 요약, KPI 4개, 우선순위 카드](docs/images/fusion-enterprise-overview.png)
+
+이 별도 실행은 **7분 38초 · 9.15 AI credits · Team Check 12/12**였습니다. 위 A/B 비교는
+당시 두 앱을 함께 측정한 기록이며, 재실행 결과로 덮어쓰지 않았습니다.
 
 Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model comparison](docs/model-comparison.md#1-model만-바꾸면--copilot-cli-실측)에 있습니다.
 

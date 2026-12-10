@@ -71,40 +71,45 @@ export function ControlTower() {
 
   const widgetState: WidgetState = data ? 'ready' : 'loading';
   const kpis = data?.kpis;
+  const overview = (
+    <WidgetGroup title="핵심 지표">
+      <QueryValue
+        title="총 비용"
+        value={kpis?.totalCostUsd}
+        previous={kpis?.prevCostUsd}
+        goodDirection="down"
+        format={(value) => formatUsd(value)}
+        state={widgetState}
+      />
+      <QueryValue title="총 요청" value={kpis?.totalRequests} format={(value) => formatCompact(value)} state={widgetState} />
+      <QueryValue
+        title="전체 오류율"
+        value={kpis?.errorRate}
+        format={(value) => formatPercent(value, 2)}
+        thresholds={kpis ? { warn: kpis.errorLimit * 0.75, alert: kpis.errorLimit } : undefined}
+        info="실패한 요청 / 전체 요청. 기준 2%를 넘으면 위험입니다."
+        state={widgetState}
+      />
+      <QueryValue
+        title="예산 90% 넘은 agent"
+        value={kpis?.agentsOverWarn}
+        format={(value) => `${formatInteger(value)} / ${formatInteger(kpis?.agentCount)}`}
+        thresholds={{ warn: 0, alert: 2 }}
+        state={widgetState}
+      />
+    </WidgetGroup>
+  );
+
   return (
     <>
       <Briefing
+        title="운영 개요"
         headline={data?.briefing.headline}
         meta={data ? `${formatDay(data.periodStart)}–${formatDay(data.periodEnd)} · 직전 ${data.days}일과 비교` : '불러오는 중'}
         insights={data?.briefing.insights ?? []}
         state={widgetState}
+        overview={overview}
       />
-      <WidgetGroup kicker="01 · OVERVIEW" title="핵심 지표" summary="이번 30일 비용과 안정성은 괜찮은가?">
-        <QueryValue
-          title="총 비용"
-          value={kpis?.totalCostUsd}
-          previous={kpis?.prevCostUsd}
-          goodDirection="down"
-          format={(value) => formatUsd(value)}
-          state={widgetState}
-        />
-        <QueryValue title="총 요청" value={kpis?.totalRequests} format={(value) => formatCompact(value)} state={widgetState} />
-        <QueryValue
-          title="전체 오류율"
-          value={kpis?.errorRate}
-          format={(value) => formatPercent(value, 2)}
-          thresholds={kpis ? { warn: kpis.errorLimit * 0.75, alert: kpis.errorLimit } : undefined}
-          info="실패한 요청 / 전체 요청. 기준 2%를 넘으면 위험입니다."
-          state={widgetState}
-        />
-        <QueryValue
-          title="예산 90% 넘은 agent"
-          value={kpis?.agentsOverWarn}
-          format={(value) => `${formatInteger(value)} / ${formatInteger(kpis?.agentCount)}`}
-          thresholds={{ warn: 0, alert: 2 }}
-          state={widgetState}
-        />
-      </WidgetGroup>
       <WidgetGroup kicker="02 · BLUEPRINT" title="비용 도면" summary="비용은 어느 부서의 어느 agent에 몰려 있고, 그중 위험한 곳은 어디인가?">
         <Widget id="widget-blueprint" title="부서 → agent 비용 도면" subtitle="USD · 면적 = 이번 30일 비용 · 바깥 고리 = 상태" span={12} state={widgetState}>
           {data && drawing ? (

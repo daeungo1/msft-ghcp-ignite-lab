@@ -102,6 +102,8 @@ export interface BriefingProps {
   title?: string;
   /** One sentence for the whole period: the first thing a person reads. */
   headline?: ReactNode;
+  /** Optional dashboard metrics between the headline and the ranked insights. */
+  overview?: ReactNode;
   /** Period and comparison period, in mono. */
   meta?: ReactNode;
   insights: ReadonlyArray<Insight>;
@@ -117,6 +119,7 @@ export function Briefing({
   kicker = '00 · BRIEFING',
   title = '오늘의 briefing',
   headline,
+  overview,
   meta,
   insights,
   state = 'ready',
@@ -130,7 +133,7 @@ export function Briefing({
   })).filter((item) => item.count > 0);
 
   return (
-    <section className="ct-briefing" aria-labelledby={titleId} aria-busy={state === 'loading' ? true : undefined}>
+    <section className={overview ? 'ct-briefing ct-briefing--overview' : 'ct-briefing'} aria-labelledby={titleId} aria-busy={state === 'loading' ? true : undefined}>
       <header className="ct-briefing__header">
         <div>
           <p className="ct-kicker">{kicker}</p>
@@ -141,6 +144,9 @@ export function Briefing({
         {meta ? <p className="ct-briefing__meta">{meta}</p> : null}
       </header>
 
+      {state === 'ready' && headline ? <p className="ct-briefing__headline">{headline}</p> : null}
+      {overview}
+
       {state === 'loading' ? (
         <Skeleton label="briefing 불러오는 중" lines={4} />
       ) : state === 'error' ? (
@@ -149,7 +155,6 @@ export function Briefing({
         </p>
       ) : (
         <>
-          {headline ? <p className="ct-briefing__headline">{headline}</p> : null}
           {counts.length > 0 ? (
             <ul className="ct-briefing__counts" aria-label="insight 수">
               {counts.map((item) => (
