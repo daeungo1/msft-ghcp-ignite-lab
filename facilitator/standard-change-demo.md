@@ -1,4 +1,8 @@
-# 표준 변경 시연 (Lab 06, 48–60분)
+---
+description: 진행자가 행사용 플러그인 버전을 올리고 참가자 앱에 반영되는 과정을 시연합니다.
+---
+
+# 표준 변경 시연 (Lab 06, 53–60분)
 
 목표: "표준은 version이 있는 package"를 참가자가 화면으로 확인하게 합니다.
 Facilitator가 1.1.0을 release하고, 참가자는 plugin update와 `--sync`로 받습니다.
@@ -48,7 +52,7 @@ brand 색 3개를 바꿉니다.
 2. Chat에서 `/team-check` → 09번이 `team-web-standards 1.1.0 배포본과 다름`으로 FAIL
 3. Chat에서 `/team-check 결과대로 팀 표준 1.1.0을 반영해줘`
    * Copilot이 `tokens.css`를 직접 고치려 하면 hook이 막고, `scaffold.mjs --sync`로 갱신합니다.
-4. 브라우저 새로 고침 → header가 teal로, footer가 `team-web-standards 1.1.0`으로 바뀜
+4. 브라우저 새로 고침 → 상단 브랜드 마크가 teal로, footer가 `team-web-standards 1.1.0`으로 바뀜
 
 ## 시간이 부족하면
 

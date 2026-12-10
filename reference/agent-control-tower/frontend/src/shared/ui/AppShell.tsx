@@ -9,12 +9,16 @@ export interface AppShellProps {
   /** "wide" for dashboards (1600px), "default" for forms and documents (1120px). */
   width?: 'default' | 'wide';
   actions?: ReactNode;
+  navigation?: ReadonlyArray<{ label: string; href: `#${string}` }>;
   children: ReactNode;
 }
 
-export function AppShell({ appName, description, environment, width = 'default', actions, children }: AppShellProps) {
+export function AppShell({ appName, description, environment, width = 'default', actions, navigation, children }: AppShellProps) {
+  const hasNavigation = Boolean(navigation?.length);
+  const layout = `ct-shell${width === 'wide' ? ' ct-shell--wide' : ''}${hasNavigation ? ' ct-shell--workspace' : ''}`;
+
   return (
-    <div className={width === 'wide' ? 'ct-shell ct-shell--wide' : 'ct-shell'}>
+    <div className={layout}>
       <a className="ct-skip-link" href="#main-content">
         본문으로 건너뛰기
       </a>
@@ -41,6 +45,11 @@ export function AppShell({ appName, description, environment, width = 'default',
           {actions ? <div className="ct-shell__actions">{actions}</div> : null}
         </div>
       </header>
+      {hasNavigation ? (
+        <nav className="ct-shell__navigation" aria-label="대시보드">
+          {navigation?.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+        </nav>
+      ) : null}
       <main id="main-content" className="ct-shell__main" tabIndex={-1}>
         {children}
       </main>

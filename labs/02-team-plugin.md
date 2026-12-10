@@ -1,4 +1,8 @@
-# 02 · Team Plugin 장착 (15–20분)
+---
+description: Run B에서 Copilot Fusion High와 Team Plugin을 준비합니다.
+---
+
+# 02 · Team Plugin 장착
 
 | 항목 | 내용 |
 |---|---|
@@ -10,8 +14,12 @@
 
 ### 0. Model 바꾸기
 
-Model picker에서 **MAI Code 2** 또는 **Copilot Fusion → effort High**로 바꿉니다. 이제부터는
-경제적 model + 팀 harness입니다. 시각을 적어 둡니다.
+새 Chat의 model picker에서 **Copilot Fusion(Auto) → Effort High**를 선택합니다.
+Fusion이 보이지 않으면 **MAI Code 2**로 진행하고 실제 모델을 기록합니다. Run B에서는
+같은 세션에서 모델을 유지하고, Lab 03의 `/speckit-specify`를 보낼 때 생성 시간 측정을 시작합니다.
+
+Copilot CLI에서는 `/model`에서 **Copilot Fusion → High**를 선택합니다. 플래그를 쓰는 경우
+`copilot --experimental --model fusion --fusion-tier high`로 시작합니다.
 
 ### 1. Team Plugin 설치
 
@@ -29,6 +37,9 @@ marketplace입니다. Facilitator가 행사용 marketplace 주소(fork)를 안�
 
 **Terminal로 빠르게 (같은 결과)**
 
+**입력할 곳: Terminal · `workspace`.** 두 줄을 순서대로 실행합니다. 첫 줄은 플러그인
+배포처를 등록하고, 둘째 줄은 팀 표준 플러그인을 설치합니다.
+
 ```bash
 copilot plugin marketplace add daeungo1/msft-ghcp-ignite-lab
 copilot plugin install team-web-standards@ghcp-ignite-lab
@@ -38,11 +49,14 @@ CLI로 설치한 plugin은 VS Code Chat에서도 인식됩니다.
 
 ### 2. Spec Kit, 팀 preset, golden path 준비
 
+**입력할 곳: Terminal · `workspace`.** 이 명령으로 빈 작업 폴더에 팀 preset과
+코드 골격을 준비합니다. 아직 앱 기능을 생성하는 단계는 아닙니다.
+
 ```bash
 hol init
 ```
 
-리허설에서는 2~3분 걸렸습니다. 기다리는 동안 facilitator가 아래 세 줄을 설명합니다.
+설치와 `hol init`에 걸린 시간은 Copilot 생성 시간과 별도로 기록합니다.
 
 | 단계 | 내부 명령 | 결과 |
 |---|---|---|

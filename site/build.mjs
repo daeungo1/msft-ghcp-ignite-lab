@@ -18,16 +18,16 @@ const OUT = join(ROOT, '_site');
 const REPO = 'https://github.com/daeungo1/msft-ghcp-ignite-lab';
 const BRANCH = 'main';
 
-/** Pages in reading order. `minutes` is the agenda slot used by the timer and the sidebar. */
+/** Pages in reading order. `lab` marks steps included in the progress count. */
 export const PAGES = [
   { source: 'labs/README.md', out: 'index.html', nav: '시작 · Lab guide', kicker: 'GUIDE' },
-  { source: 'labs/00-setup.md', out: '00-setup.html', nav: '00 · 준비', kicker: 'LAB 00', minutes: [0, 5] },
-  { source: 'labs/01-run-a.md', out: '01-run-a.html', nav: '01 · Run A', kicker: 'LAB 01', minutes: [5, 15] },
-  { source: 'labs/02-team-plugin.md', out: '02-team-plugin.html', nav: '02 · Team Plugin', kicker: 'LAB 02', minutes: [15, 20] },
-  { source: 'labs/03-spec-plan-tasks.md', out: '03-spec-plan-tasks.html', nav: '03 · Specify, Plan, Tasks', kicker: 'LAB 03', minutes: [20, 31] },
-  { source: 'labs/04-implement.md', out: '04-implement.html', nav: '04 · Implement', kicker: 'LAB 04', minutes: [31, 45] },
-  { source: 'labs/05-verify.md', out: '05-verify.html', nav: '05 · 확인과 비교', kicker: 'LAB 05', minutes: [45, 53] },
-  { source: 'labs/06-standard-change.md', out: '06-standard-change.html', nav: '06 · 표준 변경', kicker: 'LAB 06', minutes: [53, 60] },
+  { source: 'labs/00-setup.md', out: '00-setup.html', nav: '00 · 준비', kicker: 'LAB 00', lab: true },
+  { source: 'labs/01-run-a.md', out: '01-run-a.html', nav: '01 · Run A', kicker: 'LAB 01', lab: true },
+  { source: 'labs/02-team-plugin.md', out: '02-team-plugin.html', nav: '02 · Team Plugin', kicker: 'LAB 02', lab: true },
+  { source: 'labs/03-spec-plan-tasks.md', out: '03-spec-plan-tasks.html', nav: '03 · Specify, Plan, Tasks', kicker: 'LAB 03', lab: true },
+  { source: 'labs/04-implement.md', out: '04-implement.html', nav: '04 · Implement', kicker: 'LAB 04', lab: true },
+  { source: 'labs/05-verify.md', out: '05-verify.html', nav: '05 · 확인과 비교', kicker: 'LAB 05', lab: true },
+  { source: 'labs/06-standard-change.md', out: '06-standard-change.html', nav: '06 · 표준 변경', kicker: 'LAB 06', lab: true },
   { source: 'docs/model-comparison.md', out: 'model-comparison.html', nav: 'Model comparison', kicker: 'EVIDENCE' },
   { source: 'docs/concepts.md', out: 'concepts.html', nav: 'Concepts', kicker: 'BACKGROUND' },
 ];
@@ -135,7 +135,7 @@ function layout({ page, title, html, headings, index }) {
   const next = PAGES[index + 1];
   const nav = PAGES.map(
     (item) =>
-      `<li><a href="${item.out}" data-page="${item.out}"${item === page ? ' aria-current="page"' : ''}${item.minutes ? ` data-start="${item.minutes[0]}" data-end="${item.minutes[1]}"` : ''}><span class="nav__label">${escapeHtml(item.nav)}</span>${item.minutes ? `<span class="nav__time">${item.minutes[0]}–${item.minutes[1]}′</span>` : ''}<span class="nav__done" aria-hidden="true">✓</span></a></li>`,
+      `<li><a href="${item.out}" data-page="${item.out}"${item === page ? ' aria-current="page"' : ''}${item.lab ? ' data-lab' : ''}><span class="nav__label">${escapeHtml(item.nav)}</span><span class="nav__done" aria-hidden="true">✓</span></a></li>`,
   ).join('\n');
   const toc = headings.filter((heading) => heading.depth === 2);
   return `<!doctype html>
@@ -155,9 +155,8 @@ function layout({ page, title, html, headings, index }) {
     <span class="top__logo" aria-hidden="true">C</span>
     <div><p class="top__org">GHCP IGNITE LAB · 60분</p><p class="top__title">Copilot Harness Hands-on</p></div>
   </div>
-  <div class="timer" role="group" aria-label="실습 타이머">
+  <div class="timer" role="group" aria-label="실습 경과 시간">
     <span class="timer__clock" aria-live="off">00:00</span>
-    <span class="timer__lab">시작 전</span>
     <button type="button" class="timer__toggle">시작</button>
     <button type="button" class="timer__reset" aria-label="타이머 초기화">↺</button>
   </div>
@@ -168,7 +167,7 @@ function layout({ page, title, html, headings, index }) {
 </header>
 <div class="frame">
   <nav class="side" aria-label="Lab 목차">
-    <p class="side__progress"><span class="side__count">0</span> / ${PAGES.filter((item) => item.minutes).length} Lab 완료</p>
+    <p class="side__progress"><span class="side__count">0</span> / ${PAGES.filter((item) => item.lab).length} Lab 완료</p>
     <ol>${nav}</ol>
   </nav>
   <main id="content" class="doc" tabindex="-1">

@@ -1,4 +1,8 @@
-# 03 · Specify, Plan, Tasks (20–23분)
+---
+description: 한 줄 요청에서 팀 표준에 맞춘 Spec Kit 산출물 세 개를 만듭니다.
+---
+
+# 03 · Specify, Plan, Tasks
 
 | 항목 | 내용 |
 |---|---|
@@ -7,12 +11,14 @@
 | 다음 | [04 · Implement](04-implement.md) |
 
 세 단계 모두 아래 상자의 prompt를 **그대로 복사해** 붙여 넣습니다. 팀 preset이 각 단계를 짧은 팀 버전으로
-바꿔 두었기 때문에 단계마다 파일 하나만 생기고, 리허설에서는 세 단계가 합쳐 1분 안에 끝났습니다.
+바꿔 두었기 때문에 각 단계에서 핵심 산출물 하나를 확인합니다. 시간표는 목표이며,
+정해진 분을 넘겨도 산출물을 확인한 뒤 다음 명령을 실행합니다.
 각 단계가 끝나면 **볼 곳 한 군데**만 확인합니다.
 
 ## 1. Specify
 
-새 Chat(`+`)을 열고 입력합니다. Run A와 **같은 요청 문장**입니다.
+**입력할 곳: `workspace`를 연 VS Code의 새 Copilot Chat(`+`) → Agent.** 먼저 Fusion/High가
+선택됐는지 확인합니다. 다음 명령은 Run A와 같은 요청을 팀 수용 기준으로 풀어 줍니다.
 
 ```text
 /speckit-specify data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
@@ -25,11 +31,16 @@ Run A는 이 기준을 스스로 짐작해야 했습니다. 기술 용어는 없
 
 ## 2. Plan
 
+**입력할 곳: 같은 Copilot Chat.** `spec.md`를 확인한 뒤 아래 명령을 붙여 넣습니다.
+이 단계에서는 팀 스택과 구현 구조만 계획합니다.
+
 ```text
 /speckit-plan
 ```
 
 **볼 곳 — `plan.md`의 Technical Context와 Team Standard Check**
+
+![Codespace의 실제 VS Code 편집기: plan.md에 팀 스택과 표준 확인 표가 보입니다](../docs/images/codespace-plan.png)
 
 * React, Vite, TypeScript, FastAPI, SQLAlchemy 2, SQLite가 이미 적혀 있습니다. **내가 고르지 않았습니다.**
   팀 preset의 plan command가 Team Profile을 고정값으로 넣었습니다.
@@ -51,11 +62,14 @@ Run A는 이 기준을 스스로 짐작해야 했습니다. 기술 용어는 없
 
 ## 3. Tasks
 
+**입력할 곳: 같은 Copilot Chat.** `plan.md`를 확인한 뒤 실행합니다.
+구현과 테스트를 어떤 순서로 진행할지 정리합니다.
+
 ```text
 /speckit-tasks
 ```
 
-**볼 곳 — `tasks.md`**: task가 11개 안팎이고, 순서가 golden path 확인 → backend 테스트 → backend 코드 →
+**볼 곳 — `tasks.md`**: 작업은 보통 11–12개입니다(이번 리허설: 12개). 순서는 golden path 확인 → backend 테스트 → backend 코드 →
 frontend 테스트 → frontend 코드 → build → README → Team Check입니다. 테스트가 구현보다 먼저입니다.
 
 ## 확인
@@ -76,7 +90,7 @@ frontend 테스트 → frontend 코드 → build → README → Team Check입니
 | 증상 | 조치 |
 |---|---|
 | `/speckit-specify`가 목록에 없음 | Lab 02의 `hol init`을 다시 실행하고 새 Chat을 엽니다 |
-| 23분까지 plan이 없음 | `hol checkpoint plan`으로 완성된 spec, plan을 받고 `/speckit-tasks`부터 진행합니다 |
+| plan이 오래 걸리거나 중단됨 | 완료를 기다리거나 같은 Chat에서 계속합니다. 관람 모드로 전환할 때만 `hol checkpoint plan`을 사용하고 A/B 실측과 구분합니다 |
 | Clarify를 권함 | 오늘은 건너뜁니다 |
 
 > [!NOTE]

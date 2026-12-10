@@ -1,3 +1,7 @@
+---
+description: Codespaces A/B 리허설의 실제 모델, 시간, AI credits, Team Check 결과와 측정 한계를 설명합니다.
+---
+
 # Model comparison — 비싼 model vs 잘 만든 harness
 
 > **질문**: 가장 비싼 model에 요구사항만 주는 것과, 경제적인 model에 팀 harness를 붙이는 것 중
@@ -39,9 +43,40 @@
 | MAI Code 2 (promotion, 2027-05-17까지) | $0.5 | $0.025 | $0 | $2.5 |
 | MAI Code 2 (정가) | $1 | $0.05 | $0 | $5 |
 
-## 2. Harness를 더하면 — Agent Control Tower 리허설
+## 2. Codespaces 실측: Terra vs Fusion
 
-Lab과 똑같이 진행했습니다. 요구사항 문서 없이 **같은 한 줄 요청**과 `data/agents.csv`(agent 20개)만 줬습니다.
+2026-12-10, `demo-test`의 새 Linux Codespace에서 Copilot CLI로 각각 1회 실행했습니다. 같은
+한 줄 요청과 원본 `data/agents.csv`를 썼고, 시간 제한과 체크포인트 없이 완료했습니다.
+
+| 항목 | Run A | Run B |
+|---|---|---|
+| 요청한 모델과 effort | GPT-6.1 Terra / High | Copilot Fusion(Auto) / High |
+| CLI 사용량에 기록된 모델 | GPT-6.1 Terra | GPT-6.1 Terra, GPT-6 Luna |
+| 하네스 | 없음 | Spec Kit 1.4.9 + Team Plugin 1.0.0 |
+| Copilot 실행 시간 | 4분 16초 (256초) | 6분 49초 (409초) |
+| AI credits | 16.51 | 8.95 |
+| Team Check (`mode=verified`) | 1/12 | 12/12 |
+| 테스트 | Node.js 4개 | pytest 11개, Vitest 26개 |
+| 브라우저 확인 | 총 비용 `$6,941.40`, 에이전트 검색 | 브리핑, 에이전트 20개, 영업 부서 상세, 근거 링크 |
+
+Run B는 specify 37초, plan 50초, tasks 19초, implement 303초였습니다. 각 CLI 실행의 시작·종료
+시각을 기준으로 합산했습니다. 플러그인 설치와 `hol init` 합계 14초, Codespace 준비, 별도
+브라우저·테스트 재확인은 포함하지 않았습니다. AI credits는 CLI 사용량 JSON의 세션 누계이며,
+Run B의 네 단계 값을 중복 합산하지 않았습니다.
+
+Run A는 자체 스택에서 동작했고 팀 기준 검사 04(승인된 패키지)를 통과했습니다. Run B는
+수용 기준 6개에 따라 작업 12개를 만들고 완료했습니다. 이번 1회에서 Run B는 AI credits를
+약 46% 덜 사용했고 실행 시간은 더 길었습니다. 모델과 하네스를 함께 바꿨으므로 단독 효과나
+향후 비용을 추정할 수 없습니다. 아래의 이전 Claude 리허설 수치와도 합산하지 않습니다.
+
+[Lab 05](../labs/05-verify.md)에서 동일 실행의 화면 세 장, 두 앱의 실행 위치와 포트,
+실제 `hol report` 출력 예시를 볼 수 있습니다.
+
+![Codespace 실측 비교: Team Check A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](images/codespace-ab-comparison.svg)
+
+## 이전 실험: Claude 대역으로 실행한 하네스 리허설
+
+현재 Codespaces 실측 전의 결과입니다. 요구사항 문서 없이 **같은 한 줄 요청**과 `data/agents.csv`(agent 20개)만 줬습니다.
 Run A는 비싼 model에 그 요청만, Run B는 경제적 model에 같은 요청을 `/speckit-specify`로 주고 Spec Kit + Team Plugin으로 진행했습니다.
 
 ```text
@@ -155,10 +190,10 @@ plugin version을 올리면 다음 반의 분포가 더 위로 갑니다.
 
 ### 리허설의 model 대응
 
-2절은 GitHub Copilot이 아닌 환경에서 Claude model로 같은 실험을 했습니다. 같은 계열에서 가격 차이가
+이전 리허설은 GitHub Copilot이 아닌 환경에서 Claude model로 같은 실험을 했습니다. 같은 계열에서 가격 차이가
 큰 두 model을 골라 Copilot의 선택지를 대신했습니다.
 
-| 역할 | Lab에서 고를 model | 리허설 | 공식 단가 (입력 / 출력, 1M tokens) |
+| 역할 | 당시 가이드 모델 | 리허설 | 공식 단가 (입력 / 출력, 1M tokens) |
 |---|---|---|---|
 | Run A · 비싼 model | GPT-6.1 Sol | Claude Opus 5.5 | $4.00 / $20.00 |
 | Run B · 경제적 model | MAI Code 2 또는 Copilot Fusion (effort High) | Claude Haiku 5.5 | $0.10 / $0.50 (prompt 100K tokens 초과 시 $0.50 / $2.50) |
@@ -188,16 +223,16 @@ Model이 할 일이 "결정"에서 "정해진 틀 안의 구현"으로 줄어들
 
 ## Lab에서 재현하기
 
-1. Lab 01 (Run A): model picker에서 **GPT-6.1 Sol**을 고르고 시작 시각을 적습니다.
-2. Lab 02–04 (Run B): **MAI Code 2** 또는 **Copilot Fusion (effort High)**로 바꾸고 시각을 적습니다.
+1. Lab 01 (Run A): **GPT-6.1 Terra / High**를 고르고 프롬프트를 보낼 때 측정을 시작합니다.
+2. Lab 02–04 (Run B): **Copilot Fusion(Auto) / High**로 바꿉니다. Fusion을 쓸 수 없으면 **MAI Code 2**로 진행하고 실제 설정을 기록합니다.
 3. Lab 05: `hol compare`의 점수, 두 화면, 시간, 사용한 AI credits(Copilot CLI는 `/usage`)를 적고,
    `hol report` 한 줄을 채팅에 보냅니다. 기록 양식은 [리허설 기록](../facilitator/rehearsal-log.md)에 있습니다.
 
 ## 한계
 
-* 1절은 Copilot CLI에서 1회, 2절은 Claude model로 Run A 1회, Run B 1회(harness 보정 전 2회 별도) 측정했습니다.
+* 1절과 2절은 각 조건을 Copilot CLI에서 1회씩 실행했습니다. 이전 Claude 대역 리허설은 별도 결과입니다.
 * 팀 기준 점검은 팀 표준을 기준으로 삼습니다. 요청에 없던 기준이므로 Run A에 불리한 것이 정상이고, 그것이 이 실험이 보여 주려는 차이입니다. 행사 전 리허설에서 3회씩 반복해
   분포를 확인합니다.
 * 1절의 기능 확인은 요구 기능 4개의 동작 여부만 봤습니다. 팀 표준 적합도는 보지 않았습니다.
-* 2절의 Run B 환경에서는 plugin hook이 실행되지 않아 agent가 규칙을 스스로 지켰습니다. Copilot에서는
+* 이전 Claude 리허설에서는 plugin hook이 실행되지 않아 agent가 규칙을 스스로 지켰습니다. Copilot에서는
   hook이 결정적으로 막습니다.

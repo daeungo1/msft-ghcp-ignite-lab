@@ -1,4 +1,8 @@
-# 06 · 표준 변경과 마무리 (48–60분)
+---
+description: 팀 표준을 업데이트하고 버전 변경이 화면에 적용되는지 확인합니다.
+---
+
+# 06 · 표준 변경과 마무리
 
 | 항목 | 내용 |
 |---|---|
@@ -10,7 +14,8 @@
 Facilitator가 Team Profile의 brand color를 바꾸고 `team-web-standards 1.1.0`을 release합니다.
 절차는 [standard-change-demo](../facilitator/standard-change-demo.md)에 있습니다.
 
-참가자는 plugin을 update합니다.
+진행자가 새 버전이 준비됐다고 알리면 **Terminal · `workspace`**에서 아래 명령을
+실행합니다. 설치된 플러그인만 갱신하는 단계이며 아직 앱 파일은 바뀌지 않습니다.
 
 ```bash
 copilot plugin update team-web-standards@ghcp-ignite-lab
@@ -25,14 +30,14 @@ VS Code에서는 Command Palette → **Chat: Update Plugins**.
          tokens.css가 team-web-standards 1.1.0 배포본과 다름 → team-starter scaffold.mjs --sync
 ```
 
-Chat에 입력합니다.
+**입력할 곳: Copilot Chat · `workspace`.** 새 표준 파일을 앱에 반영하도록 요청합니다.
 
 ```text
 /team-check 결과대로 팀 표준 1.1.0을 반영해줘
 ```
 
 Copilot은 팀 소유 파일을 직접 고치지 않고(hook이 막습니다) `scaffold.mjs --sync`로 갱신합니다.
-브라우저를 새로 고치면 header 색과 footer의 version이 바뀝니다.
+브라우저를 새로 고치면 브랜드 마크의 색과 footer의 버전이 바뀝니다.
 
 > **메시지**: 표준은 문서가 아니라 version이 있는 package입니다. 중앙에서 바꾸면 모두가 같이 바뀝니다.
 
