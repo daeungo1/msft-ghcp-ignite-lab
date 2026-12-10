@@ -1,5 +1,5 @@
 ---
-description: 같은 요구사항으로 하네스 유무를 비교하는 GitHub Copilot 실습입니다.
+description: GitHub Copilot으로 팀 개발 표준을 적용하고, 작업에 맞는 모델과 추론 강도를 선택해 결과·시간·사용량을 검증하는 60분 실습 워크숍입니다.
 ---
 
 # GHCP Ignite Lab — Team Harness 60분
@@ -7,14 +7,17 @@ description: 같은 요구사항으로 하네스 유무를 비교하는 GitHub C
 [![CI](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1)
 
-> **같은 요구사항을 두 번 실행합니다. GPT-6.1 Terra/High 단독 vs Copilot Fusion/High + Team Plugin.**
+> **GitHub Copilot으로 우리 팀 방식대로 개발하고, 작업에 맞는 모델을 고르는 60분 실습입니다.**
 
-GitHub Copilot으로 사내 AI agent 운영 책임자가 매일 아침 여는 **Agent Control Tower**를 두 번 만듭니다.
-숫자만 늘어놓은 dashboard가 아니라, 무슨 일이 있었고 왜 그런지, 지금 무엇을 해야 하는지를 맨 위
-briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면입니다. 한 번은 harness 없이, 한 번은
-**Spec Kit + Team Plugin**으로 만듭니다. 같은 CSV 1개(agent 20개의 이번 30일과 직전 30일 비용, 예산,
-요청과 오류, 그리고 배포·model 전환·장애 같은 변경)를 넣고 결과를 화면, 구조, 점수로
-비교하면서 "우리 팀도 이렇게 harness를 구성하면 되겠다"를 직접 확인하는 60분 Hands-on Lab입니다.
+**Agent Control Tower**를 만들며, Copilot에 기능을 요청하는 데서 끝내지 않고 **팀 표준을
+전달하고 결과를 검증하는 개발 흐름**을 익힙니다. Spec Kit으로 요구사항을 명세·계획·작업으로
+나누고, Team Plugin으로 팀의 기술 스택·UI·테스트 기준을 적용합니다. 반복해서 어긋나는 기준은
+개별 결과만 고치는 대신 팀의 시작 코드, 규칙 또는 자동 검사에 반영할 수 있습니다.
+
+같은 요청과 CSV로 두 번 만들어 보는 것은 이 흐름을 체험하기 위한 방법입니다. Run A는 Copilot의
+기본 기능과 **GPT-6.1 Terra/High**, Run B는 **Copilot Fusion/High와 팀 하네스**(시작 코드·규칙·검사)를
+사용합니다. **실제 기능, 개발 표준 준수, 시간, AI credits**를 나누어 보고 다음 작업에 어떤
+모델과 추론 강도(effort)를 쓸지 판단합니다.
 
 **▶ 참가자용 Lab guide: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>** (타이머, 진행 체크, 명령 복사)
 
@@ -27,11 +30,11 @@ briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면�
 | Run A 확인 | 하네스 없이 만든 앱도 동작한다. 스택, 구조, 브리핑 방식은 모델이 정한다 |
 | 계획 확인 | plan.md에 우리 팀 스택과 insight builder 표(수용 기준 · 조건 · builder · 근거 widget)가 있다 |
 | 구현 확인 | 같은 팀 기준으로 만든 결과물을 직접 열어 보고 `hol compare` 점수를 비교한다 |
-| 표준 변경 시연 | 플러그인 버전이 바뀌면 Team Check가 이전 표준을 감지한다 |
+| 표준 변경 시연 | 플러그인 버전이 바뀌면 개발 표준 준수 검사에서 차이를 확인한다 |
 
 > Team Plugin의 목적은 결과를 똑같이 만드는 것이 아닙니다. 팀이 합의한 품질 기준을
 > 모든 결과물의 **바닥(floor)** 으로 만드는 것입니다. 결과는 실행마다 다릅니다.
-> Team Check에서 남은 항목의 이름과 이유를 확인하고 수정할 수 있습니다.
+> 검사에서 통과하지 못한 항목과 이유를 확인하고 수정할 수 있습니다.
 
 ## Codespaces 리허설 실측
 
@@ -39,7 +42,7 @@ briefing이 글로 먼저 말하고 근거 지표로 내려가게 하는 화면�
 같은 **한 줄 요청**과 원본 CSV를 사용했으며, 실행을 시간으로 끊거나 체크포인트로 대체하지 않았습니다.
 Run B는 **Copilot Fusion(Auto) / High**가 기본이며, Fusion을 선택할 수 없을 때는 **MAI Code 2**를 사용합니다.
 
-![Codespace 실측 비교: Team Check A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](docs/images/codespace-ab-comparison.svg)
+![Codespace 실측 비교: 개발 표준 준수 A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](docs/images/codespace-ab-comparison.svg)
 
 ```text
 data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서
@@ -48,7 +51,7 @@ data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent �
 
 | 기준 | Run A · GPT-6.1 Terra / High | Run B · Copilot Fusion(Auto) / High + 하네스 |
 |---|---|---|
-| Team Check (팀 stack, 구조, token, 테스트) | 1/12 | **12/12** |
+| 개발 표준 준수 | 1/12 | **12/12** |
 | AI credits | 16.51 | **8.95** |
 | Copilot 실행 시간 | 4분 16초 (프롬프트 1회) | 6분 49초 (Spec Kit 4단계 합계) |
 | 앱 테스트 | Node.js 4개 통과 | pytest 11개 · Vitest 26개 통과 |
@@ -56,7 +59,9 @@ data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent �
 | 화면 | 비용·오류 지표, 확인할 항목 3건, 부서별 비용 막대 | 한 문장 브리핑, 위험·주의·개선, 비용 도면과 근거 링크 |
 
 두 앱 모두 실제 브라우저에서 동작했습니다. 이 1회에서 Run B는 AI credits를 약 46% 덜 사용했지만
-실행 시간은 더 길었습니다. Team Check는 제품 품질 전체가 아니라 **팀 표준 적합도**를 측정합니다.
+실행 시간은 더 길었습니다. **개발 표준 준수 검사**(터미널 표시: `Team Check`)는 팀 스택, 구조,
+테스트 등 12개 항목을 자동 검사해 통과한 항목 수를 보여 줍니다. 화면 완성도나 제품 품질 전체의
+점수는 아닙니다. [항목별 채점표](labs/05-verify.md#점수는-어떻게-계산하나요)에서 A와 B의 점수를 확인할 수 있습니다.
 설치와 `hol init`, 독립 검증은 위 실행 시간에서 제외했습니다. 모델과 하네스를 함께 바꿨으므로 차이를
 어느 하나의 효과로 볼 수는 없습니다. [측정 방법과 한계](docs/model-comparison.md#2-codespaces-실측-terra-vs-fusion)를 참고하세요.
 
@@ -76,7 +81,7 @@ Run B의 비용 도면(team-design T9, Overview first → zoom → details on de
 
 ![다시 생성한 Run B: 왼쪽 메뉴, 요약, KPI 4개, 우선순위 카드](docs/images/fusion-enterprise-overview.png)
 
-이 별도 실행은 **7분 38초 · 9.15 AI credits · Team Check 12/12**였습니다. 위 A/B 비교는
+이 별도 실행은 **7분 38초 · 9.15 AI credits · 개발 표준 준수 12/12**였습니다. 위 A/B 비교는
 당시 두 앱을 함께 측정한 기록이며, 재실행 결과로 덮어쓰지 않았습니다.
 
 Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model comparison](docs/model-comparison.md#1-model만-바꾸면--copilot-cli-실측)에 있습니다.
@@ -98,9 +103,9 @@ Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model compariso
 | [01 · Run A](labs/01-run-a.md) | Chat: 한 줄 요청 → Terminal: 생성된 앱 실행, `hol park run-a` | 앱이 브라우저에 뜨고 보관 후 `workspace`에는 원본 데이터만 남는다 |
 | [02 · Team Plugin 장착](labs/02-team-plugin.md) | Terminal: 플러그인 설치, `hol init` | 팀 preset과 starter가 설치되고 Chat에 명령이 나타난다 |
 | [03 · Specify, Plan, Tasks](labs/03-spec-plan-tasks.md) | 새 Copilot Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
-| [04 · Implement](labs/04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 Team Check 결과를 확인한다 |
+| [04 · Implement](labs/04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 개발 표준 준수 검사 결과를 확인한다 |
 | [05 · 확인과 비교](labs/05-verify.md) | Terminal: 실행·채점 → Ports: 브라우저 열기 | 두 앱 화면과 `hol report` 점수를 비교한다 |
-| [06 · 표준 변경과 마무리](labs/06-standard-change.md) | Terminal/Chat: 진행자 시연에 맞춰 플러그인 업데이트 | 화면에 새 버전이 반영된다 |
+| [06 · 표준 변경과 마무리](labs/06-standard-change.md) | 선택: 진행자가 준비한 플러그인 업데이트 | 시연에 참여하면 화면에 새 버전이 반영된다 |
 
 ## 절차는 Spec Kit, 표준은 Team Plugin
 

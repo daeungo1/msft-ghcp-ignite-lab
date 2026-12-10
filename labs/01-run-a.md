@@ -1,8 +1,8 @@
 ---
-description: 하네스 없이 Agent Control Tower를 만들고 Run A 결과를 보관합니다.
+description: 팀 하네스 없이 Copilot의 기본 기능으로 Agent Control Tower를 만들고 Run A 결과를 보관합니다.
 ---
 
-# 01 · Run A: 하네스 없이 만들기
+# 01 · Run A: 팀 하네스 없이 만들기
 
 ## 진행할 것
 
@@ -18,7 +18,7 @@ Run A에서는 팀 표준 없이 Copilot에 요청과 `data/agents.csv`만 줍�
 data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
 ```
 
-Copilot이 tool 실행 승인을 물으면 **Allow (this session)** 를 선택합니다.
+Copilot이 명령 실행을 요청하면 내용을 확인하고 필요한 작업만 승인합니다.
 
 ### 2. 앱 열기
 
@@ -37,7 +37,7 @@ Run A는 스택을 고정하지 않아 `npm run dev`나 `5173`을 가정하면 �
 
 1. **앱 서버를 실행한 Terminal**을 클릭하고 `Ctrl+C`를 누릅니다. 셸 프롬프트가 다시
    보이면 서버가 멈춘 것입니다. Copilot Chat에는 입력하지 않습니다.
-2. **같은 Terminal · `workspace`**에서 아래 명령을 붙여 넣고 Enter를 누릅니다.
+2. **입력할 곳: 같은 Terminal · `workspace`.** 아래 명령을 붙여 넣고 Enter를 누릅니다.
 
 ```bash
 hol park run-a
@@ -71,7 +71,7 @@ hol park run-a
 | 목표 시간보다 오래 걸림 | 실행을 끊지 말고 완료 메시지를 기다립니다. 일시적 오류로 멈춘 경우 같은 세션에서 계속합니다 |
 | `npm`이 루트 `package.json`을 찾지 못함 | `pwd`가 저장소 루트라면 `cd workspace` 후 생성된 앱의 실행 명령을 사용합니다 |
 | `hol park`가 옮기지 못함 | 실행 중인 dev server를 멈추고 다시 실행합니다. 복구 경로가 출력되면 먼저 그 폴더를 확인합니다 |
-| `run-a` 보관본이 이미 있음 | 기존 결과를 남기려면 다른 이름으로 보관합니다. 덮어쓰려는 경우에만 `hol park run-a --force`를 사용합니다 |
+| `run-a` 보관본이 이미 있음 | 기존 결과가 이번 Run A라면 Lab 02로 갑니다. 다른 실습 결과라면 새 Codespace에서 시작하는 것이 안전합니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: 같은 prompt를 `copilot` 입력창에 넣습니다.

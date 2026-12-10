@@ -1,5 +1,5 @@
 ---
-description: Codespaces A/B 리허설의 실제 모델, 시간, AI credits, Team Check 결과와 측정 한계를 설명합니다.
+description: Codespaces A/B 리허설의 모델, 시간, AI credits, 개발 표준 준수 점수와 측정 한계를 설명합니다.
 ---
 
 # Model comparison — 비싼 model vs 잘 만든 harness
@@ -55,7 +55,7 @@ description: Codespaces A/B 리허설의 실제 모델, 시간, AI credits, Team
 | 하네스 | 없음 | Spec Kit 1.4.9 + Team Plugin 1.0.0 |
 | Copilot 실행 시간 | 4분 16초 (256초) | 6분 49초 (409초) |
 | AI credits | 16.51 | 8.95 |
-| Team Check (`mode=verified`) | 1/12 | 12/12 |
+| 개발 표준 준수 (`mode=verified`) | 1/12 | 12/12 |
 | 테스트 | Node.js 4개 | pytest 11개, Vitest 26개 |
 | 브라우저 확인 | 총 비용 `$6,941.40`, 에이전트 검색 | 브리핑, 에이전트 20개, 영업 부서 상세, 근거 링크 |
 
@@ -65,20 +65,22 @@ Run B는 specify 37초, plan 50초, tasks 19초, implement 303초였습니다. �
 Run B의 네 단계 값을 중복 합산하지 않았습니다.
 
 Run A는 자체 스택에서 동작했고 팀 기준 검사 04(승인된 패키지)를 통과했습니다. Run B는
-수용 기준 6개에 따라 작업 12개를 만들고 완료했습니다. 이번 1회에서 Run B는 AI credits를
+수용 기준 6개에 따라 작업 12개를 만들고 완료했습니다. 검사 스크립트(`Team Check`)는 통과한
+항목마다 1점을 줍니다. [항목별 채점표](../labs/05-verify.md#점수는-어떻게-계산하나요)를 참고하세요.
+이번 1회에서 Run B는 AI credits를
 약 46% 덜 사용했고 실행 시간은 더 길었습니다. 모델과 하네스를 함께 바꿨으므로 단독 효과나
 향후 비용을 추정할 수 없습니다. 아래의 이전 Claude 리허설 수치와도 합산하지 않습니다.
 
 [Lab 05](../labs/05-verify.md)에서 동일 실행의 화면 세 장, 두 앱의 실행 위치와 포트,
 실제 `hol report` 출력 예시를 볼 수 있습니다.
 
-![Codespace 실측 비교: Team Check A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](images/codespace-ab-comparison.svg)
+![Codespace 실측 비교: 개발 표준 준수 A 1/12 B 12/12, AI credits A 16.51 B 8.95, 실행 시간 A 4:16 B 6:49](images/codespace-ab-comparison.svg)
 
 ### 기업형 화면 패턴 적용 후 Run B 재실행
 
 새 Codespace에서 개선한 팀 플러그인 원본을 로컬로 로드한 뒤 **Copilot Fusion/High**로 다시
 생성했습니다. 네 단계의 CLI 세션을 별도로 실행해 합산한 결과는 **458초, 9.15 AI credits**였습니다.
-작업 11개, pytest 15개, Vitest 28개, 빌드, Team Check 12/12가 통과했습니다. 브라우저에서
+작업 11개를 완료했고, pytest 15개, Vitest 28개, 빌드와 개발 표준 준수 검사(12/12)가 통과했습니다. 브라우저에서
 왼쪽 메뉴, 첫 화면의 KPI·우선순위 카드, 비용 상세, Agent 20개와 모바일 배치를 확인했습니다.
 모델이 라우팅한 세션과 UI 규칙이 달라진 별도 실행이며, 위와 합산하지 않았습니다.
 

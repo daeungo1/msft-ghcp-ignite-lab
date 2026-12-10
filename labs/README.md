@@ -1,14 +1,16 @@
 ---
-description: Codespaces에서 두 모델 구성으로 Agent Control Tower를 만들고 비교하는 실습 가이드입니다.
+description: Codespaces에서 GitHub Copilot으로 팀 표준을 적용하고 작업에 맞는 모델과 추론 강도를 판단하는 실습 가이드입니다.
 ---
 
 # Lab guide — 60분
 
-> 같은 요구사항을 두 번 실행합니다. **GPT-6.1 Terra/High 단독** vs **Copilot Fusion/High + Team Plugin**.
-> 만들 것은 사내 AI agent 운영 책임자가 매일 아침 여는 **Agent Control Tower**입니다.
-> 숫자만 늘어놓은 dashboard가 아니라, 맨 위 briefing이 "무슨 일이, 왜, 지금 무엇을"을 글로 먼저 말합니다.
+> **GitHub Copilot으로 팀 표준에 맞게 만들고, 작업에 맞는 모델을 선택하는 실습입니다.**
 
-가이드는 브라우저에서 읽고, 실제 작업은 Codespace에서 합니다. 두 Run 모두 같은 한 줄 요청과 CSV를 사용합니다.
+* **요청에서 검증까지:** Spec Kit으로 명세·계획·작업을 만들고, 화면과 테스트로 확인합니다.
+* **팀 표준 적용:** Team Plugin의 시작 코드와 규칙을 활용하고, 자동 검사에서 벗어난 기준을 확인합니다.
+* **모델 선택:** Agent Control Tower를 두 번 만들고, 실제 동작·표준 준수·시간·AI credits를 따로 살펴봅니다.
+
+가이드는 브라우저에서 읽고, 작업은 Codespace에서 합니다. 두 Run에 같은 한 줄 요청과 CSV를 사용합니다.
 
 ## 어디에 입력하나요
 
@@ -26,9 +28,9 @@ description: Codespaces에서 두 모델 구성으로 Agent Control Tower를 만
 | [01 · Run A](01-run-a.md) | Copilot Chat: 한 줄 요청 → Terminal: 앱 실행과 `hol park run-a` | 앱이 브라우저에서 열리고 보관 후 `workspace`에는 원본 데이터만 보인다 |
 | [02 · Team Plugin 장착](02-team-plugin.md) | Terminal: 플러그인 설치, `hol init` | 팀 preset과 starter가 설치되고 Chat 명령 목록이 보인다 |
 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | 새 Copilot Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
-| [04 · Implement](04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 Team Check 결과를 확인한다 |
+| [04 · Implement](04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 개발 표준 준수 검사 결과를 확인한다 |
 | [05 · 확인과 비교](05-verify.md) | Terminal: 앱 실행·채점 → Ports: 브라우저 열기 | 두 앱과 `hol report` 점수를 비교한다 |
-| [06 · 표준 변경과 마무리](06-standard-change.md) | 진행자 시연: 플러그인 업데이트 | 앱에 새 버전이 반영된다 |
+| [06 · 표준 변경과 마무리](06-standard-change.md) | 선택: 진행자가 준비한 플러그인 업데이트 | 준비된 경우 앱에 새 버전이 반영된다 |
 
 실습은 약 60분을 목표로 하지만, 각 단계는 시간 대신 위 확인 포인트를 기준으로 넘어갑니다.
 
@@ -36,7 +38,7 @@ description: Codespaces에서 두 모델 구성으로 Agent Control Tower를 만
 
 ## 모델 선택과 Codespaces 실측
 
-| Run | 모델 | 하네스 | 실행 시간 | AI credits | Team Check |
+| Run | 모델 | 팀 하네스 | 실행 시간 | AI credits | 개발 표준 준수 |
 |---|---|---|---|---|---|
 | A | **GPT-6.1 Terra / High** | 없음 | 4분 16초 | 16.51 | 1/12 |
 | B | **Copilot Fusion(Auto) / High** (대안: MAI Code 2) | Spec Kit + Team Plugin | 6분 49초 | 8.95 | 12/12 |
@@ -46,12 +48,17 @@ description: Codespaces에서 두 모델 구성으로 Agent Control Tower를 만
 [Lab 05: 두 앱을 다시 열기](05-verify.md#두-앱을-다시-열기), 측정 조건은
 [Model comparison](../docs/model-comparison.md#2-codespaces-실측-terra-vs-fusion)을 참고하세요.
 
+개발 표준 준수 점수는 **팀 기준 12개 중 통과한 항목 수**입니다. 터미널에서는 `Team Check`로 표시됩니다.
+[항목별 채점표](05-verify.md#점수는-어떻게-계산하나요)에서 두 Run의 차이를 확인할 수 있습니다.
+모델과 팀 하네스가 함께 바뀐 비교입니다. Fusion의 사용량과 결과는 작업마다 다르므로 이 표는
+항상 가장 빠르거나 저렴한 모델을 정해 주는 순위표가 아닙니다.
+
 ![Codespace 실측 비교: A 1/12와 16.51 credits, B 12/12와 8.95 credits](../docs/images/codespace-ab-comparison.svg)
 
 ## 공통 규칙
 
 * Model은 위 표를 따릅니다. 고를 수 없는 model은 facilitator가 안내하는 대체 model을 쓰고 기록합니다.
-* Copilot이 tool 실행 승인을 물으면 이 codespace 안에서는 **Allow (this session)** 를 선택합니다.
+* Copilot이 도구 실행을 요청하면 명령을 확인하고 실습에 필요한 작업만 승인합니다.
 * `data/`의 CSV는 원천 데이터입니다. 고치지 않습니다. 설명은 `data/README.md`에 있습니다.
 * 목표 시간이 지나도 생성은 계속합니다. 체크포인트는 관람 모드용이며 자체 생성 실측과 구분합니다.
 * Copilot CLI가 편하면 각 Lab의 **CLI로 진행할 때** 상자를 따릅니다. 결과는 같습니다.
