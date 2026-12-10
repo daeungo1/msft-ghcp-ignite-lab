@@ -1,3 +1,7 @@
+---
+description: 실습 전에 참가자 계정, Codespaces 환경, 네트워크를 점검합니다.
+---
+
 # 사전 점검표
 
 행사 1주 전에 고객 담당자와 함께 확인합니다. 하나라도 막히면 대안을 정해 둡니다.
@@ -24,6 +28,11 @@
 > [!IMPORTANT]
 > 참가자는 원본 저장소에서 바로 Codespace를 만듭니다. Fork나 template 복제를 거치면
 > prebuild가 적용되지 않습니다.
+
+진행자가 터미널에서 검증할 때는 GitHub CLI에 `codespace` 권한을 승인한 뒤
+`gh codespace ssh -c <codespace-name>`으로 접속합니다. SSH 기능 추가 전에 만든
+Codespace에는 새 설정이 자동으로 적용되지 않으므로, 검증할 브랜치에서 새 Codespace를 만듭니다.
+GitHub CLI를 통한 접속에는 SSH 포트를 별도로 공개할 필요가 없습니다.
 
 ## 네트워크 allowlist
 

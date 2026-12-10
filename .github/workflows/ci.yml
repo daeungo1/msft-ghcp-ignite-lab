@@ -108,6 +108,7 @@ jobs:
             test "$(basename "$PWD")" = "workspace"
             ls -A
             echo "PATH=$PATH"
+            test -x /usr/sbin/sshd
             command -v hol uv specify copilot
             hol doctor
             specify --version
