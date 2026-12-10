@@ -8,7 +8,8 @@ description: 팀 하네스 없이 Copilot의 기본 기능으로 Agent Control T
 
 ### 1. Copilot에게 맡기기
 
-Run A에서는 팀 표준 없이 Copilot에 요청과 `data/agents.csv`만 줍니다.
+Run A에서는 요청과 `data/agents.csv`만 줍니다. 나중에 두 결과를 비교할 수 있도록,
+Copilot이 스스로 고른 스택과 실행 방법을 확인해 두세요.
 
 **입력할 곳: `workspace`를 연 VS Code의 Copilot Chat → Agent.** 모델이
 **GPT-6.1 Terra / High**인지 확인한 뒤 아래 문장을 붙여 넣고 Enter를 누릅니다.
@@ -55,7 +56,8 @@ hol park run-a
 
 ![Terra High 리허설 화면: 30일 비용, 에이전트 20개, 확인할 항목 3건](../docs/images/terra-run-a.png)
 
-브라우저에서 비교할 때는 화면이 잘 보이는지뿐 아니라, 어떤 기준으로 위험을 표시했는지도 살펴보세요.
+PR을 리뷰한다고 생각해 보세요. 화면이 잘 보여도, 위험 임계값은 우리가 맡긴 결정인지
+아니면 팀 기준을 미리 알려 줬어야 하는지 구분해 보세요.
 
 ## 대기 중 설명 (facilitator)
 
