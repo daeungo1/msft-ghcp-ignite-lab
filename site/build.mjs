@@ -160,7 +160,7 @@ function layout({ page, title, html, headings, index }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} · GHCP Ignite Lab</title>
-<meta name="description" content="GitHub Copilot harness hands-on lab: Spec Kit + Team Plugin으로 Agent Control Tower 만들기">
+<meta name="description" content="GitHub Copilot으로 팀 개발 표준을 적용하고, 작업에 맞는 모델과 추론 강도를 선택해 결과·시간·사용량을 검증하는 60분 실습 워크숍">
 <link rel="stylesheet" href="assets/site.css?v=${ASSET_VERSION}">
 <script>document.documentElement.dataset.theme = localStorage.getItem('hol-theme') || '';</script>
 </head>

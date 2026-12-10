@@ -4,46 +4,60 @@ description: 팀 표준을 업데이트하고 버전 변경이 화면에 적용�
 
 # 06 · 표준 변경과 마무리
 
-| 항목 | 내용 |
-|---|---|
-| 목표 | 표준이 version이 있는 package라는 것을 체험하고, 우리 팀 버전으로 바꾸는 방법을 봅니다 |
-| 결과 | 표준 1.1.0이 모든 참가자 프로젝트에 반영됨 (facilitator 시연) |
+## 진행할 것
 
-## 1. 표준이 바뀌면 (facilitator 주도, 5분)
+이 단계는 **진행자가 행사용 배포처에 새 버전을 준비한 경우만** 실행합니다.
+혼자 실습하거나 Lab 02에서 기본 배포처를 설치했다면 [내 팀에 적용하기](#내-팀에-적용하기)로 건너뜁니다.
 
-Facilitator가 Team Profile의 brand color를 바꾸고 `team-web-standards 1.1.0`을 release합니다.
-절차는 [standard-change-demo](../facilitator/standard-change-demo.md)에 있습니다.
+### 1. 플러그인 갱신
 
-진행자가 새 버전이 준비됐다고 알리면 **Terminal · `workspace`**에서 아래 명령을
-실행합니다. 설치된 플러그인만 갱신하는 단계이며 아직 앱 파일은 바뀌지 않습니다.
+**입력할 곳: Terminal · `workspace`.** 아래 두 줄을 순서대로 실행합니다.
+배포 목록을 먼저 갱신한 뒤 설치된 플러그인을 업데이트합니다. 아직 앱 파일은 바뀌지 않습니다.
 
 ```bash
+copilot plugin marketplace update ghcp-ignite-lab
 copilot plugin update team-web-standards@ghcp-ignite-lab
 ```
 
-VS Code에서는 Command Palette → **Chat: Update Plugins**.
+### 2. 바뀐 표준 확인
 
-그다음 Team Check를 실행하면 09번 항목이 바뀐 표준을 감지합니다.
+**입력할 곳: 같은 Terminal.**
 
-```text
-[FAIL] 09 색상은 token 변수만 (tokens.css = 팀 배포본)
-         tokens.css가 team-web-standards 1.1.0 배포본과 다름 → team-starter scaffold.mjs --sync
+```bash
+hol check
 ```
 
-**입력할 곳: Copilot Chat · `workspace`.** 새 표준 파일을 앱에 반영하도록 요청합니다.
+**예상 결과:** 09번 결과에 기존 디자인 토큰이 새 배포본과 다르다고 표시됩니다.
+
+### 3. 새 표준을 앱에 반영
+
+**입력할 곳: 새 Copilot Chat · `workspace`.** 진행자가 1.1.0을 배포했다면 아래와 같이 요청합니다.
 
 ```text
 /team-check 결과대로 팀 표준 1.1.0을 반영해줘
 ```
 
-Copilot은 팀 소유 파일을 직접 고치지 않고(hook이 막습니다) `scaffold.mjs --sync`로 갱신합니다.
-브라우저를 새로 고치면 브랜드 마크의 색과 footer의 버전이 바뀝니다.
+**예상 결과:** Copilot이 `scaffold.mjs --sync`로 갱신합니다. Run B 페이지를 새로 고치면 브랜드 마크 색과 하단 버전 표기가 바뀝니다.
 
-> **메시지**: 표준은 문서가 아니라 version이 있는 package입니다. 중앙에서 바꾸면 모두가 같이 바뀝니다.
+> [!NOTE]
+> **의미:** 플러그인 업데이트는 새 기준을 가져오고, 동기화는 그 기준을 앱 파일에 반영합니다.
 
-시간이 부족하면 facilitator 화면 시연으로 대체합니다.
+### 내 팀에 적용하기
 
-## 2. 우리 팀 버전으로 바꾸려면 (2분)
+팀에서 자주 어긋나는 기준 하나를 골라 보세요. Copilot이 미리 알아야 하는 기준은 팀 규칙과
+시작 코드에, 자동으로 판정할 수 있는 기준은 검사나 CI에 넣습니다. 다음 작업에서는 모델과
+effort를 하나씩 바꾸고 결과·시간·사용량을 기록해 팀에 맞는 조합을 찾습니다.
+
+## 확인
+
+* 시연에 참여했다면 검사 09번과 화면 하단의 버전을 확인합니다.
+* 실습이 끝나면 앱 서버를 중지합니다. 나중에 두 앱을 다시 보려면 Codespace를 삭제하지 말고 중지하세요.
+
+## 추가 설명
+
+진행자용 배포 절차: [표준 변경 시연](../facilitator/standard-change-demo.md).
+
+### 우리 팀 버전으로 바꾸기
 
 | 바꿀 곳 | 내용 |
 |---|---|
@@ -59,12 +73,12 @@ Copilot은 팀 소유 파일을 직접 고치지 않고(hook이 막습니다) `s
    `extraKnownMarketplaces`와 `enabledPlugins`를 둡니다. 자세한 내용은
    [concepts](../docs/concepts.md#3단-조직-통제)를 보세요.
 
-## 3. 돌아보기
+### 돌아보기
 
 | 질문 | 오늘의 답 |
 |---|---|
 | Harness가 없으면? | 돌아가는 앱. 다만 사람마다, 실행마다 다른 앱 |
 | Spec Kit은 무엇을 고정했나? | 무엇을 만들지: 요구, 수용 기준, 작업 순서 |
 | Team Plugin은 무엇을 고정했나? | 어떻게 만들지: stack, 구조, 화면, 품질 기준 |
-| 무엇이 강제이고 무엇이 안내인가? | Preset, skill, instructions는 안내. Hook과 Team Check는 script 판정 |
+| 무엇이 강제이고 무엇이 안내인가? | Preset, skill, instructions는 안내. Hook과 개발 표준 준수 검사는 스크립트로 판정 |
 | 표준이 바뀌면? | Plugin version을 올리면 모두가 같이 바뀐다 |

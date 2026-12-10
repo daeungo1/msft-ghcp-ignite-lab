@@ -4,21 +4,12 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 
 # 00 · 준비
 
-| 항목 | 내용 |
-|---|---|
-| 목표 | Copilot이 일할 Codespace를 열고 환경을 점검합니다 |
-| 결과 | `hol doctor`가 모두 OK |
-| 다음 | [01 · Run A](01-run-a.md) |
-
-## 할 일
+## 진행할 것
 
 ### 1. Codespace 열기
 
-1. GitHub에 로그인합니다. Copilot이 활성화된 계정이어야 합니다.
-   이 가이드는 별도 브라우저 탭으로 열어 둡니다: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>
-   (위쪽 타이머로 60분 진행을 보고, 각 Lab의 **확인** 항목을 체크합니다)
-2. 아래 링크로 Codespace를 만듭니다. Fork나 template 복제를 하지 않습니다.
-   prebuild는 원본 저장소에서 바로 만들 때만 적용됩니다.
+1. Copilot을 사용할 수 있는 GitHub 계정으로 로그인합니다. 이 가이드는 별도 탭에 둡니다.
+2. 아래 링크로 **새 Codespace**를 만듭니다. 이전 실습에서 쓰던 Codespace를 다시 열지 않습니다.
 
    **<https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1>**
 
@@ -54,15 +45,15 @@ Run A가 팀 파일이 아닌 공통 원본 데이터에서 출발하는지 확�
 
 ## 확인
 
-* `Node.js`, `npm`, `git`, `uv`, `Spec Kit CLI`(1.4.0 이상), `workspace`가 `OK`
-* `team-web-standards plugin은 아직 설치 전`이라는 `WARN`은 정상입니다 (Lab 02에서 설치)
+* `hol doctor`가 필수 항목을 통과했습니다. Team Plugin 미설치 경고는 정상입니다.
+* Explorer에 `data/agents.csv`가 보이고 이전 실습 코드가 없으면 [Lab 01](01-run-a.md)로 갑니다.
 
 ## 막혔을 때
 
 | 증상 | 조치 |
 |---|---|
 | Codespace 생성이 막힘 | 조직 정책을 facilitator에게 알립니다. 로컬 실행은 [prerequisites](../facilitator/prep-checklist.md#로컬-실행-대안)를 따릅니다 |
-| `hol: command not found` | `node ../scripts/hol.mjs doctor`로 실행합니다 |
+| `hol: command not found` | 새 Terminal을 열고, `workspace`에서 `node ../scripts/hol.mjs doctor`로 실행합니다 |
 | Chat에 Agent mode가 없음 | Copilot Chat extension을 최신으로 update하고 창을 reload합니다 |
 
 > [!NOTE]

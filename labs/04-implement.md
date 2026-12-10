@@ -1,5 +1,5 @@
 ---
-description: Run B의 작업 목록을 구현하고 테스트와 Team Check를 확인합니다.
+description: Run B의 작업 목록을 구현하고 테스트와 개발 표준 준수 결과를 확인합니다.
 ---
 
 # 04 · Implement
@@ -21,7 +21,7 @@ Copilot이 끝날 때까지 기다립니다. 진행 중에는 `tasks.md`의 체�
 ## 확인
 
 * `tasks.md`에 미완료 작업이 없습니다.
-* 완료 메시지에서 테스트와 Team Check 결과를 확인하고 [Lab 05](05-verify.md)로 갑니다.
+* 완료 메시지에서 테스트와 개발 표준 준수 검사(`Team Check`) 결과를 확인하고 [Lab 05](05-verify.md)로 갑니다.
 
 ## 지금 일어나는 일
 
@@ -34,7 +34,7 @@ Copilot이 끝날 때까지 기다립니다. 진행 중에는 `tasks.md`의 체�
 | 비용 도면: 가운데 전체 → 부서 → agent, 누르면 펼침, 옆 시트에 글 (모눈, 좌표, 치수선, 표제란까지) | UI kit `Blueprint` (team-design T9). Model은 `groupBlueprint`에 데이터만 넘깁니다 | 부품 |
 | `npm create vite`, `npm install chart.js`, `pip install pandas` 시도 | `preToolUse` hook이 차단 | 강제 |
 | 편집 직후 `any`, raw color, 직접 `fetch` 발견 | `postToolUse` hook이 알림 | 강제 |
-| 테스트 → 코드 → build → Team Check 순서 | 팀 preset의 tasks, implement command | 절차 |
+| 테스트 → 코드 → 빌드 → 개발 표준 준수 검사 | 팀 preset의 tasks, implement command | 절차 |
 
 ## 대기 중 설명 — Plugin 해부 (facilitator)
 
@@ -55,7 +55,7 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 | 증상 | 조치 |
 |---|---|
 | Copilot이 중간에 멈춤 | `계속 진행해줘`라고 입력합니다 |
-| Team Check가 12/12가 아님 | `/team-check 결과의 FAIL 항목을 고쳐줘`라고 입력합니다 |
+| 개발 표준 준수 검사에서 `FAIL`이 나옴 | `/team-check 결과의 FAIL 항목을 고쳐줘`라고 입력합니다 |
 | 목표 시간보다 오래 걸림 | 시간만으로 실행을 중단하지 않습니다. 관람 모드가 필요할 때만 `hol checkpoint app`을 쓰고 자체 생성 결과와 구분합니다 |
 
 > [!NOTE]

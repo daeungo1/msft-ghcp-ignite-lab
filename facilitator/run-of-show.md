@@ -4,10 +4,14 @@ description: 진행자가 60분 실습의 목표 시간과 확인할 결과를 �
 
 # 진행표 (Run of Show) — 60분
 
-> 같은 요구사항을 두 번 실행합니다. GPT-6.1 Terra/High 단독, Copilot Fusion/High + Team Plugin.
+> 목표: Copilot에 팀 기준을 전달하고 결과를 검증하며, 다음 작업에 맞는 모델과 effort를 판단한다.
 
 Codespaces 리허설 1회에서 Copilot 실행은 Run A 4분 16초, Run B 6분 49초였습니다.
 아래 시간은 진행 목표이며, 느린 실행을 끊는 기준이 아닙니다. [리허설 기록](rehearsal-log.md)을 참고하세요.
+
+두 Run은 워크숍 목표를 보여 주는 실습입니다. 기본 Copilot 기능은 양쪽 모두 쓰이며,
+Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다. 마칠 때는 팀에 적용할 규칙 또는
+자동 검사 하나와, 모델·effort를 다음에 비교할 작업 하나를 참가자에게 적어 보게 합니다.
 
 ## 한눈에 보기
 

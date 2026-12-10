@@ -13,7 +13,8 @@ Fusion이 없다면 **MAI Code 2**로 진행하고 실제 모델을 기록합니
 
 ### 2. 플러그인과 시작 코드 준비
 
-**입력할 곳: Terminal · `workspace`.** 세 줄을 위에서부터 실행합니다.
+**입력할 곳: Terminal · `workspace`.** 아래 명령을 한 줄씩 실행합니다. 앞 명령이 성공한 뒤 다음 줄로 넘어갑니다.
+진행자가 행사용 배포처를 안내했다면 첫 줄의 저장소 주소만 바꿉니다.
 
 ```bash
 copilot plugin marketplace add daeungo1/msft-ghcp-ignite-lab
@@ -27,12 +28,11 @@ hol init
 ## 확인
 
 * Terminal에 `team starter와 의존성이 준비됐습니다`가 보입니다.
-* Copilot Chat에서 `/speckit-specify`가 보이면 [Lab 03](03-spec-plan-tasks.md)으로 갑니다.
+* **새 Copilot Chat**을 열고 `/speckit-specify`가 보이면 [Lab 03](03-spec-plan-tasks.md)으로 갑니다.
 
 ## 추가 설명
 
 VS Code UI로 설치하려면 **Chat: Open Customizations → Plugins → Browse**에서 Marketplace를 추가합니다.
-행사용 fork를 안내받았다면 첫 명령의 주소를 바꿉니다.
 CLI에서 모델을 선택하려면 `/model` 또는 `copilot --experimental --model fusion --fusion-tier high`를 사용합니다.
 
 ## 막혔을 때
