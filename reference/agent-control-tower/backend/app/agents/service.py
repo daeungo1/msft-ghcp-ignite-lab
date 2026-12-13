@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.agents import repository
 from app.agents.models import AgentUsage
 from app.agents.schemas import AgentCsvRow, AgentRead, KpisRead, OverviewRead
+from app.errors import DataFileError
 from app.ingest import read_csv
 from app.insights import (
     BriefingRead,
@@ -36,7 +37,14 @@ EVIDENCE = "widget-agents"
 
 def load_source_data(session: Session, data_path: Path) -> None:
     """Read data/agents.csv into SQLite. A missing or broken file raises DataFileError."""
-    repository.replace_all(session, read_csv(data_path / "agents.csv", AgentCsvRow))
+    path = data_path / "agents.csv"
+    rows = read_csv(path, AgentCsvRow)
+    seen: set[str] = set()
+    for row in rows:
+        if row.agent_id in seen:
+            raise DataFileError(f"{path.name}: 중복 agent_id: {row.agent_id}")
+        seen.add(row.agent_id)
+    repository.replace_all(session, rows)
 
 
 def _state(agent: AgentUsage) -> tuple[AgentRead, list[InsightRead]]:
@@ -127,7 +135,7 @@ def get_overview(session: Session) -> OverviewRead:
         period_end=PERIOD_END,
         days=DAYS,
         briefing=BriefingRead(
-            headline=headline(DAYS, totals.cost_usd, totals.prev_cost_usd, insights)
+            headline=headline(DAYS, totals.cost_usd, totals.prev_cost_usd, candidates)
             if agents
             else "데이터가 없습니다.",
             insights=insights,

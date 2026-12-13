@@ -2,7 +2,7 @@ import { AppShell, Card, PageHeader } from '../shared/ui';
 
 export function App() {
   return (
-    <AppShell appName="__APP_NAME__" description="Contoso golden path로 생성한 앱입니다.">
+    <AppShell appName={"__APP_NAME__"} description="Contoso golden path로 생성한 앱입니다.">
       <PageHeader
         kicker="00 · GOLDEN PATH"
         title="시작하기"

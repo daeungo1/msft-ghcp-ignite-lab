@@ -42,7 +42,7 @@ function spawnPortable(command, args, options) {
 
 function run(command, args, options = {}) {
   const result = spawnPortable(command, args, { encoding: 'utf8', ...options });
-  return { ok: result.status === 0, out: `${result.stdout ?? ''}${result.stderr ?? ''}`.trim(), status: result.status };
+  return { ok: result.status === 0, out: `${result.stdout ?? ''}${result.stderr ?? ''}`.trim() || result.error?.message || '', status: result.status };
 }
 
 function runVisible(command, args, cwd) {
@@ -61,19 +61,29 @@ function workspaceEntries() {
 }
 
 function gitCommit(directory, message) {
-  // Never commit into a parent repository (for example a git repo in the home folder).
-  if (!existsSync(join(directory, '.git'))) {
-    run('git', ['init', '-q', '-b', 'main'], { cwd: directory });
+  function gitStep(args, step = args[0]) {
+    const result = run('git', args, { cwd: directory });
+    if (!result.ok) {
+      fail(`git ${step}: ${result.out || `exit ${result.status}`}`);
+    }
+    return result.ok;
   }
-  run('git', ['add', '-A'], { cwd: directory });
+
+  // Never commit into a parent repository (for example a git repo in the home folder).
+  if (!existsSync(join(directory, '.git')) && !gitStep(['init', '-q', '-b', 'main'])) return false;
+  if (!gitStep(['add', '-A'])) return false;
   const identity = run('git', ['config', 'user.email'], { cwd: directory }).ok
     ? []
     : ['-c', 'user.name=GHCP Lab', '-c', 'user.email=lab@example.com'];
-  run('git', [...identity, 'commit', '-q', '-m', message, '--allow-empty'], { cwd: directory });
+  return gitStep([...identity, 'commit', '-q', '-m', message, '--allow-empty'], 'commit');
 }
 
 function gitInit(directory) {
-  gitCommit(directory, 'chore: start lab workspace');
+  return gitCommit(directory, 'chore: start lab workspace');
+}
+
+function hasGitHead(directory) {
+  return existsSync(join(directory, '.git')) && run('git', ['rev-parse', '--verify', 'HEAD'], { cwd: directory }).ok;
 }
 
 /** Finds an installed team-web-standards plugin, falling back to the copy in this repository. */
@@ -232,7 +242,7 @@ function doctor() {
   } else {
     ok(`Spec Kit script용 Python: ${specKitPython().label} (PyYAML 있음)`);
   }
-  if (existsSync(join(WORKSPACE, '.git'))) {
+  if (hasGitHead(WORKSPACE)) {
     const extra = workspaceEntries();
     ok(`workspace: ${relative(LAB_ROOT, WORKSPACE)} (${extra.length ? `${extra.length}개 항목` : '깨끗함'})`);
   } else {
@@ -255,8 +265,11 @@ function setup() {
   if (!existsSync(join(WORKSPACE, 'data'))) {
     cpSync(LAB_DATA, join(WORKSPACE, 'data'), { recursive: true });
   }
-  if (!existsSync(join(WORKSPACE, '.git'))) {
-    gitInit(WORKSPACE);
+  if (!hasGitHead(WORKSPACE)) {
+    if (!gitInit(WORKSPACE)) {
+      process.exitCode = 1;
+      return;
+    }
     ok(`workspace 준비: ${WORKSPACE}`);
   } else {
     ok(`workspace 이미 준비됨: ${WORKSPACE}`);
@@ -302,8 +315,7 @@ function park(name, force) {
     if (!existsSync(join(next, 'data', 'agents.csv'))) {
       throw new Error('lab/data/agents.csv가 없습니다.');
     }
-    gitInit(next);
-    if (!existsSync(join(next, '.git')) || !run('git', ['rev-parse', '--verify', 'HEAD'], { cwd: next }).ok) {
+    if (!gitInit(next)) {
       throw new Error('새 workspace의 Git 초기화에 실패했습니다.');
     }
     for (const entry of [...entries, ...LAB_INPUTS, '.git']) {
@@ -408,7 +420,10 @@ function init() {
     process.exitCode = 1;
     return;
   }
-  gitCommit(WORKSPACE, 'chore: team preset and golden path');
+  if (!gitCommit(WORKSPACE, 'chore: team preset and golden path')) {
+    process.exitCode = 1;
+    return;
+  }
   ok('team starter와 의존성이 준비됐습니다.');
   console.log('\n다음: Copilot Chat에서 /speckit-specify 를 실행합니다 (labs/03-spec-plan-tasks.md).');
 }
@@ -540,10 +555,25 @@ function checkpoint(stage) {
   }
   if (stage === 'app') {
     const skip = (path) => /(^|[\\/])(node_modules|\.venv|dist|__pycache__)([\\/]|$)/.test(path) || /^backend[\\/]data([\\/]|$)/.test(path);
-    for (const entry of readdirSync(REFERENCE)) {
-      if (skip(entry)) {
-        continue;
+    const entries = readdirSync(REFERENCE).filter((entry) => !skip(entry));
+    const existing = entries.filter((entry) => existsSync(join(WORKSPACE, entry)));
+    if (existing.length) {
+      mkdirSync(RUNS, { recursive: true });
+      if (!lstatSync(RUNS).isDirectory()) {
+        fail('.runs는 실제 디렉터리여야 합니다.');
+        process.exitCode = 1;
+        return;
       }
+      const backup = mkdtempSync(join(RUNS, 'checkpoint-'));
+      for (const entry of existing) {
+        cpSync(join(WORKSPACE, entry), join(backup, entry), {
+          recursive: true,
+          filter: (source) => !skip(relative(WORKSPACE, source)),
+        });
+      }
+      ok(`교체될 수 있는 기존 파일을 ${relative(LAB_ROOT, backup)}에 보관했습니다.`);
+    }
+    for (const entry of entries) {
       cpSync(join(REFERENCE, entry), join(WORKSPACE, entry), {
         recursive: true,
         force: true,
@@ -551,7 +581,11 @@ function checkpoint(stage) {
       });
     }
     ok(`완성본(${relative(LAB_ROOT, REFERENCE)})을 workspace에 복사했습니다.`);
-    runVisible('npm', ['run', 'setup'], WORKSPACE);
+    if (!runVisible('npm', ['run', 'setup'], WORKSPACE)) {
+      fail('npm run setup이 실패했습니다. 위 출력을 확인한 뒤 workspace에서 npm run setup을 다시 실행하세요.');
+      process.exitCode = 1;
+      return;
+    }
     console.log('\n다음: npm run dev 로 화면을 확인하고 /team-check 를 실행하세요.');
     return;
   }

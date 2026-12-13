@@ -56,7 +56,7 @@ Facilitator가 [plugin 폴더](../plugins/team-web-standards/)를 순서대로 �
 |---|---|
 | Copilot이 중간에 멈춤 | `계속 진행해줘`라고 입력합니다 |
 | 개발 표준 준수 검사에서 `FAIL`이 나옴 | `/team-check 결과의 FAIL 항목을 고쳐줘`라고 입력합니다 |
-| 목표 시간보다 오래 걸림 | 시간만으로 실행을 중단하지 않습니다. 관람 모드가 필요할 때만 `hol checkpoint app`을 쓰고 자체 생성 결과와 구분합니다 |
+| 목표 시간보다 오래 걸림 | 시간만으로 실행을 중단하지 않습니다. 관람 모드로 전환할 때만 구현을 중지한 뒤 `hol checkpoint app`을 실행합니다. 교체 대상의 기존 파일은 `.runs/checkpoint-*`에 보관됩니다. 자체 생성 결과와 구분합니다 |
 
 > [!NOTE]
 > **CLI로 진행할 때**: `/speckit-implement`를 입력합니다. Hook은 CLI에서도 같은 script로 실행됩니다.

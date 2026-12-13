@@ -8,6 +8,9 @@ description: 두 앱을 열고 개발 표준 준수 점수가 어떻게 계산�
 
 ### 두 앱을 다시 열기
 
+Lab 01에서 이미 Run A를 브라우저로 확인했다면 다시 실행하지 않아도 비교 점수를 낼 수 있습니다.
+Run B만 확인하려면 [화면 확인](#1-화면-확인)으로 바로 갑니다.
+
 두 앱은 **생성한 Codespace에** 있습니다. 같은 브랜치로 새 Codespace를 열어도 이전 생성물이 따라오지
 않습니다. GitHub의 **Codespaces** 목록에서 이번 실습에 사용한 인스턴스를 다시 여세요.
 
@@ -27,43 +30,33 @@ Run A의 웹 소스는 보관본의 `index.html`과 `app.js`에 있었습니다.
 포트가 안 보이면 **Forward a Port**로 추가하고 **Private**을 유지하세요. 포트가 겹치면
 먼저 연 서버를 `Ctrl+C`로 종료합니다.
 
+![포트가 목록에 없을 때: Codespaces 하단 Ports 탭의 녹색 Forward a Port 버튼](../docs/images/codespace-ports.png)
+
 ### 1. 화면 확인
 
-위 표의 Run B 명령으로 실행한 뒤 Ports 탭의 **5173**을 엽니다. API가 몇 초 늦게 뜨면
+Run B가 아직 실행 중이 아니면 **Terminal · `workspace`**에서 `npm run dev`를 실행합니다.
+Ports 탭의 **5173 → Open in Browser**를 누릅니다. API가 몇 초 늦게 뜨면
 "서버에 연결할 수 없습니다"가 보일 수 있습니다. **다시 시도**를 누릅니다.
 
 Run B에서 `$6,941` 비용, 조치할 일 3건, Agent 목록을 확인하세요.
 **비용 분석 → 영업**을 눌러 상세를 열고, 카드의 **근거 보기**로 Agent 목록에 이동합니다.
 
-### 2. 개발 표준 준수 검사
+![Run B 개요 예시: 왼쪽 메뉴, 30일 비용 브리핑, 핵심 지표, 조치 카드](../docs/images/fusion-enterprise-overview.png)
 
-**입력할 곳: 새 Terminal · `workspace`.** 앱이 실행 중인 Terminal은 그대로 두고
-**Terminal → New Terminal**을 엽니다. `pwd`가 저장소 루트에서 끝나면 `cd workspace`부터 실행하세요.
-아래 명령은 Run B가 팀 표준에 맞는지 검사합니다.
-Copilot Chat에서 검사하려면 아래 명령 대신 `/team-check`를 입력합니다.
+![Run B 비용 분석 예시: 도면에서 영업 부서를 선택하면 오른쪽에 에이전트별 상세가 표시됨](../docs/images/fusion-enterprise-blueprint.png)
 
-```bash
-hol check
-```
+### 2. Run A와 비교하고 결과 보내기
 
-**예상 결과:** 터미널에 `Team Check`라는 이름으로 항목별 `PASS` 또는 `FAIL`과 이유가 나옵니다.
-모델이 아니라 CI에서도 쓰는 스크립트가 판정합니다. `FAIL`이 있으면 이유를 먼저 확인하세요.
-
-### 3. Run A와 비교, 그리고 결과 보내기
-
-**입력할 곳: 같은 Terminal · `workspace`.** 이제 보관한 Run A와 현재 Run B를
-같은 기준으로 나란히 채점합니다.
-
-```bash
-hol compare
-```
-
-이어서 **같은 Terminal**에서 아래 명령을 실행합니다. 출력된 `HOL-RESULT` 두 줄을
-복사해 **진행자가 안내한 실습 채팅**에 붙여 넣습니다(Copilot Chat이 아닙니다).
+**입력할 곳: Terminal · `workspace`.** 앱 서버가 터미널을 사용 중일 때만 새 Terminal을 엽니다.
+아래 명령 한 번으로 보관한 Run A와 현재 Run B를 같은 기준으로 채점합니다.
 
 ```bash
 hol report
 ```
+
+`HOL-RESULT`의 `score`를 비교하고, 공유 요청을 받았다면 두 줄을 **실습 채팅**에 붙여 넣습니다(Copilot Chat이 아닙니다).
+실패 이유가 필요할 때만 Run B에 `hol check`를 실행합니다. 공유할 필요 없이 두 앱의 항목별 비교표만
+보고 싶다면 `hol report` **대신** `hol compare`를 실행하세요. 두 명령 모두 기본 모드에서 테스트를 실행합니다.
 
 > [!NOTE]
 > **의미:** 자동 검사는 반복되는 리뷰 항목을 대신 확인합니다. `12/12`는 팀의 개발 표준 12개를 모두 통과했다는 뜻이고, 실제 동작과 화면이 의도에 맞는지는 직접 확인합니다.
@@ -74,9 +67,9 @@ hol report
 
 ## 확인
 
-* 두 앱이 브라우저에서 열립니다.
+* Run A는 Lab 01에서, Run B는 이번 단계에서 브라우저로 확인했습니다.
 * Run B의 비용 상세와 근거 링크가 동작합니다.
-* `HOL-RESULT`에 `run=A`와 `run=B`가 한 줄씩 나옵니다. 공유 후 [Lab 06](06-standard-change.md)으로 갑니다.
+* 두 앱의 점수를 확인했습니다. [Lab 06](06-standard-change.md)의 표준 변경 시연은 선택입니다.
 
 ## 점수는 어떻게 계산하나요
 
@@ -97,13 +90,7 @@ hol report
 Run A도 브라우저에서 동작했고 자체 Node.js 테스트 4개가 통과했습니다. 다만 11번은
 **팀이 지정한** pytest와 Vitest를 기준으로 검사하므로, Run A의 자체 테스트는 이 점수에 포함되지 않습니다.
 
-## 추가 설명과 화면 예시
-
-![실제 Codespaces Ports 탭의 Forward a Port 버튼](../docs/images/codespace-ports.png)
-
-![개선한 팀 패턴으로 Fusion High가 다시 생성한 Run B 운영 대시보드](../docs/images/fusion-enterprise-overview.png)
-
-![다시 생성한 Run B에서 비용 도면의 영업 부서를 펼친 화면](../docs/images/fusion-enterprise-blueprint.png)
+## 추가 설명
 
 [실측 결과와 이전 화면](../docs/model-comparison.md#2-codespaces-실측-terra-vs-fusion)을 함께 볼 수 있습니다.
 `hol compare`와 `hol report`에 `--fast`를 붙이면 11번을 생략해 **11점 만점**으로 따로 집계합니다. 기본 모드의 12점 만점과 섞어 비교하지 않습니다.
@@ -134,4 +121,4 @@ Chat의 agent picker에서 **team-reviewer**를 고르고 `리뷰해줘`를 입�
 | 화면에 "서버에 연결할 수 없습니다" | **다시 시도**. 계속되면 `npm run dev` 출력에서 `[api]` 오류를 확인합니다 |
 | "데이터 파일이 없습니다" | `data/` 폴더가 workspace에 있는지 확인합니다. 없으면 `hol setup` |
 | 점수가 낮음 | Chat에 `/team-check 결과의 FAIL 항목을 고쳐줘` |
-| 구현이 아직 실행 중 | 완료 후 검증합니다. 관람 모드로 전환할 때만 `hol checkpoint app`을 쓰고 자체 생성 점수와 구분합니다 |
+| 구현이 아직 실행 중 | 완료 후 검증합니다. 관람 모드로 전환할 때만 구현을 중지한 뒤 `hol checkpoint app`을 실행합니다. 기존 파일은 `.runs/checkpoint-*`에 보관되며, 결과는 자체 생성 점수와 구분합니다 |

@@ -6,8 +6,8 @@ description: 한 줄 요청에서 팀 표준에 맞춘 Spec Kit 산출물 세 �
 
 ## 진행할 것
 
-**입력할 곳: `workspace`를 연 VS Code의 새 Copilot Chat → Agent.** Fusion/High가
-선택됐는지 확인합니다. 아래 세 명령은 결과를 확인한 뒤 하나씩 실행하세요.
+**입력할 곳: Lab 02에서 연 Run B용 Copilot Chat → Agent.** 새 Chat을 추가로 열지 않습니다.
+아래 세 명령은 각각 산출물을 확인한 뒤 같은 Chat에서 다음 명령을 실행하세요.
 
 ### 1. Specify
 
@@ -28,6 +28,8 @@ description: 한 줄 요청에서 팀 표준에 맞춘 Spec Kit 산출물 세 �
 **예상 결과:** `plan.md`에 팀 스택, 화면 구성, 브리핑 계산 규칙이 적힙니다.
 다른 방식으로 구현하길 원한다면 이 단계에서 계획을 수정하세요.
 
+![Codespaces 편집기에서 plan.md를 연 예시: Technical Context와 Team Standard Check 섹션](../docs/images/codespace-plan.png)
+
 ### 3. Tasks
 
 **입력할 곳: 같은 Copilot Chat.**
@@ -46,8 +48,6 @@ description: 한 줄 요청에서 팀 표준에 맞춘 Spec Kit 산출물 세 �
 * `specs/001-agent-control-tower/`에 `spec.md`, `plan.md`, `tasks.md`가 있으면 [Lab 04](04-implement.md)로 갑니다.
 
 ## 추가 설명
-
-![Codespace의 실제 VS Code 편집기: plan.md의 팀 스택과 표준 확인 표](../docs/images/codespace-plan.png)
 
 팀 preset이 예산·오류 임계값과 화면 구성 기준을 명세에 넣습니다. `plan.md`에서
 React와 FastAPI 스택, `app.insights`의 브리핑 계산 규칙을 확인할 수 있습니다.

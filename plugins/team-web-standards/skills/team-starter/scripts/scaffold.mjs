@@ -8,7 +8,7 @@
 //   node scaffold.mjs [target-dir] --sync                           refresh team-owned files after a plugin update
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -94,10 +94,9 @@ function main() {
   const target = resolve(options.target);
   const previous = readMarker(target);
   const appName = (options.name ?? previous?.appName ?? basename(target)).trim() || 'Team App';
-  const replacements = [
-    ['__APP_NAME__', appName],
-    ['__PACKAGE_NAME__', toPackageName(appName)],
-  ];
+  const packageName = toPackageName(appName);
+  const escapedName = JSON.stringify(appName).slice(1, -1);
+  const htmlName = appName.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
   const teamOwned = new Set(profile.teamOwnedFiles);
 
   mkdirSync(target, { recursive: true });
@@ -112,10 +111,11 @@ function main() {
       continue;
     }
     const destination = join(target, renamed);
-    let content = readFileSync(source, 'utf8');
-    for (const [placeholder, value] of replacements) {
-      content = content.split(placeholder).join(value);
-    }
+    const extension = extname(source);
+    const name = extension === '.html' ? htmlName : ['.json', '.toml', '.py', '.tsx'].includes(extension) ? escapedName : appName;
+    const content = readFileSync(source, 'utf8')
+      .replaceAll('__PACKAGE_NAME__', packageName)
+      .replaceAll('__APP_NAME__', () => name);
 
     if (existsSync(destination) && !options.force && !options.sync) {
       if (renamed === '.gitignore') {

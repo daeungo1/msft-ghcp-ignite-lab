@@ -237,8 +237,8 @@ Model이 할 일이 "결정"에서 "정해진 틀 안의 구현"으로 줄어들
 
 1. Lab 01 (Run A): **GPT-6.1 Terra / High**를 고르고 프롬프트를 보낼 때 측정을 시작합니다.
 2. Lab 02–04 (Run B): **Copilot Fusion(Auto) / High**로 바꿉니다. Fusion을 쓸 수 없으면 **MAI Code 2**로 진행하고 실제 설정을 기록합니다.
-3. Lab 05: `hol compare`의 점수, 두 화면, 시간, 사용한 AI credits(Copilot CLI는 `/usage`)를 적고,
-   `hol report` 한 줄을 채팅에 보냅니다. 기록 양식은 [리허설 기록](../facilitator/rehearsal-log.md)에 있습니다.
+3. Lab 05: `hol report`의 점수, 두 화면, 시간, 사용한 AI credits(Copilot CLI는 `/usage`)를 적습니다.
+   공유 요청이 있으면 `HOL-RESULT` 두 줄을 채팅에 보냅니다. 기록 양식은 [리허설 기록](../facilitator/rehearsal-log.md)에 있습니다.
 
 ## 한계
 

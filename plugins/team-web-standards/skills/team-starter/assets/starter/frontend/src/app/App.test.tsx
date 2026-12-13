@@ -6,7 +6,7 @@ describe('App shell', () => {
   it('shows the app name and the team standard badge', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('__APP_NAME__');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("__APP_NAME__");
     expect(screen.getByText(/^team-web-standards \d+\.\d+\.\d+$/)).toBeInTheDocument();
   });
 });

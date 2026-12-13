@@ -34,7 +34,7 @@ function files(directory) {
 
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
-function tempLab(test) {
+function tempLab(test, extraEnv = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'ignite-hol-'));
   test.after(() => rmSync(directory, { recursive: true, force: true }));
   function write(file, text) {
@@ -56,6 +56,7 @@ function tempLab(test) {
         GIT_COMMITTER_NAME: 'Lab Test',
         GIT_COMMITTER_EMAIL: 'lab-test@example.com',
         NO_COLOR: '1',
+        ...extraEnv,
       },
     });
   }
@@ -134,6 +135,28 @@ describe('lab content', () => {
       assert.match(result.stdout, /Run B  n=1  중앙값 11\/11.*mode=static/);
       assert.match(result.stdout, /Run B  n=1  중앙값 12\/12.*mode=legacy/);
     });
+  });
+
+  it('fails setup if Git cannot create the workspace commit', (test) => {
+    const lab = tempLab(test, { GIT_AUTHOR_NAME: '', GIT_COMMITTER_NAME: '' });
+    lab.write('lab/data/agents.csv', 'id\n');
+    const result = lab.hol('setup');
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stdout, /git commit/);
+  });
+
+  it('backs up participant files and reports a failed checkpoint installation', (test) => {
+    const lab = tempLab(test);
+    lab.write('workspace/frontend/src/App.tsx', 'participant work\n');
+    lab.write('reference/agent-control-tower/frontend/src/App.tsx', 'reference app\n');
+    lab.write('reference/agent-control-tower/package.json', JSON.stringify({ scripts: { setup: 'node -e "process.exit(7)"' } }));
+    const result = lab.hol('checkpoint', 'app');
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.doesNotMatch(result.stdout, /npm run dev/);
+    const runs = join(lab.directory, '.runs');
+    const [backup] = readdirSync(runs);
+    assert.match(backup, /^checkpoint-/);
+    assert.equal(read(join(runs, backup, 'frontend/src/App.tsx')), 'participant work\n');
   });
 
   it('ships the generated CSV data unchanged to lab/, workspace/, and the reference app', () => {

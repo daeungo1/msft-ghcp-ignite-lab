@@ -6,12 +6,7 @@ description: Run B에서 Copilot Fusion High와 Team Plugin을 준비합니다.
 
 ## 진행할 것
 
-### 1. 모델 바꾸기
-
-새 Chat의 model picker에서 **Copilot Fusion(Auto) → Effort High**를 선택합니다.
-Fusion이 없다면 **MAI Code 2**로 진행하고 실제 모델을 기록합니다.
-
-### 2. 플러그인과 시작 코드 준비
+### 1. 플러그인과 시작 코드 준비
 
 **입력할 곳: Terminal · `workspace`.** 아래 명령을 한 줄씩 실행합니다. 앞 명령이 성공한 뒤 다음 줄로 넘어갑니다.
 진행자가 행사용 배포처를 안내했다면 첫 줄의 저장소 주소만 바꿉니다.
@@ -25,10 +20,16 @@ hol init
 > [!NOTE]
 > **의미:** 매번 프롬프트에 팀 스택과 규칙을 다시 적지 않아도 됩니다. `hol init`이 규칙·공통 UI·시작 코드를 준비하므로 Copilot은 앱 기능에 집중할 수 있습니다.
 
+### 2. Run B용 Chat 열기
+
+설치가 끝나면 **새 Copilot Chat → Agent**를 엽니다. 모델 선택기에서
+**Copilot Fusion(Auto) → Effort High**를 선택합니다. Fusion이나 High를 선택할 수 없으면
+**MAI Code 2**로 진행하고 실제 모델과 effort를 기록합니다. 이 Chat을 Lab 03–04에서 계속 사용합니다.
+
 ## 확인
 
 * Terminal에 `team starter와 의존성이 준비됐습니다`가 보입니다.
-* **새 Copilot Chat**을 열고 `/speckit-specify`가 보이면 [Lab 03](03-spec-plan-tasks.md)으로 갑니다.
+* 방금 연 Chat에서 `/speckit-specify`가 보이면 [Lab 03](03-spec-plan-tasks.md)으로 갑니다.
 
 ## 참고: 내 팀 하네스를 플러그인으로 묶기
 
@@ -64,7 +65,8 @@ hol init
 ## 추가 설명
 
 VS Code UI로 설치하려면 **Chat: Open Customizations → Plugins → Browse**에서 Marketplace를 추가합니다.
-CLI에서 모델을 선택하려면 `/model` 또는 `copilot --experimental --model fusion --fusion-tier high`를 사용합니다.
+CLI에서는 `/model`로 선택합니다. Auto에 High를 지정할 수 없는 버전에서는
+`copilot --model mai-code-2 --reasoning-effort high`로 Run B 세션을 시작합니다.
 
 ### 내 팀 규칙을 넣는 짧은 작성 예시
 

@@ -24,10 +24,11 @@ copilot plugin update team-web-standards@ghcp-ignite-lab
 **입력할 곳: 같은 Terminal.**
 
 ```bash
-hol check
+hol check --fast
 ```
 
 **예상 결과:** 09번 결과에 기존 디자인 토큰이 새 배포본과 다르다고 표시됩니다.
+이번 단계는 토큰 차이만 확인하므로 테스트는 다시 실행하지 않습니다.
 
 ### 3. 새 표준을 앱에 반영
 
