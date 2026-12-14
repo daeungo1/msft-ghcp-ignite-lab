@@ -14,17 +14,22 @@ Run B만 확인하려면 [화면 확인](#1-화면-확인)으로 바로 갑니�
 두 앱은 **생성한 Codespace에** 있습니다. 같은 브랜치로 새 Codespace를 열어도 이전 생성물이 따라오지
 않습니다. GitHub의 **Codespaces** 목록에서 이번 실습에 사용한 인스턴스를 다시 여세요.
 
-터미널 위치에 맞춰 명령을 선택합니다. 아래 Run A 명령은 이번 리허설의 예시입니다.
-자신의 Run A는 생성된 README에 적힌 명령과 포트를 사용합니다.
+**입력할 곳: VS Code → Terminal · `workspace`.** 터미널이 저장소 루트에서 열렸다면 먼저
+`cd workspace`를 입력합니다. 이미 `workspace`에 있다면 바로 아래 명령을 복사하세요.
+두 앱을 동시에 열려면 각각 다른 터미널에서 실행합니다.
 
-| 앱 | 저장소 루트에서 | `workspace`에서 | 리허설 포트 |
-|---|---|---|---|
-| Run A 보관본 | `(cd .runs/run-a && npm start)` | `(cd ../.runs/run-a && npm start)` | `3000` |
-| Run B | `(cd workspace && npm run dev)` | `npm run dev` | 웹 `5173`, API `8000` |
+**Run A 다시 열기 (선택).** 아래는 `npm start`를 쓴 리허설 예시이며, 웹 포트는 `3000`이었습니다.
+내 Run A의 실행 명령이나 포트가 다르면 보관본의 README를 따릅니다.
 
-Run A의 웹 소스는 보관본의 `index.html`과 `app.js`에 있었습니다. Run B의 웹 소스는
-`workspace/frontend/src/features/agents/`에 있지만, **실행은 `workspace`에서** 해야 API도 함께 뜹니다.
-저장소 루트에는 `package.json`이 없으므로 거기서 `npm run dev`만 입력하면 `ENOENT`가 납니다.
+```bash
+(cd ../.runs/run-a && npm start)
+```
+
+**Run B 열기.** 아래 명령을 `workspace`에서 실행하면 웹 `5173`과 API `8000`이 함께 뜹니다.
+
+```bash
+npm run dev
+```
 
 터미널에 서버가 뜨면 **Ports** 탭 → 해당 포트 → **Open in Browser**를 누릅니다.
 포트가 안 보이면 **Forward a Port**로 추가하고 **Private**을 유지하세요. 포트가 겹치면
@@ -116,7 +121,7 @@ Chat의 agent picker에서 **team-reviewer**를 고르고 `리뷰해줘`를 입�
 | 증상 | 조치 |
 |---|---|
 | 포트가 이미 사용 중 | 같은 포트에서 실행한 서버가 있다면 해당 터미널에서 `Ctrl+C` |
-| `npm`이 루트 `package.json`을 찾지 못함 | [두 앱을 다시 열기](#두-앱을-다시-열기)에서 현재 폴더에 맞는 명령을 선택합니다 |
+| `npm`이 루트 `package.json`을 찾지 못함 | `cd workspace`로 이동한 뒤 [두 앱을 다시 열기](#두-앱을-다시-열기)의 명령을 실행합니다 |
 | `.runs/run-a`나 `workspace/package.json`이 없음 | 같은 브랜치의 새 인스턴스가 아니라 앱을 생성했던 Codespace인지 확인합니다 |
 | 화면에 "서버에 연결할 수 없습니다" | **다시 시도**. 계속되면 `npm run dev` 출력에서 `[api]` 오류를 확인합니다 |
 | "데이터 파일이 없습니다" | `data/` 폴더가 workspace에 있는지 확인합니다. 없으면 `hol setup` |

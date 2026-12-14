@@ -15,6 +15,8 @@ Copilot이 방금 만든 작업 목록을 읽고 테스트와 코드를 작성�
 
 Copilot이 끝날 때까지 기다립니다. 진행 중에는 `tasks.md`의 체크박스가 바뀌는지 볼 수 있습니다.
 
+![Codespaces에서 /speckit-implement 실행 중인 Chat과 tasks.md의 완료 및 미완료 체크박스가 함께 보이는 화면](../docs/images/codespace-run-b-implement.png)
+
 > [!NOTE]
 > **의미:** Copilot이 계획과 팀 UI 부품을 따라 기능을 구현합니다. 완료 메시지뿐 아니라 완료한 작업과 테스트 결과를 함께 보면, PR에 올릴 수 있는 상태인지 판단하기 쉽습니다.
 
