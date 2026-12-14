@@ -39,18 +39,26 @@ data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent �
 
 ### 2. 앱 열기
 
-**입력할 곳: Terminal · `workspace`.** Copilot 답변과 생성된 `README.md` 또는
-`package.json`에서 실행 명령과 포트를 확인합니다.
-Run A는 스택을 고정하지 않아 `npm run dev`나 `5173`을 가정하면 안 됩니다. 이번 리허설에서는
-저장소 루트에서 `(cd workspace && npm start)`로 실행했고 웹 포트는 **3000**이었습니다.
+**입력할 곳: VS Code → Terminal.** 아래는 Copilot이 `npm start`로 실행하라고 안내한 예시입니다.
 
-**Ports** 탭에서 해당 포트의 **Open in Browser**를 누릅니다. 포트가 없으면 **Forward a Port**로
-출력된 포트를 추가하고 공개 범위는 **Private**으로 유지하세요. 데이터가 표시되면 화면을 캡처하고
-다음 항목을 기록합니다. [보관한 앱 다시 열기](05-verify.md#두-앱을-다시-열기)를 참고하세요.
+1. 터미널이 저장소 루트에서 열렸다면 `cd workspace`를 입력합니다. 이미 `workspace/`에 있으면 건너뜁니다.
+2. `npm start`를 입력하고 터미널에 앱 주소가 나올 때까지 기다립니다.
+3. 터미널에 나온 `http://localhost:3000`을 클릭합니다. 링크로 열리지 않으면 Codespaces의
+   **Open in Browser** 알림을 누르거나 **Ports** 탭에서 해당 포트를 엽니다. 포트가 목록에 없으면
+   **Forward a Port**로 터미널에 출력된 포트를 추가하고 공개 범위는 **Private**으로 유지합니다.
 
-실행 명령과 포트를 적어 두세요. Run B와 비교할 때 다시 씁니다.
+![Codespaces 터미널에서 cd workspace와 npm start를 차례로 입력하고 http://localhost:3000 주소가 출력된 화면](../docs/images/codespace-run-a-start-app.png)
+
+브라우저가 열리면 아래 예시처럼 최근 30일 비용, 에이전트 현황, 지금 확인할 항목이 보이는지 확인합니다.
 
 ![Run A 실행 예시: 30일 비용, 에이전트 20개, 지금 확인할 항목 3건이 표시된 앱](../docs/images/terra-run-a.png)
+
+같은 요청을 새 세션에서 실행해도 Copilot이 정하는 앱 사양과 화면 구성은 달라질 수 있습니다.
+실행 명령이나 포트가 예시와 다르면 Copilot 답변이나 생성된 `README.md`의 안내를 따르세요.
+
+이 실습의 목표는 예시 화면을 그대로 재현하는 것이 아니라, 같은 요청과 CSV로 만든 **Run A(팀 하네스 없이)**와
+**Run B(Spec Kit + Team Plugin 적용)**의 결과를 비교하는 것입니다. 내 Run A 화면을 캡처하고
+실행 명령과 포트를 기록해 두세요. [Lab 05](05-verify.md#두-앱을-다시-열기)에서 두 앱을 다시 열어 비교합니다.
 
 ### 3. Run A 보관
 
