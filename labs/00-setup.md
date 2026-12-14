@@ -20,9 +20,8 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 ### 2. Copilot Chat 준비
 
 1. Chat view를 엽니다 (`Ctrl+Alt+I`, macOS는 `⌃⌘I`).
-2. Mode를 **Agent**로 둡니다.
-3. Model picker에서 **GPT-6.1 Terra → Effort High**를 고릅니다. Run B 모델은 Lab 02에서 바꿉니다.
-   모델이 목록에 없으면 사용 가능한 대안을 선택하고, 실제 모델과 effort를 기록합니다.
+2. 모델·모드·권한은 [Lab 01](01-run-a.md)에서 프롬프트를 보내기 전에 설정합니다.
+   권장 모델이 목록에 없으면 사용 가능한 대안을 선택하고, 실제 모델과 effort를 기록합니다.
 
 ### 3. 환경 점검
 
@@ -32,9 +31,9 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 pwd
 ```
 
-`pwd`가 `/workspaces/msft-ghcp-ignite-lab`으로 끝날 때만 `cd workspace`를 입력합니다.
-이미 `/workspace`로 끝나면 그대로 둡니다. Explorer에서 `data/agents.csv`가 보이는지 확인하고,
-같은 Terminal에서 아래 명령을 한 번 실행합니다.
+`pwd`가 저장소 루트를 가리킬 때만 `cd workspace`를 입력합니다. 이미 `/workspace`로 끝나면
+그대로 둡니다. Lab 원본 CSV는 저장소 루트의 `lab/data/agents.csv`입니다. 실습에서는
+`workspace/data/agents.csv`를 사용합니다. 같은 Terminal에서 아래 명령을 한 번 실행합니다.
 
 ```bash
 hol doctor
@@ -42,6 +41,8 @@ hol doctor
 
 `agents.csv`가 보이고 `hol doctor`의 필수 항목이 OK면 다음 단계로 갑니다. 이 단계는
 Run A가 팀 파일이 아닌 공통 원본 데이터에서 출발하는지 확인하는 과정입니다.
+
+![Codespaces 터미널에서 workspace로 이동해 hol doctor를 실행한 화면. 모든 필수 항목이 준비됐다는 메시지와 Lab 02에서 설치할 Team Plugin 미설치 경고가 표시됩니다.](../docs/images/codespace-hol-doctor.png)
 
 ## 확인
 
@@ -58,5 +59,5 @@ Run A가 팀 파일이 아닌 공통 원본 데이터에서 출발하는지 확�
 
 > [!NOTE]
 > **CLI로 진행할 때만**: Terminal에서 `copilot`을 실행하고 로그인 요청이 나오면 `/login`을 따릅니다. VS Code Chat으로 진행하면 이 CLI 로그인은 필요 없습니다.
-> `/model`에서 **GPT-6.1 Terra → High**를 선택합니다. 이후 각 Lab의 프롬프트를 같은 CLI 입력창에 붙여 넣습니다.
-> 명령 옵션으로 선택하려면 `copilot --model gpt-6.1-terra --reasoning-effort high`를 사용합니다.
+> `/model`에서 **GPT-6.1 Terra → Medium**을 선택합니다. 이후 각 Lab의 프롬프트를 같은 CLI 입력창에 붙여 넣습니다.
+> 명령 옵션으로 선택하려면 `copilot --model gpt-6.1-terra --reasoning-effort medium`을 사용합니다.

@@ -11,15 +11,31 @@ description: 팀 하네스 없이 Copilot의 기본 기능으로 Agent Control T
 Run A에서는 요청과 `data/agents.csv`만 줍니다. 나중에 두 결과를 비교할 수 있도록,
 Copilot이 스스로 고른 스택과 실행 방법을 확인해 두세요.
 
-**입력할 곳: `workspace`를 연 VS Code의 Copilot Chat → Agent.** 모델이
-**GPT-6.1 Terra / High**인지 확인한 뒤 아래 문장을 붙여 넣고 Enter를 누릅니다.
-같은 문장을 Run B에도 써서 입력 차이를 없앱니다. 실행은 목표 시간이 지나도 끊지 않습니다.
+**입력할 곳: `workspace`를 연 VS Code의 Copilot Chat.** 프롬프트를 보내기 전에 Chat 입력창 아래에서 다음을 선택합니다.
+
+| 설정 | 실습 권장값 |
+|---|---|
+| 모델 / 추론 강도 | **GPT-6.1 Terra / Medium** |
+| Agent Mode | **Autopilot** |
+| Permissions | **Allow all** — 이 실습 전용 Codespace에서만 권장 |
+
+**Allow all**은 도구 실행 전 승인 요청을 생략합니다. 공유 작업 환경이나 민감한 파일이 있는 환경에서는
+기본 승인 설정을 유지하고, 요청이 뜨면 내용을 확인한 뒤 필요한 작업만 승인하세요.
+
+![Codespaces에서 Run A 프롬프트를 전송하기 전 화면. 오른쪽 Chat 입력창 아래에 모델, Autopilot, Allow all 설정이 보입니다.](../docs/images/codespace-run-a-chat-setup.png)
+
+두 캡처는 `High`로 진행한 이전 실행 예시입니다. 이번 실습에서는 **Medium**을 선택하세요.
+
+아래 문장을 붙여 넣고 Enter를 누릅니다. 같은 문장을 Run B에도 써서 입력 차이를 없앱니다.
+실행은 목표 시간이 지나도 끊지 않습니다.
 
 ```text
 data/agents.csv로 Agent Control Tower 웹앱을 만들어줘. 사내 AI agent 운영 책임자가 아침에 열어서 이번 30일 비용과 문제 있는 agent, 지금 해야 할 일을 한눈에 보는 화면이야.
 ```
 
-Copilot이 명령 실행을 요청하면 내용을 확인하고 필요한 작업만 승인합니다.
+프롬프트를 보내면 Chat에 명령 실행, 파일 읽기, 코드 변경 진행 상황이 표시됩니다. 완료 메시지가 나오면 다음 단계로 갑니다.
+
+![Run A 실행 중인 Copilot Chat. 실행한 명령과 읽은 파일 수, 변경 중인 앱 파일, Working 상태가 표시됩니다.](../docs/images/codespace-run-a-chat-progress.png)
 
 ### 2. 앱 열기
 

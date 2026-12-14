@@ -13,7 +13,7 @@ description: GitHub Copilot으로 구현 전에 계획을 검토하고, 반복�
 합니다. 이 60분 실습에서는 **Agent Control Tower**를 만들면서 코드가 쌓이기 전에 계획을 검토하고,
 매번 설명하는 팀 규칙은 시작 코드와 자동 검사로 옮기는 방법을 익힙니다.
 
-같은 요청과 CSV로 두 앱을 직접 만듭니다. Run A는 **GPT-6.1 Terra/High**가 구현 방식을 고르고,
+같은 요청과 CSV로 두 앱을 직접 만듭니다. Run A는 **GPT-6.1 Terra/Medium**이 구현 방식을 고르고,
 Run B는 **Copilot Fusion/High**가 Spec Kit의 계획과 Team Plugin의 기준을 따라 구현합니다.
 두 앱을 직접 열어 보고 테스트, 표준 준수, 시간, AI credits를 비교해 다음 작업에 쓸 모델과
 추론 강도(effort)를 판단합니다.
