@@ -10,13 +10,22 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 
 1. **실습 시작 10분 전**, Copilot을 사용할 수 있는 GitHub 계정으로 로그인하고 진행자 안내에 따라
    [행사용 저장소에서 새 Codespace](https://codespaces.new/CL-Labs-04/Ignite-Lab-github-copilot?quickstart=1)를 만듭니다.
-   이전 실습에서 쓰던 Codespace는 사용하지 않습니다.
+   이전 실습에서 쓰던 Codespace는 사용하지 않습니다. 처음에 폴더 신뢰 확인 창이 뜨면
+   진행자가 안내한 행사용 저장소가 맞는지 확인한 뒤 **Trust Folder & Continue**를 누릅니다.
+
+   ![Codespace를 처음 열 때 표시되는 폴더 신뢰 확인 창과 Trust Folder & Continue 버튼](../docs/images/codespace-trust-folder.png)
+
 2. **실습 시작 시**에는 미리 만든 Codespace를 엽니다. 새로 만들 필요는 없습니다.
    이 가이드는 별도 탭에 둡니다.
+3. VS Code에 **Get Started with Python Development** 화면이 뜨면 **Open Project Folder**를 누릅니다.
+   폴더 선택 창에서 `/workspaces/<저장소명>/`를 확인하고 **OK**를 누릅니다. 같은 행사용 저장소에
+   대한 신뢰 확인 창이 다시 뜨면 **Trust Folder & Continue**를 누릅니다. 안내 화면이 없고
+   저장소 루트나 `workspace/`가 이미 열려 있으면 이 단계는 건너뜁니다. 폴더를 직접 열려면
+   **File → Open Folder**를 사용합니다.
 
-3. VS Code에서 Copilot이 작업할 폴더는 `workspace/`입니다. Explorer에 저장소 루트 전체가
-   보이면 **File → Open Folder**에서 `/workspaces/<저장소명>/workspace`를 여세요.
-   Run A에서 팀 가이드나 플러그인 원본을 읽지 않도록 하기 위해서입니다.
+   ![VS Code의 Python 시작 화면에 있는 Open Project Folder 버튼](../docs/images/codespace-open-project-folder.png)
+
+   ![폴더 선택 창에서 행사용 저장소 루트 경로를 확인한 뒤 누르는 OK 버튼](../docs/images/codespace-confirm-project-folder.png)
 
 ### 2. Copilot Chat 준비
 
@@ -26,28 +35,33 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 
 ### 3. 환경 점검
 
-**입력할 곳: VS Code → Terminal → New Terminal.** 먼저 현재 폴더를 확인합니다.
+**입력할 곳: VS Code → Terminal → New Terminal.** 저장소 루트에서 터미널을 열었다면
+`cd workspace`를 실행합니다. 위치가 헷갈리면 `pwd`로 확인하고, 이미 `workspace/`에 있으면
+바로 `hol doctor`를 실행합니다.
 
 ```bash
-pwd
+cd workspace
 ```
 
-`pwd`가 저장소 루트를 가리킬 때만 `cd workspace`를 입력합니다. 이미 `/workspace`로 끝나면
-그대로 둡니다. Lab 원본 CSV는 저장소 루트의 `lab/data/agents.csv`입니다. 실습에서는
-`workspace/data/agents.csv`를 사용합니다. 같은 Terminal에서 아래 명령을 한 번 실행합니다.
+Lab 원본 CSV는 저장소 루트의 `lab/data/agents.csv`입니다. 실습에서는
+`workspace/data/agents.csv`를 사용합니다. 같은 터미널에서 아래 명령을 한 번 실행합니다.
 
 ```bash
 hol doctor
 ```
 
+![Codespaces Explorer에 workspace/data/agents.csv가 보이고 터미널에서 pwd, cd workspace, hol doctor를 차례로 실행한 화면. 모든 필수 항목이 준비됐다는 메시지가 표시됩니다.](../docs/images/codespace-environment-check.png)
+
 `agents.csv`가 보이고 `hol doctor`의 필수 항목이 OK면 다음 단계로 갑니다. 이 단계는
 Run A가 팀 파일이 아닌 공통 원본 데이터에서 출발하는지 확인하는 과정입니다.
-
-![Codespaces 터미널에서 workspace로 이동해 hol doctor를 실행한 화면. 모든 필수 항목이 준비됐다는 메시지와 Lab 02에서 설치할 Team Plugin 미설치 경고가 표시됩니다.](../docs/images/codespace-hol-doctor.png)
 
 ## 확인
 
 * `hol doctor`가 필수 항목을 통과했습니다. Team Plugin 미설치 경고는 정상입니다.
+* Copilot 작업 폴더는 `workspace/`입니다. Explorer에 저장소 루트 전체가 보이면
+  **File → Open Folder**에서 `/workspaces/<저장소명>/workspace`를 여세요. 터미널에서
+  `cd workspace`를 해도 Explorer의 작업 폴더는 바뀌지 않습니다. VS Code에서도 `workspace/`만
+  열어 두어야 Run A에서 팀 가이드나 플러그인 원본을 작업 범위에 넣지 않습니다.
 * Explorer에 `data/agents.csv`가 보이고 이전 실습 코드가 없으면 [Lab 01](01-run-a.md)로 갑니다.
 
 ## 막혔을 때
