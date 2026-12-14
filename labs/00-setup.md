@@ -30,7 +30,13 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 ### 2. Copilot Chat 준비
 
 1. Chat view를 엽니다 (`Ctrl+Alt+I`, macOS는 `⌃⌘I`).
-2. 모델·모드·권한은 [Lab 01](01-run-a.md)에서 프롬프트를 보내기 전에 설정합니다.
+2. VS Code 오른쪽 아래에 **Sign In**이 보이면 버튼을 눌러 Copilot을 사용할 수 있는 GitHub 계정으로 로그인합니다.
+   로그인한 뒤 Chat 입력창 아래에서 모델 이름을 눌러 사용 가능한 모델 목록을 보고,
+   **Agent** 메뉴에서 사용할 수 있는 모드를 확인합니다.
+
+   ![Codespaces 오른쪽 아래의 Sign In 버튼과 Chat 입력창 아래의 Agent 메뉴 및 모델 선택 위치](../docs/images/codespace-copilot-chat-sign-in.png)
+
+3. 모델·모드·권한은 [Lab 01](01-run-a.md)에서 프롬프트를 보내기 전에 설정합니다.
    권장 모델이 목록에 없으면 사용 가능한 대안을 선택하고, 실제 모델과 effort를 기록합니다.
 
 ### 3. 환경 점검
