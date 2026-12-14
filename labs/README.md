@@ -27,9 +27,9 @@ description: Copilot이 코드를 쓰기 전에 계획을 검토하고, 팀 규�
 | [00 · 준비](00-setup.md) | Terminal: `pwd`, `hol doctor` | `workspace`에서 원본 CSV를 볼 수 있다 |
 | [01 · Run A](01-run-a.md) | Copilot Chat: 한 줄 요청 → Terminal: 앱 실행과 `hol park run-a` | 앱이 브라우저에서 열리고 보관 후 `workspace`에는 원본 데이터만 보인다 |
 | [02 · Team Plugin 장착](02-team-plugin.md) | Terminal: 플러그인 설치, `hol init` | 팀 preset과 starter가 설치되고 Chat 명령 목록이 보인다 |
-| [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | 새 Copilot Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
+| [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | Lab 02에서 연 Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
 | [04 · Implement](04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 개발 표준 준수 검사 결과를 확인한다 |
-| [05 · 확인과 비교](05-verify.md) | Terminal: 앱 실행·채점 → Ports: 브라우저 열기 | 두 앱과 `hol report` 점수를 비교한다 |
+| [05 · 확인과 비교](05-verify.md) | Run B 실행 → Ports: 브라우저 확인 → Terminal: `hol report` | 두 앱의 점수를 한 번만 계산한다 |
 | [06 · 표준 변경과 마무리](06-standard-change.md) | 선택: 진행자가 준비한 플러그인 업데이트 | 준비된 경우 앱에 새 버전이 반영된다 |
 
 실습은 약 60분을 목표로 하지만, 각 단계는 시간 대신 위 확인 포인트를 기준으로 넘어갑니다.

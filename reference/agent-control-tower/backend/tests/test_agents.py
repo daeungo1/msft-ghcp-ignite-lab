@@ -121,3 +121,27 @@ def test_ac5_broken_file_is_reported_in_the_team_error_envelope(tmp_path: Path) 
     assert response.status_code == 500
     assert response.json()["error"]["code"] == "DATA_ERROR"
     assert response.json()["error"]["message"].startswith("agents.csv 2행 requests")
+
+
+def test_duplicate_csv_ids_are_reported_without_preventing_startup(tmp_path: Path) -> None:
+    row = "agt-01,Agent,Ops,M,premium,100,0,120,120,100,,\n"
+    (tmp_path / "agents.csv").write_text(HEADER + row * 2, encoding="utf-8")
+
+    with TestClient(create_app(f"sqlite:///{tmp_path / 'test.db'}", tmp_path)) as client:
+        response = client.get("/api/agents/overview")
+
+    assert response.status_code == 500
+    error = response.json()["error"]
+    assert error["code"] == "DATA_ERROR"
+    assert "agents.csv" in error["message"] and "agt-01" in error["message"]
+
+
+def test_briefing_counts_all_actions_not_just_visible_insights(tmp_path: Path) -> None:
+    rows = [f"agt-{index},Agent,Ops,M,premium,100,0,120,120,100,,\n" for index in range(7)]
+    (tmp_path / "agents.csv").write_text(HEADER + "".join(rows), encoding="utf-8")
+
+    with TestClient(create_app(f"sqlite:///{tmp_path / 'test.db'}", tmp_path)) as client:
+        briefing = overview(client)["briefing"]
+
+    assert len(briefing["insights"]) == 5
+    assert "지금 조치할 일 7건" in briefing["headline"]

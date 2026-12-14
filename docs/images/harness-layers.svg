@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc" font-family="Segoe UI, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
   <title id="title">절차는 Spec Kit, 표준은 Team Plugin</title>
-  <desc id="desc">Spec Kit의 여섯 단계 아래에 Team Plugin이 개입하는 장치를 표시하고, 안내·강제·조직 3단 통제로 구분한다.</desc>
+  <desc id="desc">왼쪽에서 오른쪽으로 constitution, specify, plan, tasks, implement를 거쳐 Team Check로 검증한다. 각 단계 아래에 Team Plugin의 지원을 표시하고, 안내·강제·조직 3단 통제를 별도로 보여 준다.</desc>
+  <defs>
+    <marker id="step-arrow" viewBox="0 0 6 8" refX="5" refY="4" markerWidth="6" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l4 3-4 3" fill="none" stroke="#2f3fb8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
   <rect width="960" height="470" fill="#ffffff"/>
 
   <text x="24" y="34" font-size="15" font-weight="600" fill="#1b1f2a">Spec Kit · 무엇을 만들지</text>
@@ -17,6 +22,13 @@
     <text x="718" y="75">implement</text>
     <rect x="804" y="48" width="132" height="44" rx="10" fill="#f4f5fa" stroke="#d9dce6"/>
     <text x="870" y="75">check</text>
+  </g>
+  <g fill="none" stroke="#2f3fb8" stroke-width="1.5" stroke-linecap="round" marker-end="url(#step-arrow)">
+    <path d="M167 70h10"/>
+    <path d="M323 70h10"/>
+    <path d="M479 70h10"/>
+    <path d="M635 70h10"/>
+    <path d="M791 70h10"/>
   </g>
 
   <text x="24" y="130" font-size="15" font-weight="600" fill="#1b1f2a">Team Plugin · 어떻게 만들지</text>

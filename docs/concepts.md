@@ -10,7 +10,7 @@ description: Spec Kit과 Team Plugin이 실습에서 어떤 기준을 설정하�
 둘을 합치면 팀 스택, 구조, 디자인 시스템, 테스트 기준을 Copilot이 작업할 때 참고하고
 검사할 수 있습니다. 목표는 결과를 똑같이 만드는 것이 아니라 팀이 합의한 기준을 반복해서 적용하는 것입니다.
 
-![Spec Kit 단계마다 Team Plugin이 개입하는 지점과 안내·강제·조직 3단 통제](images/harness-layers.svg)
+![Spec Kit에서 Team Check까지의 진행 순서, 단계별 Team Plugin 지원, 안내·강제·조직 3단 통제](images/harness-layers.svg)
 
 ## 왜 Harness가 필요한가
 

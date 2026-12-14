@@ -196,6 +196,15 @@ describe('postToolUse quick check', () => {
   });
 });
 
+it('scaffolds a usable project with quotes and ampersands in the app name', () => {
+  const target = join(workspace, 'quoted-app');
+  const name = `Finance "Ops" & R&D's`;
+  const result = spawnSync(node, [scaffold, target, '--name', name], { encoding: 'utf8', env: nodeEnv });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(readFileSync(join(target, 'package.json'), 'utf8')).description, `${name} (team-web-standards ${loadProfile().version})`);
+  assert.match(readFileSync(join(target, 'frontend/index.html'), 'utf8'), /<title>Finance &quot;Ops&quot; &amp; R&amp;D's<\/title>/);
+});
+
 describe('Team Check', () => {
   const byId = (results) => Object.fromEntries(results.map((result) => [result.id, result.pass]));
 

@@ -22,7 +22,7 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 | 15–20 | [02](../labs/02-team-plugin.md) | Plugin 설치, `hol init`, constitution 읽기 | "표준은 package" | constitution 원칙 5개 |
 | 20–31 | [03](../labs/03-spec-plan-tasks.md) | specify → plan → tasks (프롬프트 3개) | 산출물마다 볼 곳 한 군데 | plan.md에 팀 스택과 builder 표 |
 | 31–45 | [04](../labs/04-implement.md) | `/speckit-implement`, hook 메시지 확인 | Plugin 해부 | 작업 체크, Team Check 점수 확인 |
-| 45–53 | [05](../labs/05-verify.md) | Ports에서 두 앱 열기, `/team-check`, `hol compare`, `hol report` | 채팅의 HOL-RESULT를 모아 `hol tally` | 화면과 점수 비교 |
+| 45–53 | [05](../labs/05-verify.md) | Ports에서 Run B 확인, `hol report` 한 번 실행 | 채팅의 HOL-RESULT를 모아 `hol tally` | Lab 01에서 본 Run A와 화면·점수 비교 |
 | 53–60 | [06](../labs/06-standard-change.md) | plugin update, `--sync` | 1.1.0 release 시연, 마무리 | footer 버전 변경 |
 
 진행이 밀리면 참가자 모델 실행을 끊는 대신 **06의 표준 변경**을 진행자 화면 시연으로 대체합니다.
@@ -79,7 +79,7 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 * Run A는 GPT-6.1 Terra/High, Run B는 Copilot Fusion(Auto)/High로 실측했습니다. MAI Code 2는 대안입니다.
 * 실측은 A 4분 16초·16.51 AI credits, B 6분 49초·8.95 AI credits였습니다. 설치는 별도이며 실행마다 달라집니다.
 * Run A 캡처 모음과 Run B 캡처 모음을 한 화면에 띄웁니다.
-* `hol compare` 결과를 한 명 화면 공유로 보여 줍니다.
+* 한 참가자의 `hol report` 결과를 화면 공유로 보여 줍니다. 항목별 표가 필요하면 미리 준비한 `hol compare` 결과를 사용합니다.
 * 시간이 있으면 "Chart.js를 설치해서 agent별 비용 차트를 그려줘" 요청으로 hook 차단을 보여 줍니다.
 
 ### 53–60 · 3단 통제와 마무리

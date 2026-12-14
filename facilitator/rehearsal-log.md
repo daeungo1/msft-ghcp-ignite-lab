@@ -11,7 +11,7 @@ Run A(GPT-6.1 Terra/High)와 Run B(Copilot Fusion Auto/High, 대안 MAI Code 2)�
 ## 측정 방법
 
 1. 새 codespace에서 Lab 00–05를 진행합니다.
-2. Run A 완료 후 `hol park run-a`, Run B 완료 후 `hol compare`를 실행합니다.
+2. Run A 완료 후 `hol park run-a`, Run B 화면을 확인한 뒤 `hol report`를 한 번 실행합니다.
 3. `hol report`가 출력한 `HOL-RESULT` 줄을 `results.txt`에 모읍니다. `mode=static` 결과는 실제 테스트를 포함한 점수와 별도로 봅니다.
 4. 각 구간의 시작·종료 시각, 사용한 AI credits(Copilot CLI는 `/usage`)를 아래 표에 적습니다.
 5. 회차가 쌓이면 `hol tally results.txt`로 분포를 봅니다. 행사 당일 30명 결과도 같은 명령으로 봅니다.

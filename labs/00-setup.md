@@ -33,10 +33,10 @@ pwd
 ```
 
 `pwd`가 `/workspaces/msft-ghcp-ignite-lab`으로 끝날 때만 `cd workspace`를 입력합니다.
-이미 `/workspace`로 끝나면 그대로 둡니다. 같은 Terminal에서 아래 명령을 실행합니다.
+이미 `/workspace`로 끝나면 그대로 둡니다. Explorer에서 `data/agents.csv`가 보이는지 확인하고,
+같은 Terminal에서 아래 명령을 한 번 실행합니다.
 
 ```bash
-ls data
 hol doctor
 ```
 
@@ -57,6 +57,6 @@ Run A가 팀 파일이 아닌 공통 원본 데이터에서 출발하는지 확�
 | Chat에 Agent mode가 없음 | Copilot Chat extension을 최신으로 update하고 창을 reload합니다 |
 
 > [!NOTE]
-> **CLI로 진행할 때**: Terminal에서 `copilot`을 실행하고 처음이면 `/login`을 따릅니다.
+> **CLI로 진행할 때만**: Terminal에서 `copilot`을 실행하고 로그인 요청이 나오면 `/login`을 따릅니다. VS Code Chat으로 진행하면 이 CLI 로그인은 필요 없습니다.
 > `/model`에서 **GPT-6.1 Terra → High**를 선택합니다. 이후 각 Lab의 프롬프트를 같은 CLI 입력창에 붙여 넣습니다.
 > 명령 옵션으로 선택하려면 `copilot --model gpt-6.1-terra --reasoning-effort high`를 사용합니다.
