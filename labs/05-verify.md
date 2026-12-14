@@ -9,7 +9,7 @@ description: 두 앱을 열고 개발 표준 준수 점수가 어떻게 계산�
 ### 두 앱을 다시 열기
 
 Lab 01에서 이미 Run A를 브라우저로 확인했다면 다시 실행하지 않아도 비교 점수를 낼 수 있습니다.
-Run B만 확인하려면 [화면 확인](#1-화면-확인)으로 바로 갑니다.
+Run B만 확인하려면 아래 Run A 명령을 건너뜁니다.
 
 두 앱은 **생성한 Codespace에** 있습니다. 같은 브랜치로 새 Codespace를 열어도 이전 생성물이 따라오지
 않습니다. GitHub의 **Codespaces** 목록에서 이번 실습에 사용한 인스턴스를 다시 여세요.
@@ -25,23 +25,36 @@ Run B만 확인하려면 [화면 확인](#1-화면-확인)으로 바로 갑니�
 (cd ../.runs/run-a && npm start)
 ```
 
-**Run B 열기.** 아래 명령을 `workspace`에서 실행하면 웹 `5173`과 API `8000`이 함께 뜹니다.
+**Run B 열기.** 아직 서버가 실행 중이 아니라면 아래 명령을 `workspace`에서 복사해 실행합니다.
+터미널에 웹 주소 `http://localhost:5173/`이 표시될 때까지 기다립니다. `8000`은 API 포트입니다.
 
 ```bash
 npm run dev
 ```
 
+![Codespaces 터미널에서 cd workspace와 npm run dev를 실행한 뒤 웹 주소 localhost:5173이 표시된 화면](../docs/images/codespace-run-b-start-app.png)
+
 터미널에 서버가 뜨면 **Ports** 탭 → 해당 포트 → **Open in Browser**를 누릅니다.
+Run B 대시보드는 **5173**을 엽니다.
 포트가 안 보이면 **Forward a Port**로 추가하고 **Private**을 유지하세요. 포트가 겹치면
 먼저 연 서버를 `Ctrl+C`로 종료합니다.
 
 ![포트가 목록에 없을 때: Codespaces 하단 Ports 탭의 녹색 Forward a Port 버튼](../docs/images/codespace-ports.png)
 
+**Copilot Chat에서 링크 받기 (선택).** Run B용 Chat에 아래 문장을 입력합니다. Copilot이 답변에
+**Run B 대시보드 열기** 링크를 안내하면 직접 클릭합니다. 링크가 없거나 열리지 않으면
+**Ports → 5173 → Open in Browser**로 엽니다.
+
+```text
+Run B 결과 웹 대쉬보드 보게 Open해줘.
+```
+
+![Copilot Chat에 Run B 결과를 열어 달라고 요청해 대시보드 링크와 Ports 탭 안내를 받은 예시](../docs/images/codespace-run-b-dashboard-chat.png)
+
 ### 1. 화면 확인
 
-Run B가 아직 실행 중이 아니면 **Terminal · `workspace`**에서 `npm run dev`를 실행합니다.
-Ports 탭의 **5173 → Open in Browser**를 누릅니다. API가 몇 초 늦게 뜨면
-"서버에 연결할 수 없습니다"가 보일 수 있습니다. **다시 시도**를 누릅니다.
+Run B 대시보드에서 API가 몇 초 늦게 뜨면 "서버에 연결할 수 없습니다"가 보일 수 있습니다.
+이때는 **다시 시도**를 누릅니다.
 
 Run B에서 `$6,941` 비용, 조치할 일 3건, Agent 목록을 확인하세요.
 **비용 분석 → 영업**을 눌러 상세를 열고, 카드의 **근거 보기**로 Agent 목록에 이동합니다.
