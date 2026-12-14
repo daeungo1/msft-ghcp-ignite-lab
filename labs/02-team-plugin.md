@@ -8,6 +8,9 @@ description: Run B에서 Copilot Fusion High와 Team Plugin을 준비합니다.
 
 ### 1. 플러그인과 시작 코드 준비
 
+먼저 [Lab 01에서 Run A를 보관](01-run-a.md#3-run-a-보관)했는지 확인합니다. Run A의 `package.json`이
+남아 있으면 팀 starter와 충돌하므로 `hol init`을 실행하기 전에 보관합니다.
+
 **입력할 곳: Terminal · `workspace`.** 아래 명령을 한 줄씩 실행합니다. 앞 명령이 성공한 뒤 다음 줄로 넘어갑니다.
 진행자가 행사용 배포처를 안내했다면 첫 줄의 저장소 주소만 바꿉니다.
 
@@ -22,9 +25,24 @@ hol init
 
 ### 2. Run B용 Chat 열기
 
-설치가 끝나면 **새 Copilot Chat → Agent**를 엽니다. 모델 선택기에서
-**Copilot Fusion(Auto) → Effort High**를 선택합니다. Fusion이나 High를 선택할 수 없으면
-**MAI Code 2**로 진행하고 실제 모델과 effort를 기록합니다. 이 Chat을 Lab 03–04에서 계속 사용합니다.
+1. `team starter와 의존성이 준비됐습니다`가 나오면 Chat 패널 오른쪽 위의 **`+`**(빨간 상자)를 눌러 새 Copilot Chat을 엽니다.
+
+   ![VS Code Chat 패널 오른쪽 위에서 새 Chat을 여는 더하기 버튼](../docs/images/codespace-run-b-new-chat.png)
+
+2. 새 Chat 입력창과 그 아래에서 다음 항목을 설정합니다.
+
+   | 설정 | 실습 권장값 |
+   |---|---|
+   | Chat 모드 | **Agent** |
+   | 모델 | **Copilot Fusion(Auto)** |
+   | Effort | **High** |
+   | Agent Mode | **Autopilot** |
+   | Permissions | **Allow all** — 이 실습 전용 Codespace에서만 권장 |
+
+   ![Run B의 Chat 입력창에 Agent, Copilot Fusion, High가 보이고 아래 상태 표시줄에 Autopilot과 Allow all이 표시된 화면](../docs/images/codespace-run-b-chat-settings.png)
+
+Fusion이나 High를 선택할 수 없으면 **MAI Code 2**로 진행하고 실제 모델과 effort를 기록합니다.
+이 Chat을 Lab 03–04에서 계속 사용합니다.
 
 ## 확인
 
@@ -87,5 +105,8 @@ CLI에서는 `/model`로 선택합니다. Auto에 High를 지정할 수 없는 �
 | Plugin 목록에 안 보임 | `chat.plugins.enabled`가 켜져 있는지 확인하고 **Developer: Reload Window** |
 | `/team-check`가 안 보임 | 새 Chat을 엽니다 (`+`) |
 | `hol init`이 plugin을 못 찾음 | lab 저장소의 같은 version을 자동으로 씁니다. 그대로 진행합니다 |
-| `Failed to install preset` 경고 | Spec Kit이 오래됐습니다. `hol doctor`의 안내 명령으로 1.4.9를 설치하고 `hol init`을 다시 실행합니다 |
-| `npm run setup이 실패했습니다` | 네트워크를 확인하고 `hol init`을 다시 실행합니다. 이미 만든 starter는 그대로 둡니다 |
+| `preset is already installed` 경고 | 재시도 중 나올 수 있습니다. 팀 constitution과 팀 버전 명령 확인이 모두 OK면 계속합니다 |
+| preset 경고와 함께 팀 constitution 또는 팀 버전 명령 확인 실패 | `hol doctor`로 Spec Kit 버전을 확인합니다. 오래된 버전이면 안내에 따라 1.4.9를 설치합니다 |
+| 기존 `workspace/package.json`이 있다는 안내 | 앱 서버를 `Ctrl+C`로 멈추고 터미널에 표시된 `hol park` 명령을 실행한 뒤 `hol init`을 다시 실행합니다 |
+| `Missing script: "setup"` 또는 팀 starter의 `setup` 스크립트가 없다는 안내 | Run A 파일과 Run B 초기화 파일이 섞였을 수 있습니다. 앱 서버를 멈추고 `hol park run-a-recovery`로 따로 보관한 뒤 `hol init`을 다시 실행합니다. 복구본은 순수한 Run A 결과로 비교하지 않습니다 |
+| 그 외 `npm run setup` 실패 | 위에 나온 npm 또는 uv 오류를 먼저 해결한 뒤 `hol init`을 다시 실행합니다 |

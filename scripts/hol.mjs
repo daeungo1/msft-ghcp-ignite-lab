@@ -356,7 +356,34 @@ function park(name, force) {
   ok('workspace를 원본 data/로 초기화했습니다.');
 }
 
+function checkInitWorkspace(hasStarter) {
+  const packagePath = join(WORKSPACE, 'package.json');
+  if (!hasStarter && !workspaceEntries().includes('package.json')) {
+    return true;
+  }
+  let reason = 'workspace/package.json이 이미 있습니다.';
+  if (hasStarter) {
+    try {
+      const setupScript = JSON.parse(readFileSync(packagePath, 'utf8'))?.scripts?.setup;
+      if (typeof setupScript === 'string' && setupScript.trim()) {
+        return true;
+      }
+      reason = 'workspace/package.json에 팀 starter의 setup 스크립트가 없습니다.';
+    } catch (error) {
+      reason = `workspace/package.json을 읽을 수 없습니다: ${error.message}`;
+    }
+  }
+  const archive = hasStarter || existsSync(join(RUNS, 'run-a')) ? 'run-a-recovery' : 'run-a';
+  fail(`${reason} 먼저 앱 서버를 멈추고 hol park ${archive}로 보관한 뒤 hol init을 다시 실행하세요.`);
+  return false;
+}
+
 function init() {
+  const hasStarter = existsSync(join(WORKSPACE, '.team', 'standard.json'));
+  if (!checkInitWorkspace(hasStarter)) {
+    process.exitCode = 1;
+    return;
+  }
   if (!version('specify')) {
     fail('specify CLI가 없습니다. hol doctor로 환경을 확인하세요.');
     process.exitCode = 1;
@@ -405,7 +432,7 @@ function init() {
 
   // Golden path: the team starter (UI kit, insight builders, gates) is ready before the first prompt.
   console.log('');
-  if (existsSync(join(WORKSPACE, '.team', 'standard.json'))) {
+  if (hasStarter) {
     ok('team starter가 이미 있습니다.');
   } else {
     const scaffold = join(plugin.root, 'skills', 'team-starter', 'scripts', 'scaffold.mjs');
@@ -416,7 +443,7 @@ function init() {
     }
   }
   if (!runVisible('npm', ['run', 'setup'], WORKSPACE)) {
-    fail('npm run setup이 실패했습니다. 네트워크를 확인하고 hol init을 다시 실행하세요.');
+    fail('npm run setup이 실패했습니다. 위 npm 또는 uv 오류를 해결한 뒤 hol init을 다시 실행하세요.');
     process.exitCode = 1;
     return;
   }
