@@ -8,13 +8,14 @@ description: Codespace에서 작업 폴더, Copilot 모델과 실습 도구를 �
 
 ### 1. Codespace 열기
 
-1. Copilot을 사용할 수 있는 GitHub 계정으로 로그인합니다. 이 가이드는 별도 탭에 둡니다.
-2. 아래 링크로 **새 Codespace**를 만듭니다. 이전 실습에서 쓰던 Codespace를 다시 열지 않습니다.
-
-   **<https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1>**
+1. **실습 시작 10분 전**, Copilot을 사용할 수 있는 GitHub 계정으로 로그인하고 진행자 안내에 따라
+   [행사용 저장소에서 새 Codespace](https://codespaces.new/CL-Labs-04/Ignite-Lab-github-copilot?quickstart=1)를 만듭니다.
+   이전 실습에서 쓰던 Codespace는 사용하지 않습니다.
+2. **실습 시작 시**에는 미리 만든 Codespace를 엽니다. 새로 만들 필요는 없습니다.
+   이 가이드는 별도 탭에 둡니다.
 
 3. VS Code에서 Copilot이 작업할 폴더는 `workspace/`입니다. Explorer에 저장소 루트 전체가
-   보이면 **File → Open Folder**에서 `/workspaces/msft-ghcp-ignite-lab/workspace`를 여세요.
+   보이면 **File → Open Folder**에서 `/workspaces/<저장소명>/workspace`를 여세요.
    Run A에서 팀 가이드나 플러그인 원본을 읽지 않도록 하기 위해서입니다.
 
 ### 2. Copilot Chat 준비
