@@ -29,8 +29,8 @@ description: Copilot이 코드를 쓰기 전에 계획을 검토하고, 팀 규�
 | [02 · Team Plugin 장착](02-team-plugin.md) | Terminal: 플러그인 설치, `hol init` | 팀 preset과 starter가 설치되고 Chat 명령 목록이 보인다 |
 | [03 · Specify, Plan, Tasks](03-spec-plan-tasks.md) | Lab 02에서 연 Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
 | [04 · Implement](04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 개발 표준 준수 검사 결과를 확인한다 |
-| [05 · 확인과 비교](05-verify.md) | Run B 실행 → Ports: 브라우저 확인 → Terminal: `hol report` | 두 앱의 점수를 한 번만 계산한다 |
-| [06 · 표준 변경과 마무리](06-standard-change.md) | 선택: 진행자가 준비한 플러그인 업데이트 | 준비된 경우 앱에 새 버전이 반영된다 |
+| [05 · 확인과 비교](05-verify.md) | 브라우저: 기능 확인 → Terminal: `hol compare` | 두 앱의 항목과 점수를 비교하고 본 실습을 마친다 |
+| [06 · 모델 바꿔 보기 (선택)](06-standard-change.md) | 시간이 남을 때만 모델을 바꿔 Run B 재실행 | 같은 팀 하네스에서 두 Run B의 결과를 비교한다 |
 
 실습은 약 60분을 목표로 하지만, 각 단계는 시간 대신 위 확인 포인트를 기준으로 넘어갑니다.
 
