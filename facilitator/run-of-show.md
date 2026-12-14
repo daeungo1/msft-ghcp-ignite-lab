@@ -22,10 +22,10 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 | 15–20 | [02](../labs/02-team-plugin.md) | Plugin 설치, `hol init`, constitution 읽기 | "표준은 package" | constitution 원칙 5개 |
 | 20–31 | [03](../labs/03-spec-plan-tasks.md) | specify → plan → tasks (프롬프트 3개) | 산출물마다 볼 곳 한 군데 | plan.md에 팀 스택과 builder 표 |
 | 31–45 | [04](../labs/04-implement.md) | `/speckit-implement`, hook 메시지 확인 | Plugin 해부 | 작업 체크, Team Check 점수 확인 |
-| 45–53 | [05](../labs/05-verify.md) | Ports에서 Run B 확인, `hol report` 한 번 실행 | 채팅의 HOL-RESULT를 모아 `hol tally` | Lab 01에서 본 Run A와 화면·점수 비교 |
-| 53–60 | [06](../labs/06-standard-change.md) | plugin update, `--sync` | 1.1.0 release 시연, 마무리 | footer 버전 변경 |
+| 45–60 | [05](../labs/05-verify.md) | 브라우저에서 기능 확인, `hol compare` 한 번 실행 | 비교표 공유, 결과 확인과 마무리 | Run A와 Run B의 화면·항목별 판정·점수 비교 |
+| 남는 시간 | [06 · 선택](../labs/06-standard-change.md) | 같은 팀 하네스에서 모델만 바꿔 Run B 재실행 | 기존 결과 보존 안내 | 두 Run B의 결과 비교 |
 
-진행이 밀리면 참가자 모델 실행을 끊는 대신 **06의 표준 변경**을 진행자 화면 시연으로 대체합니다.
+진행이 밀리면 참가자 모델 실행을 끊지 말고 Lab 06을 건너뜁니다. 본 실습은 Lab 05에서 마칩니다.
 
 ## 단계별 확인 포인트와 멘트
 
@@ -35,7 +35,7 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 | Run B 계획 | plan.md에 팀 스택과 insight builder 표가 있다 | "팀이 정한 스택과 판단 규칙이 계획에 들어 있습니다." |
 | Run B 검증 | 테스트와 Team Check 결과를 확인했다 | "점수가 다를 수 있습니다. 남은 항목은 이름과 이유를 보고 수정합니다." |
 | 비교 단계 | 두 앱은 동작하고, 팀 기준 점수는 다름 | "이번 1회에서는 A 1/12, B 12/12였습니다. 모델과 하네스를 함께 바꿨으니 어느 한쪽의 효과로 단정하지 않습니다." |
-| 표준 변경 시연 | 플러그인 버전과 앱의 표시가 바뀐다 | "표준은 버전을 가진 패키지입니다." |
+| 모델 바꿔 보기 (선택) | 같은 하네스에서 모델을 바꾼 Run B 결과 | "이전 Run B와 무엇이 같고 무엇이 달랐는지 봅니다." |
 
 ## 구간별 talk track
 
@@ -71,18 +71,17 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 6. `com.github.copilot/hooks/policy.mjs` — 미승인 package 차단. "Chart.js, pandas를 설치하려던 순간"
 7. `skills/team-check/scripts/rules.mjs` — 12항목 판정
 
-### 45–53 · 비교
+### 45–60 · 비교와 마무리
 
-* 채팅에 모인 `HOL-RESULT` 줄을 파일로 저장하고 `hol tally results.txt`로 반 전체 분포를 띄웁니다.
-  중앙값, 10/12 이상 비율, 많이 남은 FAIL 상위 3개를 읽어 줍니다.
+* 참가자가 `hol compare`를 실행하면 두 앱의 항목별 판정과 점수를 확인하는 것으로 마무리합니다.
 * [model comparison](../docs/model-comparison.md)의 실측 카드(같은 기능 4/4, 1/10 비용)와 harness A/B 표를 띄웁니다.
 * Run A는 GPT-6.1 Terra/High, Run B는 Copilot Fusion(Auto)/High로 실측했습니다. MAI Code 2는 대안입니다.
 * 실측은 A 4분 16초·16.51 AI credits, B 6분 49초·8.95 AI credits였습니다. 설치는 별도이며 실행마다 달라집니다.
 * Run A 캡처 모음과 Run B 캡처 모음을 한 화면에 띄웁니다.
-* 한 참가자의 `hol report` 결과를 화면 공유로 보여 줍니다. 항목별 표가 필요하면 미리 준비한 `hol compare` 결과를 사용합니다.
+* 한 참가자의 `hol compare` 결과를 화면 공유로 보여 줍니다. 출력이 준비되지 않았으면 리허설 결과를 사용합니다.
 * 시간이 있으면 "Chart.js를 설치해서 agent별 비용 차트를 그려줘" 요청으로 hook 차단을 보여 줍니다.
 
-### 53–60 · 3단 통제와 마무리
+### 마무리 설명 · 3단 통제
 
 | 단 | 무엇 | 오늘 본 것 |
 |---|---|---|
@@ -102,6 +101,4 @@ Run B에서만 팀 시작 코드·규칙·검사(팀 하네스)를 더합니다.
 * [사전 점검표](prep-checklist.md)
 * [리허설 기록](rehearsal-log.md)에 Run A 3회, Run B 3회 실측
 * Run A 캡처 모음 (리허설 결과로 미리 준비, 참가자 결과가 비슷하게 수렴할 때 보조 자료)
-* 채팅의 `HOL-RESULT` 줄을 붙여 넣을 빈 파일 (`results.txt`), `hol tally`를 실행할 terminal
-* [표준 변경 시연](standard-change-demo.md)용 fork marketplace
 * [Troubleshooting](troubleshooting.md)

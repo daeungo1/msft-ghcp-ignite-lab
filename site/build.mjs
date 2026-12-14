@@ -27,7 +27,7 @@ export const PAGES = [
   { source: 'labs/03-spec-plan-tasks.md', out: '03-spec-plan-tasks.html', nav: '03 · Specify, Plan, Tasks', kicker: 'LAB 03', lab: true },
   { source: 'labs/04-implement.md', out: '04-implement.html', nav: '04 · Implement', kicker: 'LAB 04', lab: true },
   { source: 'labs/05-verify.md', out: '05-verify.html', nav: '05 · 확인과 비교', kicker: 'LAB 05', lab: true },
-  { source: 'labs/06-standard-change.md', out: '06-standard-change.html', nav: '06 · 표준 변경', kicker: 'LAB 06', lab: true },
+  { source: 'labs/06-standard-change.md', out: '06-standard-change.html', nav: '06 · 모델 바꿔 보기 (선택)', kicker: 'LAB 06 · OPTIONAL' },
   { source: 'docs/model-comparison.md', out: 'model-comparison.html', nav: 'Model comparison', kicker: 'EVIDENCE' },
   { source: 'docs/concepts.md', out: 'concepts.html', nav: 'Concepts', kicker: 'BACKGROUND' },
 ];

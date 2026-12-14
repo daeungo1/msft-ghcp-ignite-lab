@@ -28,7 +28,7 @@ Run B는 **Copilot Fusion/High**가 Spec Kit의 계획과 Team Plugin의 기준�
 |---|---|
 | Copilot이 의도와 다른 방향으로 구현한다 | Spec Kit으로 명세·계획·작업을 나누고, 코드가 생기기 전에 기술 선택과 테스트할 조건을 검토합니다. |
 | 리뷰에서 같은 폴더 구조·오류 형식·UI 규칙을 반복해서 설명한다 | Team Plugin으로 기준과 재사용할 시작 코드를 제공하고, 자동으로 판정할 수 있는 항목은 검사에 맡깁니다. |
-| 실행은 되는데 무엇을 더 확인할지 모르겠다 | 브라우저에서는 기능을, 테스트에서는 기대 동작을, `hol report`에서는 팀 규칙 점수를 확인합니다. |
+| 실행은 되는데 무엇을 더 확인할지 모르겠다 | 브라우저에서는 기능을, 테스트에서는 기대 동작을, `hol compare`에서는 팀 규칙 점수를 확인합니다. |
 | 모델을 바꿀 만큼 차이가 있는지 판단하기 어렵다 | 동작과 표준을 충족했는지 먼저 보고, 실행 시간과 AI credits까지 비교합니다. |
 
 팀 하네스는 **Copilot이 공통으로 쓰는 시작 코드·규칙·검사**입니다. 모든 결과를 똑같이 만드는 대신,
@@ -102,8 +102,8 @@ Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model compariso
 | [02 · Team Plugin 장착](labs/02-team-plugin.md) | Terminal: 플러그인 설치, `hol init` | 팀 preset과 starter가 설치되고 Chat에 명령이 나타난다 |
 | [03 · Specify, Plan, Tasks](labs/03-spec-plan-tasks.md) | Lab 02에서 연 Chat: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` | `spec.md`, `plan.md`, `tasks.md`를 확인한다 |
 | [04 · Implement](labs/04-implement.md) | 같은 Copilot Chat: `/speckit-implement` | 테스트와 개발 표준 준수 검사 결과를 확인한다 |
-| [05 · 확인과 비교](labs/05-verify.md) | Run B 실행 → Ports: 브라우저 확인 → Terminal: `hol report` | 두 앱의 점수를 한 번만 계산한다 |
-| [06 · 표준 변경과 마무리](labs/06-standard-change.md) | 선택: 진행자가 준비한 플러그인 업데이트 | 시연에 참여하면 화면에 새 버전이 반영된다 |
+| [05 · 확인과 비교](labs/05-verify.md) | 브라우저: 기능 확인 → Terminal: `hol compare` | 두 앱의 항목과 점수를 비교하고 본 실습을 마친다 |
+| [06 · 모델 바꿔 보기 (선택)](labs/06-standard-change.md) | 시간이 남을 때만 모델을 바꿔 Run B 재실행 | 같은 팀 하네스에서 두 Run B의 결과를 비교한다 |
 
 ## 절차는 Spec Kit, 표준은 Team Plugin
 
