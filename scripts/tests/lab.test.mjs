@@ -72,6 +72,37 @@ describe('lab content', () => {
     assert.ok(!existsSync(join(root, 'workspace/REQUIREMENT.md')) && !existsSync(join(root, 'lab/REQUIREMENT.md')));
   });
 
+  describe('hol init', () => {
+    it('rejects a Run A manifest before mixing in Run B files', (test) => {
+      const lab = tempLab(test);
+      const manifest = '{"scripts":{"setup":"echo run-a-only"}}';
+      lab.write('workspace/package.json', manifest);
+      lab.write('workspace/data/agents.csv', 'run a\n');
+
+      const result = lab.hol('init');
+
+      assert.equal(result.status, 1, result.stdout + result.stderr);
+      assert.match(result.stdout, /hol park run-a(?!-)/);
+      assert.deepEqual(readdirSync(join(lab.directory, 'workspace')).sort(), ['data', 'package.json']);
+      assert.equal(read(join(lab.directory, 'workspace/package.json')), manifest);
+      assert.ok(!existsSync(join(lab.directory, '.runs')));
+    });
+
+    it('protects an existing Run A archive when an earlier init left a conflicting manifest', (test) => {
+      const lab = tempLab(test);
+      lab.write('.runs/run-a/README.md', 'original Run A\n');
+      lab.write('workspace/.team/standard.json', '{"standard":"team-web-standards","version":"1.0.0"}');
+      lab.write('workspace/package.json', '{"scripts":{"start":"node server.mjs"}}');
+
+      const result = lab.hol('init');
+
+      assert.equal(result.status, 1, result.stdout + result.stderr);
+      assert.match(result.stdout, /hol park run-a-recovery/);
+      assert.deepEqual(readdirSync(join(lab.directory, 'workspace')).sort(), ['.team', 'package.json']);
+      assert.equal(read(join(lab.directory, '.runs/run-a/README.md')), 'original Run A\n');
+    });
+  });
+
   describe('hol park', () => {
     it('preserves Run A data in the archive and starts Run B with the lab CSV', (test) => {
       const lab = tempLab(test);

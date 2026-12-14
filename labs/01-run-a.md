@@ -72,6 +72,7 @@ hol park run-a
 
 > [!NOTE]
 > **의미:** Run A를 바깥에 보관하고 작업 폴더를 원본 CSV로 되돌립니다. Run B가 앞서 만든 코드를 보지 않게 합니다.
+> `workspace를 원본 data/로 초기화했습니다`가 나올 때까지 Lab 02의 `hol init`을 실행하지 않습니다.
 
 ## 확인
 

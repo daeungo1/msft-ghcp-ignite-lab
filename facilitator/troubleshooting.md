@@ -14,7 +14,8 @@ description: Codespaces 실습 중 작업 폴더, 앱 실행과 Team Check 문�
 | Marketplace 추가가 실패 | 조직 policy, 네트워크 | `copilot plugin install daeungo1/msft-ghcp-ignite-lab:plugins/team-web-standards` |
 | `hol init`이 lab 저장소 copy를 씀 | VS Code 설치 위치를 찾지 못함 | 동작은 같습니다. 진행합니다 |
 | `specify init` 실패 | Spec Kit 미설치 | `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.9` |
-| `hol init` 출력에 `Failed to install preset ... Continuing without the optional preset` | Spec Kit이 1.4.0보다 오래됨. preset이 조용히 빠지고 constitution이 팀 표준본이 아님 | `uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@v1.4.9` 후 `hol init` 재실행. `hol doctor`가 version을 검사합니다 |
+| `hol init` 출력에 `Failed to install preset` | 이미 적용된 preset을 다시 설치하거나 Spec Kit 버전이 오래됐을 수 있음 | 팀 constitution과 팀 버전 명령 확인이 모두 OK면 계속합니다. 확인이 실패하면 `hol doctor`로 버전을 확인합니다 |
+| `hol init`에서 기존 `package.json` 충돌 또는 `Missing script: "setup"` | Run A 파일을 보관하지 않았거나 이전 초기화 파일이 섞임 | [Lab 02 복구 안내](../labs/02-team-plugin.md#막혔을-때)를 따릅니다. Run A 결과나 복구본을 덮어쓰지 않습니다 |
 | (로컬 Windows) `/speckit-*` script가 `exit 9009`로 실패 | Spec Kit PowerShell script가 부르는 `python3`가 Microsoft Store 실행 별칭(stub)으로 연결됨 | **설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭**에서 `python.exe`, `python3.exe` 별칭을 끄고 새 terminal. Codespaces에서는 발생하지 않음 |
 | plan.md에 팀 stack이 없음 | preset 없이 init됨 | `hol init` 재실행 후 `/speckit-plan` 재실행 |
 | Hook 메시지가 전혀 안 보임 | 차단할 일이 없었을 수 있음 | Lab 05의 Chart.js 요청으로 확인. 그래도 없으면 plugin enabled 여부 확인 |
