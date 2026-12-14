@@ -83,6 +83,17 @@ hol compare
 다음 작업에 쓸 모델을 고를 때는 **필요한 동작과 표준을 충족했는지** 먼저 보고, 시간과 AI credits를 비교합니다.
 직접 확인하지 못한 사용량은 추정하지 말고 [리허설 실측](../docs/model-comparison.md#2-codespaces-실측-terra-vs-fusion)을 참고하세요.
 
+### 참고: Copilot 세션 비용 확인하기 (선택)
+
+1. VS Code에서 Run A 또는 Run B를 진행한 **Copilot Chat 세션**을 엽니다.
+2. Chat 입력창 오른쪽 아래의 **원형 아이콘**에 마우스를 올려 **Session Info**를 엽니다.
+3. **Session Cost**에 표시된 `credits`를 확인합니다. 두 Run을 비교할 때는 각 세션의 값을 따로 기록합니다.
+
+![Copilot Chat 오른쪽 아래 원형 아이콘과 Session Info의 Session Cost 77.2 credits를 강조한 화면](../docs/images/codespace-session-cost.png)
+
+`77.2 credits`는 예시이며, **해당 Chat 세션 전체의 누적 사용량**입니다. 추가 질문도 포함될 수 있고,
+대시보드에 표시되는 에이전트 운영 비용과는 다른 값입니다.
+
 ## 확인
 
 * Run A는 Lab 01에서, Run B는 이번 단계에서 브라우저로 확인했습니다.
