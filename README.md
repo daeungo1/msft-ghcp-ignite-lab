@@ -5,7 +5,6 @@ description: GitHub Copilot으로 구현 전에 계획을 검토하고, 반복�
 # GHCP Ignite Lab — Team Harness 60분
 
 [![CI](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1)
 
 > **Copilot이 만든 코드, PR을 열기 전에 무엇을 확인할까요?**
 
@@ -87,8 +86,7 @@ Model만 바꾼 실측(같은 기능 4/4를 약 1/10 비용)은 [model compariso
 ## 시작하기
 
 1. GitHub에 로그인합니다 (Copilot license 필요).
-2. **[Codespace 열기](https://codespaces.new/daeungo1/msft-ghcp-ignite-lab?quickstart=1)**
-3. [Lab guide 사이트](https://daeungo1.github.io/msft-ghcp-ignite-lab/)를 브라우저 탭에 띄우고 따라 합니다. 같은 내용이 [labs/](labs/README.md)에도 있습니다.
+2. [Lab guide 사이트](https://daeungo1.github.io/msft-ghcp-ignite-lab/)를 열고 [Lab 00 · 준비](labs/00-setup.md)의 행사용 Codespace 안내부터 따라 합니다. 같은 내용이 [labs/](labs/README.md)에도 있습니다.
 
 **입력 위치를 먼저 확인하세요.** 코드 생성을 부탁하는 문장과 `/speckit-*`는 **Copilot Chat**에,
 `hol`, `cd`, `npm` 명령은 Codespace의 **Terminal**에 넣습니다. **Ports**에서는 앱을 브라우저로 엽니다.
