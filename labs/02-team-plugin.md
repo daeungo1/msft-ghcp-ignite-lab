@@ -20,8 +20,24 @@ copilot plugin install team-web-standards@ghcp-ignite-lab
 hol init
 ```
 
+| 하네스 준비 단계 | 명령 | 하는 일 |
+|---|---|---|
+| ① 플러그인 배포처 등록 | `copilot plugin marketplace add daeungo1/msft-ghcp-ignite-lab` | Copilot CLI에 플러그인을 받을 배포처를 등록합니다. 실습용 Codespace를 여는 명령은 아닙니다. |
+| ② 하네스 플러그인 설치 | `copilot plugin install team-web-standards@ghcp-ignite-lab` | 등록한 배포처에서 팀 하네스 패키지를 설치합니다. 이 단계에서는 `workspace`에 앱 코드를 만들지 않습니다. |
+| ③ 프로젝트에 하네스 적용 | `hol init` | 팀 Spec Kit Preset을 적용하고, 팀 표준 Starter와 실행에 필요한 의존성을 `workspace`에 준비합니다. |
+
+**설치한 하네스에 들어 있는 것**
+
+| 구성 요소 | 설치 내용 |
+|---|---|
+| Skills | 개발 절차, 공통 UI, 디자인 기준, 팀 표준 검사 방법 |
+| Hooks | 위험 명령을 실행 전에 차단하고 코드 수정 후 기준 위반을 점검하는 스크립트 |
+| Agents | 팀 개발 표준에 맞는지 검토하는 리뷰 에이전트 |
+| Spec Kit Preset | 팀 개발 원칙과 명세·계획·작업 목록 템플릿 |
+| Starter | 팀 표준을 따르는 앱의 기본 코드와 공통 UI |
+
 > [!NOTE]
-> **의미:** 매번 프롬프트에 팀 스택과 규칙을 다시 적지 않아도 됩니다. `hol init`이 규칙·공통 UI·시작 코드를 준비하므로 Copilot은 앱 기능에 집중할 수 있습니다.
+> **의미:** 팀 기준과 시작 코드를 준비해 두면 매번 프롬프트에 같은 규칙을 적지 않아도 됩니다.
 
 ### 2. Run B용 Chat 열기
 
