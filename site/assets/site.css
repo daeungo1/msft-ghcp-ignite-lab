@@ -91,7 +91,7 @@ a { color: var(--brand); }
 .timer[data-state='running'] .timer__toggle { background: rgba(255, 255, 255, 0.12); }
 
 /* Frame */
-.frame { display: grid; grid-template-columns: 272px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+.frame { display: grid; grid-template-columns: 190.4px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
 .side { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow: auto; padding: 24px 12px 24px 20px; border-right: 1px solid var(--border); }
 .side__progress { margin: 0 0 12px; font: 600 12px var(--mono); color: var(--muted); }
 .side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
