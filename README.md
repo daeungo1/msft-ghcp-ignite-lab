@@ -1,21 +1,21 @@
 ---
-description: GitHub Copilot으로 구현 전에 계획을 검토하고, 반복되는 리뷰 지적을 팀 규칙과 자동 검사로 옮기며, 작업에 맞는 모델을 고르는 60분 실습입니다.
+description: 같은 아이디어를 GitHub Copilot으로 두 가지 방식으로 구현하고, 내 작업과 팀에 맞는 AI 개발 방식을 찾는 60분 실습입니다.
 ---
 
 # GHCP Ignite Lab — Team Harness 60분
 
 [![CI](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/daeungo1/msft-ghcp-ignite-lab/actions/workflows/ci.yml)
 
-> **Copilot이 만든 코드, PR을 열기 전에 무엇을 확인할까요?**
+> **같은 아이디어, 두 가지 빌드. 내 일에 맞는 Copilot 활용법을 찾아보세요.**
 
-앱이 잘 돌아가도 팀의 API 오류 형식을 따르지 않거나, 테스트가 빠져 있으면 리뷰에서 다시 손봐야
-합니다. 이 60분 실습에서는 **Agent Control Tower**를 만들면서 코드가 쌓이기 전에 계획을 검토하고,
-매번 설명하는 팀 규칙은 시작 코드와 자동 검사로 옮기는 방법을 익힙니다.
+이 60분 실습에서는 같은 요청과 CSV로 **Agent Control Tower**를 두 번 만듭니다. Run A는
+**GPT-6.1 Terra/Medium**에 구현 방식을 맡겨 아이디어를 탐색합니다. Run B는 **Copilot Fusion/High**와
+**Spec Kit**으로 원하는 결과를 명세와 계획으로 구체화하고, **Team Plugin**의 공통 규칙·시작 코드·자동 검사를
+활용해 구현합니다.
 
-같은 요청과 CSV로 두 앱을 직접 만듭니다. Run A는 **GPT-6.1 Terra/Medium**이 구현 방식을 고르고,
-Run B는 **Copilot Fusion/High**가 Spec Kit의 계획과 Team Plugin의 기준을 따라 구현합니다.
-두 앱을 직접 열어 보고 테스트, 표준 준수, 시간, AI credits를 비교해 다음 작업에 쓸 모델과
-추론 강도(effort)를 판단합니다.
+두 앱을 직접 열어 기능, 팀 기준 충족 여부, 시간, AI credits를 비교합니다. 새 아이디어를 빠르게 검증할 때와
+원하는 결과를 팀과 공유해야 할 때, **Copilot에 어디까지 맡기고 무엇을 미리 정하면 좋을지** 판단하는 기준을
+가져갈 수 있습니다.
 
 **▶ 참가자용 Lab guide: <https://daeungo1.github.io/msft-ghcp-ignite-lab/>** (타이머, 진행 체크, 명령 복사)
 
